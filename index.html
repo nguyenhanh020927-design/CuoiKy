@@ -271,9 +271,185 @@
             height: 1px;
             background: var(--border-hairline);
         }
+
+        /* =================================================================
+         * PILL-ROUNDED CONTROLS (VIE/ENG, DARK/LIGHT, EXPAND)
+         * ================================================================= */
+        .pill-group {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border-hairline);
+            border-radius: 999px;
+            padding: 2px;
+            background: var(--surface-solid);
+        }
+
+        .pill-segment {
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .pill-btn {
+            border: 1px solid var(--border-hairline);
+            border-radius: 999px;
+            background: var(--surface-solid);
+            color: var(--text-primary);
+            padding: 6px 14px;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* =================================================================
+         * LUXURY SCROLL-DRIVEN SPLIT-SCREEN HERO
+         * ================================================================= */
+        .top-accent-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, #8B1E24 50%, var(--accent) 100%);
+            z-index: 60;
+        }
+
+        .hero-scroll-track {
+            position: relative;
+            height: 200vh;
+            width: 100%;
+        }
+
+        .hero-sticky-stage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .hero-left {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            will-change: width;
+            z-index: 2;
+        }
+
+        .hero-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: var(--surface-solid);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-left: 1px solid var(--border-hairline);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem 2.5rem;
+            transform: translateX(100%);
+            will-change: transform;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        /* Concentric Ornamental Watermark Rings */
+        .concentric-rings {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+            pointer-events: none;
+            opacity: 0.55;
+        }
+        .concentric-rings::before,
+        .concentric-rings::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+        }
+        .concentric-rings::before {
+            inset: 44px;
+        }
+        .concentric-rings::after {
+            inset: 92px;
+        }
+
+        /* Responsive Mobile Stack (< 900px) */
+        @media (max-width: 900px) {
+            .hero-scroll-track {
+                height: auto;
+            }
+            .hero-sticky-stage {
+                position: relative;
+                height: auto;
+                flex-direction: column;
+            }
+            .hero-left {
+                width: 100% !important;
+                min-height: 78vh;
+                padding: 4.5rem 1.5rem 3rem;
+            }
+            .hero-right {
+                position: relative;
+                width: 100% !important;
+                min-height: 75vh;
+                transform: none !important;
+                border-left: none;
+                border-top: 1px solid var(--border-hairline);
+                padding: 3.5rem 1.5rem;
+            }
+        }
+
+        /* Fullscreen Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(4, 7, 17, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
     </style>
 </head>
 <body id="top" class="antialiased">
+
+    <!-- Thin Editorial Top Accent Bar -->
+    <div class="top-accent-bar" aria-hidden="true"></div>
 
     <!-- =================================================================== -->
     <!-- FIXED ARTISTIC BACKGROUND STAGE (VIDEO + FLUID FALLBACK + VEIL)     -->
@@ -281,7 +457,7 @@
     <div class="bg-stage" aria-hidden="true">
         <div class="bg-fluid-light"></div>
         <div class="bg-fluid-dark"></div>
-        <video id="bg-video-light" class="bg-video opacity-0" autoplay muted loop playsinline>
+        <video id="bg-video-light" class="backgroundwhite.mp4" autoplay muted loop playsinline>
             <source src="bg_light.mp4" type="video/mp4">
         </video>
         <video id="bg-video-dark" class="bg-video opacity-0" autoplay muted loop playsinline>
@@ -291,39 +467,140 @@
     <div class="bg-veil" aria-hidden="true"></div>
 
     <!-- =================================================================== -->
-    <!-- STICKY TOP NAVIGATION BAR                                           -->
+    <!-- LUXURY SCROLL-DRIVEN SPLIT-SCREEN HERO                              -->
     <!-- =================================================================== -->
-    <header class="editorial-header sticky top-0 z-50">
+    <section id="hero-track" class="hero-scroll-track">
+        <div class="hero-sticky-stage">
+            <!-- Left Stage: Contracts smoothly from 100% -> 50% on scroll -->
+            <div id="hero-left" class="hero-left">
+                <div class="max-w-xl mx-auto px-4">
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-[68px] font-normal tracking-tight leading-[1.12] mb-5" data-i18n="hero_title">
+                        Tiểu Luận Cuối Kỳ
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-sans uppercase tracking-[0.28em] leading-relaxed" style="color: var(--text-secondary);" data-i18n="hero_subtitle">
+                        MÔ HÌNH HÓA, PHÂN TÍCH &amp; TRỰC QUAN HÓA DỮ LIỆU
+                    </p>
+                </div>
+
+                <!-- Subtle Animated Scroll Cue -->
+                <div id="hero-scroll-cue" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 transition-opacity duration-300">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.25em]" style="color: var(--text-muted);" data-i18n="scroll_cue">Cuộn xuống</span>
+                    <span class="w-px h-8 animate-pulse" style="background: var(--accent);"></span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Slides in smoothly from translateX(100%) -> 0% -->
+            <div id="hero-right" class="hero-right">
+                <div class="concentric-rings" aria-hidden="true"></div>
+
+                <div class="relative z-10 flex flex-col items-center max-w-md mx-auto">
+                    <div class="font-serif text-2xl sm:text-3xl lg:text-[34px] font-medium tracking-[0.18em] uppercase mb-2" style="color: var(--accent);" data-i18n="hero_right_title">
+                        PYTHON NÂNG CAO
+                    </div>
+                    <div class="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.22em] mb-8" style="color: var(--text-secondary);" data-i18n="hero_right_uni">
+                        TRƯỜNG ĐẠI HỌC SƯ PHẠM · ĐẠI HỌC ĐÀ NẴNG
+                    </div>
+
+                    <!-- University Emblem (logo.png with Museum-Grade Metallic SVG Fallback) -->
+                    <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full flex items-center justify-center mb-8 p-2 border border-[var(--border-strong)]" style="background: var(--surface-glass);">
+                        <img id="uni-logo-img" src="logo.png" alt="Logo Đại học Sư phạm - Đại học Đà Nẵng"
+                             class="w-full h-full object-contain rounded-full"
+                             onerror="this.classList.add('hidden'); document.getElementById('uni-logo-svg').classList.remove('hidden');">
+
+                        <!-- Fallback Academic Crest SVG -->
+                        <svg id="uni-logo-svg" class="hidden w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Academic Crest SP">
+                            <defs>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E5C158"/>
+                                    <stop offset="50%" stop-color="#B45309"/>
+                                    <stop offset="100%" stop-color="#D4AF37"/>
+                                </linearGradient>
+                                <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#1E3A8A"/>
+                                    <stop offset="100%" stop-color="#0F172A"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="94" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                            <circle cx="100" cy="100" r="84" fill="none" stroke="url(#goldGrad)" stroke-width="0.9" stroke-dasharray="3 3"/>
+                            <circle cx="100" cy="100" r="74" fill="url(#navyGrad)" fill-opacity="0.08" stroke="url(#goldGrad)" stroke-width="1.2"/>
+                            <text x="100" y="114" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="62" font-weight="600" font-style="italic" fill="url(#goldGrad)">SP</text>
+                            <text x="100" y="142" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.5" letter-spacing="3.2" fill="url(#goldGrad)">UED · ĐÀ NẴNG</text>
+                        </svg>
+                    </div>
+
+                    <!-- Typographic Credits -->
+                    <div class="space-y-2.5 text-center">
+                        <div class="text-xs sm:text-[13px]">
+                            <span class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.18em] mr-1.5" style="color: var(--text-muted);" data-i18n="hero_advisor_lbl">GIẢNG VIÊN BỘ MÔN:</span>
+                            <span class="font-serif italic text-base sm:text-lg font-medium">TS. Phan Trần Đức Minh</span>
+                        </div>
+                        <div class="text-xs sm:text-[13px]">
+                            <span class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.18em] mr-1.5" style="color: var(--text-muted);" data-i18n="hero_student_lbl">SINH VIÊN THỰC HIỆN:</span>
+                            <span class="font-serif italic text-base sm:text-lg font-medium">Nguyễn Thị Hạnh</span>
+                        </div>
+                        <div class="pt-1 text-[11px] font-mono tracking-[0.2em]" style="color: var(--text-muted);">
+                            MSSV: 3110525005 · 25CKDL
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLEEK STICKY NAVIGATION BAR WITH PILL-ROUNDED CONTROLS              -->
+    <!-- =================================================================== -->
+    <header class="editorial-header sticky top-[3px] z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between py-3 gap-3">
-                <!-- Left: Minimalist Editorial Monogram -->
-                <a href="#top" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-9 h-9 flex items-center justify-center border border-[var(--border-strong)] rounded-[3px] font-serif text-lg italic font-semibold" style="color: var(--accent);">
-                        NH
-                    </div>
-                    <div class="leading-tight">
-                        <div class="font-serif text-base sm:text-lg font-semibold tracking-wide" data-i18n="nav_brand">Python Nâng Cao</div>
-                        <div class="text-[11px] tracking-widest uppercase" style="color: var(--text-muted);">Nguyễn Thị Hạnh · 25CKDL</div>
-                    </div>
+                <!-- Left: Minimal Serif Brand Mark -->
+                <a href="#top" class="font-serif text-xl sm:text-2xl tracking-[0.14em] font-medium hover:opacity-75 transition-opacity shrink-0" style="color: var(--text-primary);">
+                    25CKDL
                 </a>
 
-                <!-- Center: 4 Horizontal Tabs -->
-                <nav class="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-4 sm:gap-6 overflow-x-auto custom-scroll border-t lg:border-t-0 border-[var(--border-hairline)] pt-2 lg:pt-0" aria-label="Primary Navigation">
-                    <a href="#section-1" data-target="section-1" class="nav-tab active whitespace-nowrap py-1.5 text-xs sm:text-[13px] tracking-wide" data-i18n="tab_1">01 · Brown 3D</a>
-                    <a href="#section-2" data-target="section-2" class="nav-tab whitespace-nowrap py-1.5 text-xs sm:text-[13px] tracking-wide" data-i18n="tab_2">02 · Cổ phiếu sv05</a>
-                    <a href="#section-3" data-target="section-3" class="nav-tab whitespace-nowrap py-1.5 text-xs sm:text-[13px] tracking-wide" data-i18n="tab_3">03 · Hồi quy Cholesterol</a>
-                    <a href="#section-4" data-target="section-4" class="nav-tab whitespace-nowrap py-1.5 text-xs sm:text-[13px] tracking-wide" data-i18n="tab_4">04 · Kinh tế vĩ mô VN</a>
+                <!-- Center: 4 Horizontal Spaced Uppercase Tabs -->
+                <nav class="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-5 sm:gap-7 overflow-x-auto custom-scroll border-t lg:border-t-0 border-[var(--border-hairline)] pt-2 lg:pt-0" aria-label="Primary Navigation">
+                    <a href="#section-1" data-target="section-1" class="nav-tab active whitespace-nowrap py-1.5 text-[11px] font-sans uppercase tracking-[0.16em]" data-i18n="tab_1">01 · BROWN 3D</a>
+                    <a href="#section-2" data-target="section-2" class="nav-tab whitespace-nowrap py-1.5 text-[11px] font-sans uppercase tracking-[0.16em]" data-i18n="tab_2">02 · CỔ PHIẾU SV05</a>
+                    <a href="#section-3" data-target="section-3" class="nav-tab whitespace-nowrap py-1.5 text-[11px] font-sans uppercase tracking-[0.16em]" data-i18n="tab_3">03 · CHOLESTEROL</a>
+                    <a href="#section-4" data-target="section-4" class="nav-tab whitespace-nowrap py-1.5 text-[11px] font-sans uppercase tracking-[0.16em]" data-i18n="tab_4">04 · VĨ MÔ VN</a>
                 </nav>
 
-                <!-- Right: Language (VI|EN) & Theme (Light|Dark) Controls -->
-                <div class="order-2 lg:order-3 flex items-center gap-2 shrink-0">
-                    <div class="inline-flex border border-[var(--border-hairline)] rounded-[3px] overflow-hidden text-[11px] font-mono">
-                        <button id="btn-lang-vi" class="px-2.5 py-1.5 font-medium transition-colors" style="background: var(--accent); color: #FFF;">VI</button>
-                        <button id="btn-lang-en" class="px-2.5 py-1.5 font-medium transition-colors" style="color: var(--text-muted);">EN</button>
+                <!-- Right: Pill-Rounded VIE/ENG & DARK/LIGHT Controls -->
+                <div class="order-2 lg:order-3 flex items-center gap-2.5 shrink-0">
+                    <div class="pill-group" role="group" aria-label="Language Switch">
+                        <button id="btn-lang-vi" class="pill-segment font-medium">VIE</button>
+                        <button id="btn-lang-en" class="pill-segment font-medium">ENG</button>
                     </div>
-                    <button id="btn-theme-toggle" class="btn-editorial px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider flex items-center gap-1.5" aria-label="Toggle Theme">
+                    <button id="btn-theme-toggle" class="pill-btn uppercase flex items-center gap-1.5" aria-label="Toggle Theme">
                         <span id="theme-icon">◐</span>
-                        <span id="theme-label" data-i18n="theme_dark">Tối</span>
+                        <span id="theme-label" data-i18n="theme_dark">DARK</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT: 4 SEQUENTIAL EDITORIAL SECTIONS                       -->
+    <!-- =================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 space-y-24">
+
+        <!-- =============================================================== -->
+        <!-- SECTION 01: 3D BROWNIAN MOTION (ONLY PLACE FOR VIDEO + EXPAND)  -->
+        <!-- =============================================================== -->
+        <section id="section-1" class="reveal-section scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-8 border-b border-[var(--border-hairline)]">
+                <div>
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] mb-1.5" style="color: var(--accent);" data-i18n="s1_kicker">Phần 01 · Mô phỏng ngẫu nhiên</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight" data-i18n="s1_title">Chuyển động Brown ba chiều trong hộp kín</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="s1-mode-video" class="btn-editorial-active px-3.5 py-1.5 text-xs font-mono" data-i18n="s1_btn_video">Video MP4</button>
+                    <button id="s1-mode-live" class="btn-editorial px-3.5 py-1.5 text-xs font-mono" data-i18n="s1_btn_live">Mô phỏng 3D trực tiếp</button>
+                    <button id="s1-btn-expand" class="pill-btn flex items-center gap-1.5" aria-label="Expand Fullscreen">
+                        <span aria-hidden="true">⤢</span>
+                        <span data-i18n="btn_expand">Phóng to</span>
                     </button>
                 </div>
             </div>
@@ -810,9 +1087,31 @@
                 <div class="font-serif text-lg font-semibold">Nguyễn Thị Hạnh · 3110525005 · 25CKDL</div>
                 <div style="color: var(--text-muted);" data-i18n="footer_sub">Tiểu luận kết thúc học phần Lập trình Python nâng cao · Trường Đại học Sư phạm – Đại học Đà Nẵng</div>
             </div>
-            <a href="#top" class="btn-editorial px-4 py-2 font-mono text-[11px] uppercase tracking-widest" data-i18n="btn_top">Lên đầu trang ↑</a>
+            <a href="#top" class="pill-btn uppercase tracking-widest" data-i18n="btn_top">Lên đầu trang ↑</a>
         </div>
     </footer>
+
+    <!-- =================================================================== -->
+    <!-- FULLSCREEN LIGHTBOX MODAL FOR SECTION 01 (BROWNIAN 3D)              -->
+    <!-- =================================================================== -->
+    <div id="brownian-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Fullscreen Brownian 3D">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 text-white">
+            <div class="flex items-center gap-3">
+                <span class="font-serif text-xl italic" style="color: #D4AF37;">01</span>
+                <span class="text-xs font-mono uppercase tracking-[0.18em] text-slate-300" data-i18n="s1_title">Chuyển động Brown ba chiều trong hộp kín</span>
+            </div>
+            <button id="lightbox-close" class="pill-btn !bg-white/10 !text-white !border-white/20 hover:!border-amber-400 flex items-center gap-1.5">
+                <span data-i18n="btn_close">Đóng</span>
+                <span class="text-sm leading-none">×</span>
+            </button>
+        </div>
+        <div class="flex-1 relative flex items-center justify-center p-4 sm:p-8 overflow-hidden">
+            <video id="lb-video" class="max-w-full max-h-full w-full h-full object-contain hidden" controls autoplay muted loop playsinline>
+                <source src="brownian_3min.mp4" type="video/mp4">
+            </video>
+            <canvas id="lb-canvas" class="w-full h-full hidden rounded-[4px] border border-white/10"></canvas>
+        </div>
+    </div>
 
     <!-- =================================================================== -->
     <!-- JAVASCRIPT: I18N, THEME, 3D CANVAS, FETCH API & PLOTLY CHARTS       -->
@@ -829,30 +1128,26 @@
 
         const I18N = {
             vi: {
-                nav_brand: 'Python Nâng Cao',
-                tab_1: '01 · Brown 3D',
-                tab_2: '02 · Cổ phiếu sv05',
-                tab_3: '03 · Hồi quy Cholesterol',
-                tab_4: '04 · Kinh tế vĩ mô VN',
-                theme_dark: 'Tối',
-                theme_light: 'Sáng',
-                hero_kicker: 'Tiểu luận kết thúc học phần · Lập trình Python nâng cao',
-                hero_title: 'Mô hình hóa, phân tích và trực quan hóa dữ liệu đa lĩnh vực bằng Python',
-                hero_subtitle: 'Một tuyển tập thực nghiệm kết hợp giữa mô phỏng ngẫu nhiên vật lý ba chiều, bảng điều khiển tài chính tương tác, học máy hồi quy y sinh và phân tích chuỗi thời gian kinh tế vĩ mô Việt Nam.',
-                meta_student_lbl: 'Sinh viên',
-                meta_id_lbl: 'MSSV · Lớp',
-                meta_advisor_lbl: 'GV hướng dẫn',
-                meta_unit_lbl: 'Đơn vị',
-                meta_unit_val: 'Khoa Toán – Tin, ĐH Sư phạm – ĐH Đà Nẵng',
-                hero_media_caption: 'Mô phỏng chuyển động Brown 3D của 3 hạt bụi trong hộp kín [-5, 5]³',
-                hero_status_video: 'brownian_3min.mp4',
-                hero_status_live: 'Mô phỏng 3D Canvas trực tiếp',
-                scroll_cue: 'Cuộn xuống để khám phá',
+                tab_1: '01 · BROWN 3D',
+                tab_2: '02 · CỔ PHIẾU SV05',
+                tab_3: '03 · CHOLESTEROL',
+                tab_4: '04 · VĨ MÔ VN',
+                theme_dark: 'DARK',
+                theme_light: 'LIGHT',
+                hero_title: 'Tiểu Luận Cuối Kỳ',
+                hero_subtitle: 'MÔ HÌNH HÓA, PHÂN TÍCH & TRỰC QUAN HÓA DỮ LIỆU',
+                hero_right_title: 'PYTHON NÂNG CAO',
+                hero_right_uni: 'TRƯỜNG ĐẠI HỌC SƯ PHẠM · ĐẠI HỌC ĐÀ NẴNG',
+                hero_advisor_lbl: 'GIẢNG VIÊN BỘ MÔN:',
+                hero_student_lbl: 'SINH VIÊN THỰC HIỆN:',
+                scroll_cue: 'Cuộn xuống',
 
                 s1_kicker: 'Phần 01 · Mô phỏng ngẫu nhiên',
                 s1_title: 'Chuyển động Brown ba chiều trong hộp kín',
                 s1_btn_video: 'Video MP4',
                 s1_btn_live: 'Mô phỏng 3D trực tiếp',
+                btn_expand: 'Phóng to',
+                btn_close: 'Đóng',
                 s1_stage_lbl: 'Không gian [-5, 5]³ · 400 bước truy vết',
                 btn_pause: 'Tạm dừng',
                 btn_play: 'Tiếp tục',
@@ -942,30 +1237,26 @@
                 btn_top: 'Lên đầu trang ↑'
             },
             en: {
-                nav_brand: 'Advanced Python',
-                tab_1: '01 · 3D Brownian',
-                tab_2: '02 · Stock sv05',
-                tab_3: '03 · Cholesterol OLS',
-                tab_4: '04 · Vietnam Macro',
-                theme_dark: 'Dark',
-                theme_light: 'Light',
-                hero_kicker: 'Final Course Thesis · Advanced Python Programming',
-                hero_title: 'Multi-Domain Data Modeling, Analysis & Visualization with Python',
-                hero_subtitle: 'An empirical anthology uniting 3D stochastic physics simulation, interactive equity analytics, biomedical linear regression, and Vietnam macroeconomic time-series analysis.',
-                meta_student_lbl: 'Author',
-                meta_id_lbl: 'ID · Class',
-                meta_advisor_lbl: 'Advisor',
-                meta_unit_lbl: 'Institution',
-                meta_unit_val: 'Dept. of Math & CS, Univ. of Science & Education – UD',
-                hero_media_caption: '3D Brownian Motion simulation of 3 dust particles inside a closed box [-5, 5]³',
-                hero_status_video: 'brownian_3min.mp4',
-                hero_status_live: 'Live 3D Canvas Simulation',
-                scroll_cue: 'Scroll to explore',
+                tab_1: '01 · 3D BROWNIAN',
+                tab_2: '02 · STOCK SV05',
+                tab_3: '03 · CHOLESTEROL',
+                tab_4: '04 · VN MACRO',
+                theme_dark: 'DARK',
+                theme_light: 'LIGHT',
+                hero_title: 'Final Research Essay',
+                hero_subtitle: 'MULTI-DOMAIN DATA MODELING & VISUALIZATION',
+                hero_right_title: 'ADVANCED PYTHON',
+                hero_right_uni: 'UNIVERSITY OF SCIENCE AND EDUCATION · UD',
+                hero_advisor_lbl: 'COURSE ADVISOR:',
+                hero_student_lbl: 'STUDENT:',
+                scroll_cue: 'Scroll down',
 
                 s1_kicker: 'Section 01 · Stochastic Simulation',
                 s1_title: '3D Brownian Motion in a Closed Box',
                 s1_btn_video: 'MP4 Video',
                 s1_btn_live: 'Live 3D Interactive',
+                btn_expand: 'Expand',
+                btn_close: 'Close',
                 s1_stage_lbl: 'Domain [-5, 5]³ · 400-Step Trailing Path',
                 btn_pause: 'Pause',
                 btn_play: 'Resume',
@@ -1091,49 +1382,49 @@
                 btnEn.style.background = 'transparent';
                 btnEn.style.color = 'var(--text-muted)';
             } else {
-                btnEn.style.background = 'var(--accent)';
-                btnEn.style.color = currentTheme === 'dark' ? '#060914' : '#FFFFFF';
-                btnVi.style.background = 'transparent';
-                btnVi.style.color = 'var(--text-muted)';
+            // Init 4 Modules & Split-Screen Hero
+            initHeroSplitScroll();
+            initBrownianModules();
+            initStockDashboard();
+            initHealthRegression();
+            initMacroAnalysis();
+            applyLanguage('vi');
+        });
+
+        /* =====================================================================
+         * 2.5 SCROLL-DRIVEN SPLIT-SCREEN HERO CONTROLLER
+         * =================================================================== */
+        function initHeroSplitScroll() {
+            const track = document.getElementById('hero-track');
+            const left = document.getElementById('hero-left');
+            const right = document.getElementById('hero-right');
+            const cue = document.getElementById('hero-scroll-cue');
+
+            function updateSplit() {
+                if (window.innerWidth < 900) {
+                    left.style.width = '100%';
+                    right.style.transform = 'none';
+                    if (cue) cue.style.opacity = '0';
+                    return;
+                }
+                const rect = track.getBoundingClientRect();
+                const scrollable = track.offsetHeight - window.innerHeight;
+                const progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+
+                // Smooth ease-out interpolation
+                const eased = 1 - Math.pow(1 - progress, 2.2);
+                left.style.width = `${100 - 50 * eased}%`;
+                right.style.transform = `translateX(${100 - 100 * eased}%)`;
+                if (cue) cue.style.opacity = String(Math.max(0, 1 - progress * 4));
             }
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (I18N[lang][key]) el.textContent = I18N[lang][key];
-            });
-
-            // Update theme button label
-            const themeLabel = document.getElementById('theme-label');
-            themeLabel.textContent = currentTheme === 'dark' ? t('theme_light') : t('theme_dark');
-
-            // Re-render dynamic charts & tables
-            if (stockData.length) updateStockUI();
-            if (healthData.length) updateHealthUI();
-            if (macroAll.length) updateMacroUI();
-        }
-
-        function applyTheme(theme) {
-            currentTheme = theme;
-            document.documentElement.setAttribute('data-theme', theme);
-            const themeLabel = document.getElementById('theme-label');
-            themeLabel.textContent = theme === 'dark' ? t('theme_light') : t('theme_dark');
-
-            // Update active language button text contrast
-            applyLanguage(currentLang);
-
-            // Toggle background video visibility if loaded
-            const vidLight = document.getElementById('bg-video-light');
-            const vidDark = document.getElementById('bg-video-dark');
-            if (vidLight.dataset.loaded === '1') {
-                vidLight.style.opacity = theme === 'light' ? '1' : '0';
-            }
-            if (vidDark.dataset.loaded === '1') {
-                vidDark.style.opacity = theme === 'dark' ? '1' : '0';
-            }
+            window.addEventListener('scroll', updateSplit, { passive: true });
+            window.addEventListener('resize', updateSplit);
+            updateSplit();
         }
 
         /* =====================================================================
-         * 2. BACKGROUND VIDEOS + SCROLL-REVEAL + SCROLL-SPY
+         * 3. SECTION 01: 3D BROWNIAN MOTION + FULLSCREEN LIGHTBOX MODAL
          * =================================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             // Setup background videos gracefully
@@ -1310,26 +1601,92 @@
         }
 
         function initBrownianModules() {
-            // Hero media fallback
-            const heroVideo = document.getElementById('hero-video');
-            const heroCanvas = document.getElementById('hero-canvas');
-            const heroCoords = document.getElementById('hero-coords');
-            const heroStatus = document.getElementById('hero-media-status');
-            let heroSimStarted = false;
+            const s1Video = document.getElementById('s1-video');
+            const s1Canvas = document.getElementById('s1-canvas');
+            const s1Controls = document.getElementById('s1-sim-controls');
+            const s1Coords = document.getElementById('s1-coords-bar');
+            const btnVid = document.getElementById('s1-mode-video');
+            const btnLive = document.getElementById('s1-mode-live');
+            let s1Sim = null;
+            let activeMode = 'video';
 
-            function enableHeroCanvas() {
-                if (heroSimStarted) return;
-                heroSimStarted = true;
-                heroVideo.classList.add('hidden');
-                heroCanvas.classList.remove('hidden');
-                heroCoords.classList.remove('hidden');
-                heroStatus.setAttribute('data-i18n', 'hero_status_live');
-                heroStatus.textContent = t('hero_status_live');
-                const hEls = [document.getElementById('hc-0'), document.getElementById('hc-1'), document.getElementById('hc-2')];
-                createBrownian3D(heroCanvas, (idx, x, y, z) => {
-                    if (hEls[idx]) hEls[idx].textContent = `(${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)})`;
-                });
+            function showS1Live() {
+                activeMode = 'live';
+                s1Video.classList.add('hidden');
+                s1Canvas.classList.remove('hidden');
+                s1Controls.classList.remove('hidden');
+                s1Coords.classList.remove('hidden');
+                btnLive.className = 'btn-editorial-active px-3.5 py-1.5 text-xs font-mono';
+                btnVid.className = 'btn-editorial px-3.5 py-1.5 text-xs font-mono';
+                if (!s1Sim) {
+                    const cEls = [document.getElementById('s1-c0'), document.getElementById('s1-c1'), document.getElementById('s1-c2')];
+                    s1Sim = createBrownian3D(s1Canvas, (idx, x, y, z) => {
+                        if (cEls[idx]) cEls[idx].textContent = `(${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)})`;
+                    });
+                }
             }
+
+            function showS1Video() {
+                activeMode = 'video';
+                s1Canvas.classList.add('hidden');
+                s1Controls.classList.add('hidden');
+                s1Coords.classList.add('hidden');
+                s1Video.classList.remove('hidden');
+                btnVid.className = 'btn-editorial-active px-3.5 py-1.5 text-xs font-mono';
+                btnLive.className = 'btn-editorial px-3.5 py-1.5 text-xs font-mono';
+            }
+
+            btnLive.addEventListener('click', showS1Live);
+            btnVid.addEventListener('click', showS1Video);
+            s1Video.addEventListener('error', showS1Live, true);
+            setTimeout(() => { if (s1Video.readyState === 0) showS1Live(); }, 1100);
+
+            const btnPP = document.getElementById('s1-play-pause');
+            btnPP.addEventListener('click', () => {
+                if (!s1Sim) return;
+                const isRunning = s1Sim.toggle();
+                btnPP.setAttribute('data-i18n', isRunning ? 'btn_pause' : 'btn_play');
+                btnPP.textContent = isRunning ? t('btn_pause') : t('btn_play');
+            });
+            document.getElementById('s1-reset').addEventListener('click', () => { if (s1Sim) s1Sim.reset(); });
+
+            // Fullscreen Lightbox Modal Controller
+            const modal = document.getElementById('brownian-lightbox');
+            const lbVideo = document.getElementById('lb-video');
+            const lbCanvas = document.getElementById('lb-canvas');
+            const btnExpand = document.getElementById('s1-btn-expand');
+            const btnClose = document.getElementById('lightbox-close');
+            let lbSim = null;
+
+            function openLightbox() {
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                if (activeMode === 'video' && s1Video.readyState > 0) {
+                    lbCanvas.classList.add('hidden');
+                    lbVideo.classList.remove('hidden');
+                    lbVideo.currentTime = s1Video.currentTime;
+                    lbVideo.play().catch(() => {});
+                } else {
+                    lbVideo.classList.add('hidden');
+                    lbCanvas.classList.remove('hidden');
+                    if (!lbSim) lbSim = createBrownian3D(lbCanvas, null);
+                    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+                }
+            }
+
+            function closeLightbox() {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+                lbVideo.pause();
+            }
+
+            btnExpand.addEventListener('click', openLightbox);
+            btnClose.addEventListener('click', closeLightbox);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeLightbox(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeLightbox();
+            });
+        }
             heroVideo.addEventListener('error', enableHeroCanvas, true);
             setTimeout(() => { if (heroVideo.readyState === 0) enableHeroCanvas(); }, 1100);
 
