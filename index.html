@@ -25,7 +25,7 @@
       --up-color: #1b5e20;
       --down-color: #b71c1c;
       --shadow: rgba(0, 0, 0, 0.06);
-      --video-overlay: rgba(250, 248, 244, 0.22);
+      --video-overlay: rgba(250, 248, 244, 0.18);
     }
 
     body.dark-mode {
@@ -52,10 +52,10 @@
     }
 
     /* =========================================================
-       1. KIỂU 1: EDITORIAL FRAMED APERTURE (KHUNG TRANH VÒM PHÓNG MỞ)
+       1. EDITORIAL FRAMED APERTURE — GPU SMOOTH & KHÔNG TRÀN CHỮ
        ========================================================= */
     .aperture-track {
-      height: 155vh;
+      height: 145vh;
       width: 100%;
       position: relative;
     }
@@ -73,7 +73,7 @@
       background-image: url('trongdong.png');
       background-repeat: no-repeat;
       background-position: center center;
-      background-size: min(78vw, 820px) auto;
+      background-size: min(76vw, 800px) auto;
     }
 
     .aperture-sticky::before {
@@ -86,21 +86,22 @@
       transition: background 0.4s ease;
     }
 
-    /* Hai cột thông tin học thuật hai bên khung tranh */
+    /* Hai cột thông tin học thuật hai bên (giới hạn chiều rộng 22% để không bao giờ đụng khung giữa) */
     .aperture-side {
       position: absolute;
       top: 50%;
-      transform: translateY(-50%);
-      width: 24%;
+      width: 22%;
+      max-width: 290px;
       z-index: 2;
-      transition: opacity 0.45s ease, transform 0.6s ease;
+      will-change: transform, opacity;
+      transform: translate3d(0, -50%, 0);
     }
     .aperture-side.left {
-      left: clamp(24px, 4vw, 64px);
+      left: clamp(20px, 3.5vw, 56px);
       text-align: left;
     }
     .aperture-side.right {
-      right: clamp(24px, 4vw, 64px);
+      right: clamp(20px, 3.5vw, 56px);
       text-align: right;
       display: flex;
       flex-direction: column;
@@ -118,16 +119,17 @@
     }
     .side-school {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
+      font-size: clamp(18px, 1.5vw, 22px);
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--text-main);
-      margin: 0 0 18px 0;
+      margin: 0 0 16px 0;
     }
     .side-meta-block {
       border-top: 1px solid var(--border-color);
-      padding-top: 14px;
-      margin-top: 14px;
+      padding-top: 12px;
+      margin-top: 12px;
+      width: 100%;
     }
     .side-meta-block small {
       display: block;
@@ -140,30 +142,29 @@
     }
     .side-meta-block strong {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: clamp(17px, 1.4vw, 20px);
       font-weight: 600;
       color: var(--text-main);
+      display: block;
+      line-height: 1.3;
     }
 
     .side-logo {
-      width: 112px;
+      width: 104px;
       height: auto;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       filter: drop-shadow(0 6px 16px var(--shadow));
     }
     body:not(.dark-mode) .side-logo { mix-blend-mode: multiply; }
 
-    /* Khung tranh vòm ở chính giữa tự phóng mở toàn màn hình khi cuộn */
+    /* Khung vòm 100vw x 100vh dùng clip-path trên GPU -> lướt mượt 60fps không giật */
     .aperture-window {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 3;
-      width: min(40vw, 520px);
-      height: 76vh;
-      border-radius: 260px 260px 18px 18px;
       overflow: hidden;
-      border: 1.5px solid var(--accent);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.14);
-      will-change: width, height, border-radius;
+      will-change: clip-path;
+      clip-path: inset(11vh 30vw 11vh 30vw round 240px 240px 18px 18px);
       background: linear-gradient(135deg, #f6efe2 0%, #eae3f2 50%, #e1eef6 100%);
     }
     body.dark-mode .aperture-window {
@@ -183,48 +184,70 @@
       z-index: 1;
     }
 
-    /* Chữ tiêu đề vắt ngang qua mép khung tranh */
+    /* Viền vàng mảnh đồng bộ với khung vòm */
+    .aperture-arch-border {
+      position: absolute;
+      top: 11vh;
+      bottom: 11vh;
+      left: 30vw;
+      right: 30vw;
+      border: 1.5px solid var(--accent);
+      border-radius: 240px 240px 18px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+      z-index: 3;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    /* Tiêu đề & phụ đề gói gọn trong lòng khung giữa, không bao giờ đè lên 2 cột bên */
     .aperture-headline {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate3d(-50%, -50%, 0);
       z-index: 4;
       text-align: center;
-      width: min(92vw, 980px);
+      width: min(46vw, 620px);
+      padding: 0 12px;
       pointer-events: none;
-      transition: transform 0.35s ease;
+      will-change: transform;
     }
     .aperture-headline h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(46px, 6.2vw, 86px);
+      font-size: clamp(42px, 5vw, 76px);
       font-weight: 600;
-      margin: 0 0 14px 0;
+      margin: 0 0 16px 0;
       letter-spacing: 2px;
-      line-height: 1.04;
+      line-height: 1.05;
       color: var(--text-main);
-      text-shadow: 0 4px 24px rgba(255, 255, 255, 0.55);
+      text-shadow: 0 4px 24px rgba(255, 255, 255, 0.65);
     }
     body.dark-mode .aperture-headline h1 {
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.8);
     }
     .aperture-headline p {
       display: inline-block;
-      padding: 8px 22px;
-      border-radius: 999px;
-      background: var(--bg-card);
+      max-width: 100%;
+      padding: 10px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border-color);
-      font-size: clamp(10px, 0.95vw, 12px);
+      font-size: clamp(9.5px, 0.82vw, 11px);
       font-weight: 600;
-      letter-spacing: 3.5px;
+      letter-spacing: 2.4px;
+      line-height: 1.65;
       text-transform: uppercase;
       color: var(--text-main);
       box-shadow: 0 8px 24px var(--shadow);
     }
+    body.dark-mode .aperture-headline p {
+      background: rgba(19, 22, 31, 0.88);
+    }
 
     .scroll-cue {
       position: absolute;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 4;
@@ -233,7 +256,7 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--accent);
-      transition: opacity 0.3s ease;
+      will-change: opacity;
     }
 
     /* =========================================================
@@ -633,10 +656,11 @@
 
     @media (max-width: 960px) {
       .aperture-track { height: auto; }
-      .aperture-sticky { position: relative; height: auto; flex-direction: column; padding: 48px 20px; gap: 24px; }
-      .aperture-side { position: relative; top: auto; left: auto !important; right: auto !important; transform: none; width: 100%; text-align: center !important; align-items: center !important; }
-      .aperture-window { width: 88vw !important; height: 48vh !important; border-radius: 180px 180px 14px 14px !important; }
-      .aperture-headline { position: relative; top: auto; left: auto; transform: none; margin-top: 12px; }
+      .aperture-sticky { position: relative; height: auto; flex-direction: column; padding: 48px 20px; gap: 20px; }
+      .aperture-side { position: relative; top: auto; left: auto !important; right: auto !important; transform: none !important; width: 100%; max-width: none; text-align: center !important; align-items: center !important; }
+      .aperture-window { position: relative; clip-path: none !important; width: 88vw; height: 46vh; border-radius: 180px 180px 14px 14px; border: 1.5px solid var(--accent); }
+      .aperture-arch-border { display: none; }
+      .aperture-headline { position: relative; top: auto; left: auto; transform: none !important; width: 92vw; margin-top: 12px; }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
       .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
@@ -647,7 +671,7 @@
 </head>
 <body>
 
-  <!-- HERO KIỂU 1: KHUNG TRANH VÒM TẠP CHÍ PHÓNG MỞ TOÀN MÀN HÌNH -->
+  <!-- HERO KIỂU 1: KHUNG TRANH VÒM GPU MƯỢT & CÂN ĐỐI -->
   <div class="aperture-track" id="home">
     <div class="aperture-sticky">
 
@@ -663,11 +687,12 @@
         </div>
       </div>
 
-      <!-- Khung tranh vòm chứa video nền chuyển động -->
+      <!-- Khung tranh vòm GPU clip-path -->
       <div class="aperture-window" id="apertureWindow">
         <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
         <div class="aperture-window-tint"></div>
       </div>
+      <div class="aperture-arch-border" id="apertureBorder"></div>
 
       <!-- Cột thông tin phải -->
       <div class="aperture-side right" id="sideRight">
@@ -682,11 +707,11 @@
         </div>
       </div>
 
-      <!-- Tiêu đề vắt ngang qua mép khung tranh -->
+      <!-- Tiêu đề gọn trong lòng khung giữa -->
       <div class="aperture-headline" id="apertureHeadline">
         <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
-        <p class="lang" data-vi="Mô Hình Hóa, Phân Tích & Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python" data-en="Multi-Domain Data Modeling, Analysis & Visualization with Python">
-          Mô Hình Hóa, Phân Tích & Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
+        <p class="lang" data-vi="Mô Hình Hóa, Phân Tích &amp; Trực Quan Hóa<br>Dữ Liệu Đa Lĩnh Vực Bằng Python" data-en="Multi-Domain Data Modeling, Analysis<br>&amp; Visualization with Python">
+          Mô Hình Hóa, Phân Tích &amp; Trực Quan Hóa<br>Dữ Liệu Đa Lĩnh Vực Bằng Python
         </p>
       </div>
 
@@ -1030,43 +1055,63 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. HIỆU ỨNG PHÓNG MỞ KHUNG TRANH VÒM KHI CUỘN (KIỂU 1)
+       1. GPU-ACCELERATED SMOOTH LERP APERTURE (MƯỢT 60FPS KHÔNG GIẬT)
        ========================================================= */
-    function updateAperture() {
-      if (window.innerWidth <= 960) return;
+    let targetP = 0;
+    let currentP = 0;
+
+    function computeTargetProgress() {
       const track = document.getElementById('home');
-      const win = document.getElementById('apertureWindow');
-      const left = document.getElementById('sideLeft');
-      const right = document.getElementById('sideRight');
-      const head = document.getElementById('apertureHeadline');
-      const cue = document.getElementById('scrollCue');
-      if (!track || !win) return;
-
-      const maxScroll = track.offsetHeight - window.innerHeight;
-      const p = Math.max(0, Math.min(1, window.scrollY / Math.max(1, maxScroll)));
-
-      const baseW = Math.min(window.innerWidth * 0.40, 520);
-      const curW = baseW + (window.innerWidth - baseW) * p;
-      const curH = 76 + (100 - 76) * p;
-      const topR = Math.round(260 * (1 - p));
-      const botR = Math.round(18 * (1 - p));
-
-      win.style.width = curW + 'px';
-      win.style.height = curH + 'vh';
-      win.style.borderRadius = `${topR}px ${topR}px ${botR}px ${botR}px`;
-
-      const sideOpacity = Math.max(0, 1 - p * 2.4);
-      left.style.opacity = sideOpacity;
-      right.style.opacity = sideOpacity;
-      left.style.transform = `translateY(-50%) translateX(${-p * 40}px)`;
-      right.style.transform = `translateY(-50%) translateX(${p * 40}px)`;
-
-      head.style.transform = `translate(-50%, -50%) scale(${1 - p * 0.14})`;
-      cue.style.opacity = Math.max(0, 1 - p * 4);
+      if (!track) return;
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      targetP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     }
-    window.addEventListener('scroll', updateAperture, { passive: true });
-    window.addEventListener('resize', updateAperture);
-    updateAperture();
+
+    function tickAperture() {
+      if (window.innerWidth > 960) {
+        currentP += (targetP - currentP) * 0.14;
+        if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
+
+        const p = currentP;
+        const win = document.getElementById('apertureWindow');
+        const border = document.getElementById('apertureBorder');
+        const left = document.getElementById('sideLeft');
+        const right = document.getElementById('sideRight');
+        const head = document.getElementById('apertureHeadline');
+        const cue = document.getElementById('scrollCue');
+
+        if (win) {
+          const vInset = (11 * (1 - p)).toFixed(2);
+          const hInset = (30 * (1 - p)).toFixed(2);
+          const topR = Math.round(240 * (1 - p));
+          const botR = Math.round(18 * (1 - p));
+          win.style.clipPath = `inset(${vInset}vh ${hInset}vw ${vInset}vh ${hInset}vw round ${topR}px ${topR}px ${botR}px ${botR}px)`;
+        }
+        if (border) {
+          border.style.opacity = Math.max(0, 1 - p * 3.2).toFixed(3);
+          border.style.transform = `scale(${(1 + p * 0.12).toFixed(4)})`;
+        }
+        if (left && right) {
+          const sideOp = Math.max(0, 1 - p * 2.6).toFixed(3);
+          left.style.opacity = sideOp;
+          right.style.opacity = sideOp;
+          left.style.transform = `translate3d(${(-p * 36).toFixed(1)}px, -50%, 0)`;
+          right.style.transform = `translate3d(${(p * 36).toFixed(1)}px, -50%, 0)`;
+        }
+        if (head) {
+          head.style.transform = `translate3d(-50%, -50%, 0) scale(${(1 - p * 0.12).toFixed(4)})`;
+        }
+        if (cue) {
+          cue.style.opacity = Math.max(0, 1 - p * 4).toFixed(3);
+        }
+      }
+      requestAnimationFrame(tickAperture);
+    }
+
+    window.addEventListener('scroll', computeTargetProgress, { passive: true });
+    window.addEventListener('resize', computeTargetProgress, { passive: true });
+    computeTargetProgress();
+    requestAnimationFrame(tickAperture);
 
     /* =========================================================
        2. DARK/LIGHT MODE & SONG NGỮ VIE/ENG
