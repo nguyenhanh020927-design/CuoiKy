@@ -16,7 +16,7 @@
     :root {
       --bg-body: #ffffff;
       --bg-card: #ffffff;
-      --bg-glass: rgba(255, 255, 255, 0.84);
+      --bg-glass: rgba(255, 255, 255, 0.88);
       --bg-subtle: #faf8f4;
       --text-main: #111111;
       --text-muted: #555555;
@@ -26,21 +26,23 @@
       --up-color: #1b5e20;
       --down-color: #b71c1c;
       --shadow: rgba(0, 0, 0, 0.06);
-      --video-overlay: rgba(255, 255, 255, 0.66);
+      --hover-shadow: 0 18px 40px rgba(184, 151, 74, 0.18), 0 8px 20px rgba(0, 0, 0, 0.09);
+      --video-overlay: rgba(255, 255, 255, 0.52);
     }
 
     body.dark-mode {
       --bg-body: #0a0a0a;
       --bg-card: #141414;
-      --bg-glass: rgba(20, 20, 20, 0.84);
+      --bg-glass: rgba(20, 20, 20, 0.88);
       --bg-subtle: #1c1c1c;
       --text-main: #ffffff;
       --text-muted: #aaaaaa;
       --border-color: #333333;
       --up-color: #4caf50;
       --down-color: #f44336;
-      --shadow: rgba(255, 255, 255, 0.03);
-      --video-overlay: rgba(10, 10, 10, 0.68);
+      --shadow: rgba(0, 0, 0, 0.35);
+      --hover-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(184, 151, 74, 0.35);
+      --video-overlay: rgba(10, 10, 10, 0.65);
     }
 
     body {
@@ -54,18 +56,24 @@
     }
 
     /* =========================================================
-       1. KIỂU 2: MỤC LỤC TRIỂN LÃM & XEM TRƯỚC TRỰC TIẾP
+       1. HERO SNAP 1 NHỊP: CHỈ CÓ KHỐI TRÁI TRƯỚC -> LƯỚT BUNG CỤM PHẢI + ĐỔ BÓNG
        ========================================================= */
-    .index-hero {
-      position: relative;
-      min-height: 100vh;
+    .snap-hero-track {
+      height: 122vh;
       width: 100%;
+      position: relative;
+    }
+
+    .snap-hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 36px clamp(20px, 5vw, 64px) 36px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border-color);
+      justify-content: center;
+      padding: 36px clamp(20px, 5vw, 64px);
     }
 
     .index-bg {
@@ -90,40 +98,34 @@
       inset: 0;
       z-index: 1;
       background: var(--video-overlay);
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(4px);
       transition: background 0.4s ease;
-    }
-
-    .index-topbar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-color);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
     }
 
     .index-main {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(28px, 4.5vw, 72px);
+      grid-template-columns: 1fr 0fr;
+      gap: 0px;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
       align-items: center;
-      margin: auto 0;
-      padding: 28px 0;
+      transition: max-width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  grid-template-columns 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  gap 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Cột trái: Tiêu đề & thông tin học thuật */
+    .snap-hero-track.snapped .index-main {
+      max-width: 1260px;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: clamp(28px, 4.5vw, 68px);
+    }
+
     .index-left {
       text-align: left;
+      min-width: 0;
     }
 
     .index-kicker {
@@ -138,7 +140,7 @@
 
     .index-left h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(46px, 5.6vw, 80px);
+      font-size: clamp(48px, 5.8vw, 82px);
       font-weight: 600;
       line-height: 1.05;
       letter-spacing: 1.5px;
@@ -154,7 +156,7 @@
       line-height: 1.8;
       color: var(--text-muted);
       margin: 0 0 28px 0;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .index-profile {
@@ -162,12 +164,21 @@
       align-items: center;
       gap: 20px;
       padding: 20px 24px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--bg-glass);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
       box-shadow: 0 10px 30px var(--shadow);
-      max-width: 560px;
+      max-width: 580px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    .index-profile:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+      border-color: var(--accent);
     }
 
     .index-logo {
@@ -206,11 +217,23 @@
       color: var(--text-muted);
     }
 
-    /* Cột phải: 4 hàng chỉ mục số lớn + khung xem trước đổi theo mục đang chọn */
+    /* Cột phải: ẩn ban đầu, lướt snap 1 nhịp chạy ra */
     .index-right {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
+      min-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(70px, 0, 0);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.65s ease;
+    }
+
+    .snap-hero-track.snapped .index-right {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
     }
 
     .index-list {
@@ -225,21 +248,31 @@
       justify-content: space-between;
       gap: 16px;
       padding: 15px 20px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--bg-glass);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
+      box-shadow: 0 8px 22px var(--shadow);
       text-decoration: none;
       color: var(--text-main);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  background 0.28s ease;
       cursor: pointer;
     }
 
-    .index-row:hover,
-    .index-row.selected {
-      transform: translateX(6px);
+    .index-row:hover {
+      transform: translateY(-4px) translateX(4px);
       border-color: var(--accent);
       background: var(--bg-card);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .index-row.selected {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 12px 28px rgba(184, 151, 74, 0.14);
     }
 
     .index-row-left {
@@ -277,6 +310,10 @@
       font-size: 15px;
       color: var(--accent);
       font-weight: 600;
+      transition: transform 0.25s ease;
+    }
+    .index-row:hover .index-arrow {
+      transform: translateX(4px);
     }
 
     .index-preview-box {
@@ -284,8 +321,17 @@
       border-radius: 12px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      box-shadow: 0 12px 32px var(--shadow);
+      box-shadow: 0 10px 26px var(--shadow);
       text-align: left;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+
+    .index-preview-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--hover-shadow);
     }
 
     .preview-kicker {
@@ -314,6 +360,23 @@
       color: var(--accent);
     }
     .preview-link:hover { text-decoration: underline; }
+
+    .snap-hint {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: opacity 0.45s ease;
+    }
+    .snap-hero-track.snapped .snap-hint {
+      opacity: 0;
+    }
 
     /* =========================================================
        2. NAVBAR BÁM ĐỈNH
@@ -389,6 +452,7 @@
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+      box-shadow: var(--hover-shadow);
     }
 
     .scroll-offset { scroll-margin-top: 90px; }
@@ -442,6 +506,10 @@
       border-radius: 14px;
       padding: 32px;
       box-shadow: 0 10px 30px var(--shadow);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-box:hover {
+      box-shadow: var(--hover-shadow);
     }
 
     .kpi-grid {
@@ -463,7 +531,7 @@
     }
     .kpi-item:hover {
       transform: translateY(-8px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      box-shadow: var(--hover-shadow);
       border-color: var(--accent);
     }
     .kpi-label {
@@ -514,6 +582,12 @@
       border-radius: 8px;
       padding: 12px;
       text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .param-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--hover-shadow);
+      border-color: var(--accent);
     }
     .param-item span {
       display: block;
@@ -622,6 +696,12 @@
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .res-box:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--hover-shadow);
+      border-color: var(--accent);
     }
     .res-box small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
     .res-box strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 34px; color: var(--accent); margin: 4px 0; }
@@ -641,6 +721,12 @@
       border-radius: 10px;
       padding: 12px;
       text-align: center;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .macro-fig:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+      border-color: var(--accent);
     }
     .macro-fig img {
       width: 100%;
@@ -711,11 +797,14 @@
     .footer-bottom { text-align: center; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-color); opacity: 0.55; font-size: 11px; }
 
     @media (max-width: 960px) {
-      .index-main { grid-template-columns: 1fr; text-align: center; }
+      .snap-hero-track { height: auto; }
+      .snap-hero-sticky { position: relative; height: auto; padding: 44px 18px; }
+      .index-main, .snap-hero-track.snapped .index-main { max-width: 100%; grid-template-columns: 1fr; gap: 28px; text-align: center; }
       .index-left { text-align: center; }
       .index-topic { margin: 0 auto 24px; }
       .index-profile { margin: 0 auto; flex-direction: column; text-align: center; }
       .index-people { grid-template-columns: 1fr; }
+      .index-right, .snap-hero-track.snapped .index-right { opacity: 1; pointer-events: auto; transform: none; }
       .index-preview-box { text-align: center; }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
@@ -727,107 +816,102 @@
 </head>
 <body>
 
-  <!-- KIỂU 2: MỤC LỤC TRIỂN LÃM & XEM TRƯỚC TRỰC TIẾP -->
-  <section class="index-hero" id="home">
-    <div class="index-bg">
-      <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
-    </div>
-    <div class="index-tint"></div>
+  <!-- HERO SNAP 1 NHỊP: CHỈ CÓ KHỐI TRÁI TRƯỚC -> LƯỚT BUNG CỤM PHẢI + ĐỔ BÓNG -->
+  <section class="snap-hero-track" id="home">
+    <div class="snap-hero-sticky">
+      <div class="index-bg">
+        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
+      </div>
+      <div class="index-tint"></div>
 
-    <div class="index-topbar">
-      <span class="lang" data-vi="Trường Đại học Sư phạm – Đại học Đà Nẵng" data-en="University of Science and Education – UD">
-        Trường Đại học Sư phạm – Đại học Đà Nẵng
-      </span>
-      <span>KHOA TOÁN – TIN · 25CKDL</span>
-    </div>
+      <div class="index-main">
+        <!-- Cột trái: Hiện sẵn từ đầu -->
+        <div class="index-left">
+          <span class="index-kicker">MULTI-DOMAIN DATA PORTFOLIO</span>
+          <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
+          <p class="index-topic lang"
+             data-vi="Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python"
+             data-en="Multi-Domain Data Modeling, Analysis &amp; Visualization with Python">
+            Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
+          </p>
 
-    <div class="index-main">
-      <!-- Cột trái: Tiêu đề & Thông tin GVHD / Sinh viên -->
-      <div class="index-left">
-        <span class="index-kicker">MULTI-DOMAIN DATA PORTFOLIO</span>
-        <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
-        <p class="index-topic lang"
-           data-vi="Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python"
-           data-en="Multi-Domain Data Modeling, Analysis &amp; Visualization with Python">
-          Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
-        </p>
-
-        <div class="index-profile">
-          <img src="logo_truong.png" class="index-logo" alt="Logo Trường" onerror="this.style.display='none'" />
-          <div class="index-people">
-            <div>
-              <small class="lang" data-vi="Giảng viên hướng dẫn" data-en="Lecturer">Giảng viên hướng dẫn</small>
-              <strong class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</strong>
-              <span class="lang" data-vi="Khoa Toán – Tin" data-en="Faculty of Math &amp; IT">Khoa Toán – Tin</span>
+          <div class="index-profile">
+            <img src="logo_truong.png" class="index-logo" alt="Logo Trường" onerror="this.style.display='none'" />
+            <div class="index-people">
+              <div>
+                <small class="lang" data-vi="Giảng viên hướng dẫn" data-en="Lecturer">Giảng viên hướng dẫn</small>
+                <strong class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</strong>
+                <span class="lang" data-vi="Khoa Toán – Tin" data-en="Faculty of Math &amp; IT">Khoa Toán – Tin</span>
+              </div>
+              <div>
+                <small class="lang" data-vi="Sinh viên thực hiện" data-en="Student">Sinh viên thực hiện</small>
+                <strong class="lang" data-vi="Nguyễn Thị Hạnh" data-en="Nguyen Thi Hanh">Nguyễn Thị Hạnh</strong>
+                <span>3110525005 · 25CKDL</span>
+              </div>
             </div>
-            <div>
-              <small class="lang" data-vi="Sinh viên thực hiện" data-en="Student">Sinh viên thực hiện</small>
-              <strong class="lang" data-vi="Nguyễn Thị Hạnh" data-en="Nguyen Thi Hanh">Nguyễn Thị Hạnh</strong>
-              <span>3110525005 · 25CKDL</span>
-            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Lướt xuống snap 1 nhịp là chạy ra -->
+        <div class="index-right">
+          <div class="index-list">
+            <a href="#sec-brown" class="index-row selected" onmouseenter="selectPreview(0)" onclick="selectPreview(0)">
+              <div class="index-row-left">
+                <span class="index-num">01</span>
+                <div>
+                  <div class="index-row-title lang" data-vi="Chuyển Động Brown 3D" data-en="3D Brownian Motion">Chuyển Động Brown 3D</div>
+                  <div class="index-row-tag lang" data-vi="Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu" data-en="Wiener [-5, 5]³ &amp; 3 projections">Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu</div>
+                </div>
+              </div>
+              <span class="index-arrow">→</span>
+            </a>
+
+            <a href="#sec-stock" class="index-row" onmouseenter="selectPreview(1)" onclick="selectPreview(1)">
+              <div class="index-row-left">
+                <span class="index-num">02</span>
+                <div>
+                  <div class="index-row-title lang" data-vi="Cổ Phiếu sv05.tsv" data-en="Stock sv05.tsv">Cổ Phiếu sv05.tsv</div>
+                  <div class="index-row-tag lang" data-vi="365 phiên OHLC, MA10/MA30 &amp; ±10%" data-en="365-day OHLC, MA10/30 &amp; ±10%">365 phiên OHLC, MA10/MA30 &amp; ±10%</div>
+                </div>
+              </div>
+              <span class="index-arrow">→</span>
+            </a>
+
+            <a href="#sec-chol" class="index-row" onmouseenter="selectPreview(2)" onclick="selectPreview(2)">
+              <div class="index-row-left">
+                <span class="index-num">03</span>
+                <div>
+                  <div class="index-row-title lang" data-vi="Hồi Quy Cholesterol" data-en="Cholesterol OLS">Hồi Quy Cholesterol</div>
+                  <div class="index-row-tag lang" data-vi="3 mô hình OLS (R² = 0,8815) &amp; BMI WHO" data-en="3 OLS models (R² = 0.8815) &amp; BMI">3 mô hình OLS (R² = 0,8815) &amp; BMI WHO</div>
+                </div>
+              </div>
+              <span class="index-arrow">→</span>
+            </a>
+
+            <a href="#sec-macro" class="index-row" onmouseenter="selectPreview(3)" onclick="selectPreview(3)">
+              <div class="index-row-left">
+                <span class="index-num">04</span>
+                <div>
+                  <div class="index-row-title lang" data-vi="Kinh Tế Vĩ Mô Việt Nam" data-en="VN Macroeconomics">Kinh Tế Vĩ Mô Việt Nam</div>
+                  <div class="index-row-tag lang" data-vi="GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn" data-en="GDP &amp; Inflation 1985–2024 across 4 eras">GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn</div>
+                </div>
+              </div>
+              <span class="index-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="index-preview-box">
+            <div class="preview-kicker" id="previewKicker">01 / SIMULATION</div>
+            <p class="preview-desc" id="previewDesc">
+              Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.
+            </p>
+            <a href="#sec-brown" class="preview-link lang" id="previewLink" data-vi="Xem chi tiết bài toán ↓" data-en="Jump to section ↓">Xem chi tiết bài toán ↓</a>
           </div>
         </div>
       </div>
 
-      <!-- Cột phải: 4 Hàng mục lục số lớn + Khung tóm tắt xem trước -->
-      <div class="index-right">
-        <div class="index-list">
-          <a href="#sec-brown" class="index-row selected" onmouseenter="selectPreview(0)" onclick="selectPreview(0)">
-            <div class="index-row-left">
-              <span class="index-num">01</span>
-              <div>
-                <div class="index-row-title lang" data-vi="Chuyển Động Brown 3D" data-en="3D Brownian Motion">Chuyển Động Brown 3D</div>
-                <div class="index-row-tag lang" data-vi="Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu" data-en="Wiener [-5, 5]³ &amp; 3 projections">Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu</div>
-              </div>
-            </div>
-            <span class="index-arrow">→</span>
-          </a>
-
-          <a href="#sec-stock" class="index-row" onmouseenter="selectPreview(1)" onclick="selectPreview(1)">
-            <div class="index-row-left">
-              <span class="index-num">02</span>
-              <div>
-                <div class="index-row-title lang" data-vi="Cổ Phiếu sv05.tsv" data-en="Stock sv05.tsv">Cổ Phiếu sv05.tsv</div>
-                <div class="index-row-tag lang" data-vi="365 phiên OHLC, MA10/MA30 &amp; ±10%" data-en="365-day OHLC, MA10/30 &amp; ±10%">365 phiên OHLC, MA10/MA30 &amp; ±10%</div>
-              </div>
-            </div>
-            <span class="index-arrow">→</span>
-          </a>
-
-          <a href="#sec-chol" class="index-row" onmouseenter="selectPreview(2)" onclick="selectPreview(2)">
-            <div class="index-row-left">
-              <span class="index-num">03</span>
-              <div>
-                <div class="index-row-title lang" data-vi="Hồi Quy Cholesterol" data-en="Cholesterol OLS">Hồi Quy Cholesterol</div>
-                <div class="index-row-tag lang" data-vi="3 mô hình OLS (R² = 0,8815) &amp; BMI WHO" data-en="3 OLS models (R² = 0.8815) &amp; BMI">3 mô hình OLS (R² = 0,8815) &amp; BMI WHO</div>
-              </div>
-            </div>
-            <span class="index-arrow">→</span>
-          </a>
-
-          <a href="#sec-macro" class="index-row" onmouseenter="selectPreview(3)" onclick="selectPreview(3)">
-            <div class="index-row-left">
-              <span class="index-num">04</span>
-              <div>
-                <div class="index-row-title lang" data-vi="Kinh Tế Vĩ Mô Việt Nam" data-en="VN Macroeconomics">Kinh Tế Vĩ Mô Việt Nam</div>
-                <div class="index-row-tag lang" data-vi="GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn" data-en="GDP &amp; Inflation 1985–2024 across 4 eras">GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn</div>
-              </div>
-            </div>
-            <span class="index-arrow">→</span>
-          </a>
-        </div>
-
-        <div class="index-preview-box">
-          <div class="preview-kicker" id="previewKicker">01 / SIMULATION</div>
-          <p class="preview-desc" id="previewDesc">
-            Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.
-          </p>
-          <a href="#sec-brown" class="preview-link lang" id="previewLink" data-vi="Xem chi tiết bài toán ↓" data-en="Jump to section ↓">Xem chi tiết bài toán ↓</a>
-        </div>
-      </div>
+      <div class="snap-hint">SCROLL ↓</div>
     </div>
-
-    <div style="height:8px;"></div>
   </section>
 
   <!-- NAVBAR 4 TAB NGANG -->
@@ -1166,8 +1250,18 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. KIỂU 2: ĐỔI NỘI DUNG XEM TRƯỚC KHI RÊ / BẤM MỤC LỤC
+       1. SNAP 1 NHỊP: LƯỚT XUỐNG THÌ CỤM PHẢI CHẠY RA
        ========================================================= */
+    const snapHero = document.getElementById('home');
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth <= 960 || !snapHero) return;
+      if (window.scrollY > 35) {
+        snapHero.classList.add('snapped');
+      } else {
+        snapHero.classList.remove('snapped');
+      }
+    }, { passive: true });
+
     const PREVIEWS = [
       {
         kicker: "01 / SIMULATION",
@@ -1245,7 +1339,7 @@
       return Object.assign({
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
-        font: { family: 'Montserrat, sans-serif', color: isDark ? '#ffffff' : '#000000', size: 12 },
+        font: { family: 'Montserrat, sans-serif', color: isDark ? '#ffffff' : '#111111', size: 12 },
         margin: { l: 54, r: 24, t: 32, b: 44 },
         xaxis: { gridcolor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' },
         yaxis: { gridcolor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' },
