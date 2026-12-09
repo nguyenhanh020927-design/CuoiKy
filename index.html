@@ -56,7 +56,7 @@
     }
 
     /* =========================================================
-       1. HERO CĂN GIỮA TUYỆT ĐỐI -> SNAP 1 NHỊP LƯỚT NGANG CÓ FLOW
+       1. HERO: CHỮ TO HƠN LÚC ĐẦU -> LƯỚT XUỐNG THU NHỎ VỪA KHÍT
        ========================================================= */
     .snap-hero-track {
       height: 122vh;
@@ -102,74 +102,88 @@
       transition: background 0.4s ease;
     }
 
-    /* Sân khấu chính dùng GPU transform 100% -> không bao giờ giật hay lệch */
     .index-stage {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 1240px;
-      height: 520px;
+      height: 540px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Khối trái: Ban đầu đứng đúng tâm 50% màn hình; khi snap trượt êm sang bên trái */
+    /* Khối trái: Ban đầu rộng hơn (680px) để chữ to hơn; khi snap trượt sang trái và thu gọn về 550px */
     .index-left {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: min(90vw, 560px);
+      width: min(92vw, 680px);
       transform: translate3d(-50%, -50%, 0);
       text-align: center;
-      will-change: transform, left;
+      will-change: transform, left, width;
       transition:
         left 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .snap-hero-track.snapped .index-left {
       left: 0;
+      width: min(46vw, 550px);
       transform: translate3d(0, -50%, 0);
       text-align: left;
     }
 
     .index-kicker {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 3.5px;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 12px;
+      transition: font-size 0.85s ease;
+    }
+    .snap-hero-track.snapped .index-kicker {
+      font-size: 10px;
     }
 
-    /* Cỡ chữ tính chuẩn để "Tiểu Luận Cuối Kỳ" luôn nằm trên 1 hàng duy nhất, không bao giờ rớt chữ */
+    /* Chữ to lên lúc đầu (56px -> 84px), lướt xuống thu nhỏ lại (40px -> 62px) để không rớt dòng */
     .index-left h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(42px, 4.3vw, 66px);
+      font-size: clamp(54px, 5.6vw, 84px);
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.06;
       letter-spacing: 1px;
-      margin: 0 0 16px 0;
+      margin: 0 0 18px 0;
       color: var(--text-main);
       white-space: nowrap;
+      transition: font-size 0.85s cubic-bezier(0.22, 1, 0.36, 1), margin 0.85s ease;
+    }
+
+    .snap-hero-track.snapped .index-left h1 {
+      font-size: clamp(40px, 4.1vw, 62px);
+      margin-bottom: 14px;
     }
 
     .index-topic {
-      font-size: clamp(10.5px, 0.92vw, 12.5px);
+      font-size: clamp(11.5px, 1.05vw, 14px);
       font-weight: 600;
-      letter-spacing: 2.8px;
+      letter-spacing: 3px;
       text-transform: uppercase;
       line-height: 1.85;
       color: var(--text-muted);
-      margin: 0 auto 28px auto;
-      max-width: 540px;
+      margin: 0 auto 30px auto;
+      max-width: 620px;
+      transition: font-size 0.85s ease, letter-spacing 0.85s ease, margin 0.85s ease;
     }
 
     .snap-hero-track.snapped .index-topic {
-      margin-left: 0;
-      margin-right: 0;
+      font-size: clamp(10px, 0.88vw, 12px);
+      letter-spacing: 2.5px;
+      margin: 0 0 24px 0;
+      max-width: 540px;
     }
 
     .index-profile {
@@ -183,10 +197,17 @@
       border: 1px solid var(--border-color);
       box-shadow: 0 10px 30px var(--shadow);
       width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
       text-align: left;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.3s ease;
+                  border-color 0.3s ease,
+                  margin 0.85s ease;
+    }
+
+    .snap-hero-track.snapped .index-profile {
+      margin: 0;
     }
 
     .index-profile:hover {
@@ -231,7 +252,7 @@
       color: var(--text-muted);
     }
 
-    /* Khối phải: Nằm cân đối bên phải (width 560px), từng thẻ chạy ngang nối đuôi nhau có flow */
+    /* Khối phải: Chạy ngang nối đuôi nhau có flow */
     .index-right {
       position: absolute;
       right: 0;
@@ -254,7 +275,6 @@
       gap: 10px;
     }
 
-    /* Chuyển động flow nối đuôi nhau cho 4 thẻ và ô mô tả */
     .flow-item {
       opacity: 0;
       transform: translate3d(85px, 0, 0);
@@ -272,7 +292,6 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Độ trễ nối đuôi nhau tạo nhịp sóng ngang mượt mà */
     .snap-hero-track.snapped .flow-1 { transition-delay: 0.06s, 0.06s, 0s, 0s, 0s; }
     .snap-hero-track.snapped .flow-2 { transition-delay: 0.14s, 0.14s, 0s, 0s, 0s; }
     .snap-hero-track.snapped .flow-3 { transition-delay: 0.22s, 0.22s, 0s, 0s, 0s; }
@@ -577,57 +596,129 @@
     .up { color: var(--up-color); }
     .down { color: var(--down-color); }
 
-    /* PHẦN 01 */
+    /* =========================================================
+       PHẦN 01: BỐ CỤC GỌN 2 CỘT CÂN ĐỐI (KHUNG MÔ PHỎNG NHỎ GỌN + BẢNG THÔNG SỐ)
+       BẤM VÀO KHUNG MÔ PHỎNG HOẶC NÚT PHÓNG TO MỚI MỞ TOÀN MÀN HÌNH
+       ========================================================= */
+    .brown-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .brown-left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .media-stage {
+      position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 580px;
+      aspect-ratio: 16 / 10;
+      max-height: 360px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border-color);
       background: #0d1321;
+      cursor: zoom-in;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .media-stage:hover {
+      border-color: var(--accent);
+      box-shadow: var(--hover-shadow);
     }
     .media-stage video,
     .media-stage canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .stage-zoom-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(13, 19, 33, 0.82);
+      color: #f8fafc;
+      border: 1px solid rgba(184, 151, 74, 0.55);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
+    }
+    .media-stage:hover .stage-zoom-pill { opacity: 1; }
+
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-top: 18px;
+      gap: 10px;
+      margin-top: 14px;
     }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
-    .param-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-    }
-    .param-item {
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .brown-right-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 12px;
-      text-align: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      border-radius: 10px;
+      padding: 18px 20px;
     }
-    .param-item:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--hover-shadow);
-      border-color: var(--accent);
-    }
-    .param-item span {
-      display: block;
+
+    .brown-spec-head {
       font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+      color: var(--accent);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
     }
-    .param-item strong { font-size: 13px; color: var(--text-main); }
+
+    .param-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .param-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .param-row:hover {
+      transform: translateX(4px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px var(--shadow);
+    }
+    .param-row span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .param-row strong {
+      color: var(--text-main);
+      font-size: 12.5px;
+    }
+
+    .brown-note {
+      font-size: 11px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 4px 0 0 0;
+    }
 
     /* CONTROLS & INPUTS */
     .filter-row {
@@ -833,7 +924,7 @@
       .index-left, .snap-hero-track.snapped .index-left { position: relative; left: auto; top: auto; transform: none; width: 100%; max-width: 580px; text-align: center; }
       .index-left h1 { white-space: normal; }
       .index-topic, .snap-hero-track.snapped .index-topic { margin: 0 auto 24px auto; }
-      .index-profile { flex-direction: column; text-align: center; }
+      .index-profile, .snap-hero-track.snapped .index-profile { flex-direction: column; text-align: center; margin: 0 auto; }
       .index-people { grid-template-columns: 1fr; }
       .index-right, .snap-hero-track.snapped .index-right { position: relative; right: auto; top: auto; transform: none; width: 100%; max-width: 580px; pointer-events: auto; }
       .flow-item { opacity: 1 !important; transform: none !important; }
@@ -841,7 +932,7 @@
       .snap-hint { display: none; }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
-      .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
+      .brown-layout, .kpi-grid, .kpi-grid.cols-3, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
       .footer-col { text-align: center !important; }
       .social-links { align-items: center; }
     }
@@ -849,7 +940,7 @@
 </head>
 <body>
 
-  <!-- HERO CĂN GIỮA TUYỆT ĐỐI -> SNAP 1 NHỊP LƯỚT NGANG CÓ FLOW -->
+  <!-- HERO: CHỮ TO LÚC ĐẦU -> LƯỚT XUỐNG THU NHỎ VỪA KHÍT + CỤM PHẢI CHẠY NGANG -->
   <section class="snap-hero-track" id="home">
     <div class="snap-hero-sticky">
       <div class="index-bg">
@@ -858,7 +949,7 @@
       <div class="index-tint"></div>
 
       <div class="index-stage">
-        <!-- Khối trái: Ban đầu đứng đúng tâm 50%, khi snap trượt êm sang trái -->
+        <!-- Khối trái -->
         <div class="index-left">
           <span class="index-kicker">MULTI-DOMAIN DATA PORTFOLIO</span>
           <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
@@ -885,7 +976,7 @@
           </div>
         </div>
 
-        <!-- Khối phải: Từng mục nối đuôi nhau chạy ngang qua có flow -->
+        <!-- Khối phải -->
         <div class="index-right">
           <div class="index-list">
             <a href="#sec-brown" class="index-row flow-item flow-1 selected" onmouseenter="selectPreview(0)" onclick="selectPreview(0)">
@@ -964,7 +1055,7 @@
 
   <div class="container">
 
-    <!-- PHẦN 01: MÔ PHỎNG CHUYỂN ĐỘNG BROWN 3D -->
+    <!-- PHẦN 01: GỌN GÀNG 2 CỘT CÂN ĐỐI — NHẤP VÀO MỚI PHÓNG TO -->
     <section class="section-block scroll-offset" id="sec-brown">
       <div class="section-kicker">01 / SIMULATION</div>
       <h2 class="lang" data-vi="Mô Phỏng Chuyển Động Brown 3D Trong Hộp Kín" data-en="3D Brownian Motion Simulation in a Closed Box">
@@ -977,28 +1068,47 @@
       </p>
 
       <div class="card-box">
-        <div class="media-stage">
-          <video id="brownVideo" controls loop playsinline style="display:none;">
-            <source src="brownian_3min.mp4" type="video/mp4" />
-          </video>
-          <canvas id="brownCanvas"></canvas>
-        </div>
+        <div class="brown-layout">
+          <!-- Cột trái: Khung mô phỏng thu gọn (bấm vào khung hoặc nút để phóng to) -->
+          <div class="brown-left-col">
+            <div class="media-stage" onclick="openModal()" title="Nhấp để phóng to toàn màn hình">
+              <video id="brownVideo" controls loop playsinline style="display:none;" onclick="event.stopPropagation()">
+                <source src="brownian_3min.mp4" type="video/mp4" />
+              </video>
+              <canvas id="brownCanvas"></canvas>
+              <span class="stage-zoom-pill lang" data-vi="⤢ Nhấp phóng to" data-en="⤢ Click to expand">⤢ Nhấp phóng to</span>
+            </div>
 
-        <div class="toolbar-row">
-          <div class="btn-group">
-            <button class="active lang" id="btnBrownSim" onclick="setBrownMode('canvas')" data-vi="Mô Phỏng 3D Trực Tiếp" data-en="Live 3D Simulation">Mô Phỏng 3D Trực Tiếp</button>
-            <button class="lang" id="btnBrownVid" onclick="setBrownMode('video')" data-vi="Video brownian_3min.mp4" data-en="Video brownian_3min.mp4">Video brownian_3min.mp4</button>
-            <button class="lang" onclick="resetBrown()" data-vi="Chạy Lại" data-en="Reset">Chạy Lại</button>
+            <div class="toolbar-row">
+              <div class="btn-group">
+                <button class="active lang" id="btnBrownSim" onclick="setBrownMode('canvas')" data-vi="Mô Phỏng Trực Tiếp" data-en="Live Simulation">Mô Phỏng Trực Tiếp</button>
+                <button class="lang" id="btnBrownVid" onclick="setBrownMode('video')" data-vi="Video 3 Phút" data-en="3-Min Video">Video 3 Phút</button>
+                <button class="lang" onclick="resetBrown()" data-vi="Chạy Lại" data-en="Reset">Chạy Lại</button>
+              </div>
+              <button class="lang" onclick="openModal()" data-vi="⤢ Phóng To" data-en="⤢ Expand">⤢ Phóng To</button>
+            </div>
           </div>
-          <button class="lang" onclick="openModal()" data-vi="⤢ Phóng To Toàn Màn Hình" data-en="⤢ Fullscreen">⤢ Phóng To Toàn Màn Hình</button>
-        </div>
 
-        <div class="param-grid">
-          <div class="param-item"><span class="lang" data-vi="Số hạt bụi" data-en="Particles">Số hạt bụi</span><strong>N = 3</strong></div>
-          <div class="param-item"><span class="lang" data-vi="Hộp kín phản xạ" data-en="Closed Box">Hộp kín phản xạ</span><strong>[-5, 5]³</strong></div>
-          <div class="param-item"><span class="lang" data-vi="Bước thời gian" data-en="Time Step">Bước thời gian</span><strong>Δt = 0.01</strong></div>
-          <div class="param-item"><span class="lang" data-vi="Khung hình" data-en="Frames">Khung hình</span><strong>4.500 (180s)</strong></div>
-          <div class="param-item"><span class="lang" data-vi="Hạt giống" data-en="Seed">Hạt giống</span><strong>seed = 42</strong></div>
+          <!-- Cột phải: Bảng tham số gọn gàng cân chiều cao với khung bên trái -->
+          <div class="brown-right-col">
+            <div class="brown-spec-head lang" data-vi="Tham Số Mô Hình Wiener 3D" data-en="3D Wiener Model Parameters">
+              Tham Số Mô Hình Wiener 3D
+            </div>
+
+            <div class="param-stack">
+              <div class="param-row"><span class="lang" data-vi="Số hạt bụi" data-en="Particles">Số hạt bụi</span><strong>N = 3</strong></div>
+              <div class="param-row"><span class="lang" data-vi="Hộp kín phản xạ" data-en="Closed Box">Hộp kín phản xạ</span><strong>[-5, 5]³</strong></div>
+              <div class="param-row"><span class="lang" data-vi="Bước thời gian" data-en="Time Step">Bước thời gian</span><strong>Δt = 0.01</strong></div>
+              <div class="param-row"><span class="lang" data-vi="Tổng khung hình" data-en="Total Frames">Tổng khung hình</span><strong>4.500 (180s)</strong></div>
+              <div class="param-row"><span class="lang" data-vi="Hạt giống ngẫu nhiên" data-en="Random Seed">Hạt giống ngẫu nhiên</span><strong>seed = 42</strong></div>
+            </div>
+
+            <p class="brown-note lang"
+               data-vi="Cập nhật tọa độ theo gia số chuẩn tắc ΔW ~ N(0, Δt·I₃) và phản xạ đàn hồi khi chạm biên |x|, |y|, |z| = 5."
+               data-en="Updates coordinates via Gaussian increments ΔW ~ N(0, Δt·I₃) with elastic reflection at |x|, |y|, |z| = 5.">
+              Cập nhật tọa độ theo gia số chuẩn tắc ΔW ~ N(0, Δt·I₃) và phản xạ đàn hồi khi chạm biên |x|, |y|, |z| = 5.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1283,7 +1393,7 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. SNAP 1 NHỊP: LƯỚT XUỐNG THÌ CỤM PHẢI CHẠY NGANG CÓ FLOW
+       1. SNAP 1 NHỊP: CHỮ THU NHỎ + CỤM PHẢI CHẠY NGANG CÓ FLOW
        ========================================================= */
     const snapHero = document.getElementById('home');
     window.addEventListener('scroll', () => {
