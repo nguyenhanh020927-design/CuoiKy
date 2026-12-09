@@ -58,7 +58,7 @@
     }
 
     /* =========================================================
-       1. HERO: TRÁI TIÊU ĐỀ CĂN GIỮA -> SNAP 1 NHỊP CHẠY NGANG 4 THANH NGANG + Ô XEM TRƯỚC
+       1. HERO KIỂU DIOR: TRÁI VIDEO + TIÊU ĐỀ CĂN GIỮA -> SNAP 1 NHỊP BUNG 4 KHUNG ĐỨNG BÊN PHẢI
        ========================================================= */
     .snap-hero-track {
       height: 122vh;
@@ -75,7 +75,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 32px clamp(20px, 4.5vw, 64px);
     }
 
     .index-bg {
@@ -100,39 +99,35 @@
       inset: 0;
       z-index: 1;
       background: var(--video-overlay);
-      backdrop-filter: blur(4px);
       transition: background 0.4s ease;
     }
 
-    .index-stage {
-      position: relative;
-      z-index: 2;
+    /* Nửa bên trái (khi snapped thu về 46% bên trái trên nền video) */
+    .atelier-left {
+      position: absolute;
+      left: 0;
+      top: 0;
       width: 100%;
-      max-width: 1240px;
-      height: 540px;
+      height: 100%;
+      z-index: 2;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
-
-    .index-left {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(92vw, 680px);
-      transform: translate3d(-50%, -50%, 0);
+      padding: 32px clamp(20px, 4vw, 48px);
       text-align: center;
-      will-change: transform, left, width;
-      transition:
-        left 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: width;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.85s ease;
     }
 
-    .snap-hero-track.snapped .index-left {
-      left: 0;
-      width: min(46vw, 550px);
-      transform: translate3d(0, -50%, 0);
+    .snap-hero-track.snapped .atelier-left {
+      width: 46%;
+      box-shadow: 10px 0 36px rgba(0, 0, 0, 0.10);
+    }
+
+    .index-left-inner {
+      width: min(92vw, 660px);
       text-align: center;
     }
 
@@ -147,10 +142,11 @@
       transition: font-size 0.85s ease;
     }
     .snap-hero-track.snapped .index-kicker {
-      font-size: 10px;
+      font-size: 9.5px;
+      letter-spacing: 2.8px;
     }
 
-    .index-left h1 {
+    .index-left-inner h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(54px, 5.6vw, 84px);
       font-weight: 600;
@@ -162,9 +158,9 @@
       transition: font-size 0.85s cubic-bezier(0.22, 1, 0.36, 1), margin 0.85s ease;
     }
 
-    .snap-hero-track.snapped .index-left h1 {
-      font-size: clamp(40px, 4.1vw, 62px);
-      margin-bottom: 14px;
+    .snap-hero-track.snapped .index-left-inner h1 {
+      font-size: clamp(36px, 3.6vw, 54px);
+      margin-bottom: 12px;
     }
 
     .index-topic {
@@ -174,30 +170,31 @@
       text-transform: uppercase;
       line-height: 1.85;
       color: var(--text-muted);
-      margin: 0 auto 30px auto;
-      max-width: 620px;
+      margin: 0 auto 28px auto;
+      max-width: 600px;
+      text-align: center;
       transition: font-size 0.85s ease, letter-spacing 0.85s ease, margin 0.85s ease;
     }
 
     .snap-hero-track.snapped .index-topic {
-      font-size: clamp(10px, 0.88vw, 12px);
-      letter-spacing: 2.5px;
-      margin: 0 auto 24px auto;
-      max-width: 530px;
+      font-size: clamp(9.5px, 0.78vw, 11px);
+      letter-spacing: 2px;
+      margin: 0 auto 22px auto;
+      max-width: 440px;
     }
 
     .index-profile {
       display: flex;
       align-items: center;
-      gap: 20px;
-      padding: 20px 24px;
+      gap: 18px;
+      padding: 18px 22px;
       border-radius: 2px;
       background: var(--bg-glass);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
       box-shadow: 0 10px 30px var(--shadow);
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
       text-align: left;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -212,8 +209,8 @@
     }
 
     .index-logo {
-      width: 64px;
-      height: 64px;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
       flex-shrink: 0;
     }
@@ -222,12 +219,12 @@
     .index-people {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px 24px;
+      gap: 10px 20px;
       width: 100%;
     }
     .index-people small {
       display: block;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -236,268 +233,159 @@
     }
     .index-people strong {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-main);
       display: block;
-      line-height: 1.25;
+      line-height: 1.2;
     }
     .index-people span {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
     }
 
-    .right-gallery-kicker {
+    /* Nửa bên phải kiểu Dior: nền sáng/tối sạch, 4 khung hình đứng xếp ngang + chú thích bên dưới */
+    .atelier-right {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 54%;
+      height: 100%;
+      z-index: 2;
+      background: var(--atelier-right-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px clamp(20px, 3.2vw, 48px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(90px, 0, 0);
+      will-change: transform, opacity;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.65s ease,
+                  background 0.4s ease;
+    }
+
+    .snap-hero-track.snapped .atelier-right {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .atelier-right-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 2.5vw, 38px);
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin: 0 0 6px 0;
+      color: var(--text-main);
+    }
+
+    .atelier-right-sub {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 2.8px;
       text-transform: uppercase;
       color: var(--accent);
-      text-align: center;
-      margin-bottom: 2px;
+      margin: 0 0 24px 0;
     }
 
-    .portrait-grid-4 {
+    .dior-cards-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       width: 100%;
+      max-width: 700px;
     }
 
-    .portrait-tile {
+    .dior-card-link {
+      text-decoration: none;
+      color: var(--text-main);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      text-decoration: none;
-      color: var(--text-main);
-      cursor: pointer;
+      opacity: 0;
+      transform: translate3d(50px, 0, 0);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.5s ease;
     }
 
-    .portrait-img-box {
+    .snap-hero-track.snapped .dior-card-link { opacity: 1; transform: translate3d(0, 0, 0); }
+    .snap-hero-track.snapped .dior-card-link:nth-child(1) { transition-delay: 0.08s; }
+    .snap-hero-track.snapped .dior-card-link:nth-child(2) { transition-delay: 0.16s; }
+    .snap-hero-track.snapped .dior-card-link:nth-child(3) { transition-delay: 0.24s; }
+    .snap-hero-track.snapped .dior-card-link:nth-child(4) { transition-delay: 0.32s; }
+
+    .dior-portrait-frame {
       width: 100%;
-      aspect-ratio: 3 / 4.25;
-      background: #0d1321;
+      aspect-ratio: 3 / 4.2;
       border: 1px solid var(--border-color);
-      border-radius: 2px;
+      border-radius: 0;
       overflow: hidden;
+      background: #0d1321;
       position: relative;
-      box-shadow: 0 8px 20px var(--shadow);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s ease;
+      box-shadow: 0 6px 18px var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
     }
 
-    .snap-hero-track.snapped .portrait-tile:hover .portrait-img-box,
-    .portrait-tile.selected .portrait-img-box {
-      transform: translate3d(0, -5px, 0);
+    .dior-card-link:hover .dior-portrait-frame {
+      transform: translateY(-6px);
       border-color: var(--accent);
       box-shadow: var(--hover-shadow);
     }
 
-    .portrait-img-box canvas,
-    .portrait-img-box img {
+    .dior-portrait-frame canvas,
+    .dior-portrait-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .portrait-idx {
+    .dior-num-tag {
       position: absolute;
-      top: 7px;
-      left: 7px;
-      background: rgba(10, 10, 10, 0.78);
+      top: 8px;
+      left: 8px;
+      background: rgba(10, 10, 10, 0.72);
       color: #f3e5ab;
       font-family: 'Cormorant Garamond', serif;
       font-size: 13px;
       font-weight: 600;
-      padding: 2px 7px;
       letter-spacing: 1px;
+      padding: 2px 7px;
     }
 
-    .portrait-cap-title {
+    .dior-caption-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       line-height: 1.25;
-      margin-top: 9px;
+      margin: 10px 0 3px 0;
       color: var(--text-main);
+      transition: color 0.25s ease;
     }
+    .dior-card-link:hover .dior-caption-title { color: var(--accent); }
 
-    .portrait-cap-sub {
+    .dior-caption-meta {
       font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 1.3px;
+      font-weight: 500;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-top: 2px;
+      line-height: 1.4;
     }
-
-    /* Khối phải: 4 thanh ngang chạy nối đuôi nhau có flow + ô xem trước */
-    .index-right {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: min(46vw, 560px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      pointer-events: none;
-    }
-
-    .snap-hero-track.snapped .index-right {
-      pointer-events: auto;
-    }
-
-    .index-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .flow-item {
-      opacity: 0;
-      transform: translate3d(85px, 0, 0);
-      will-change: transform, opacity;
-      transition:
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.55s ease,
-        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.28s ease,
-        background 0.28s ease;
-    }
-
-    .snap-hero-track.snapped .flow-item {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .snap-hero-track.snapped .flow-1 { transition-delay: 0.06s, 0.06s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-2 { transition-delay: 0.14s, 0.14s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-3 { transition-delay: 0.22s, 0.22s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-4 { transition-delay: 0.30s, 0.30s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-5 { transition-delay: 0.38s, 0.38s, 0s, 0s, 0s; }
-
-    .index-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 20px;
-      border-radius: 2px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 8px 22px var(--shadow);
-      text-decoration: none;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .snap-hero-track.snapped .index-row:hover {
-      transform: translate3d(6px, -4px, 0);
-      border-color: var(--accent);
-      background: var(--bg-card);
-      box-shadow: var(--hover-shadow);
-    }
-
-    .index-row.selected {
-      border-color: var(--accent);
-      background: var(--bg-card);
-      box-shadow: 0 12px 28px rgba(184, 151, 74, 0.14);
-    }
-
-    .index-row-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      text-align: left;
-    }
-
-    .index-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      font-weight: 600;
-      color: var(--accent);
-      line-height: 1;
-    }
-
-    .index-row-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-
-    .index-row-tag {
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .index-arrow {
-      font-size: 15px;
-      color: var(--accent);
-      font-weight: 600;
-      transition: transform 0.25s ease;
-    }
-    .index-row:hover .index-arrow {
-      transform: translateX(4px);
-    }
-
-    .index-preview-box {
-      padding: 16px 22px;
-      border-radius: 2px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 10px 26px var(--shadow);
-      text-align: left;
-    }
-
-    .snap-hero-track.snapped .index-preview-box:hover {
-      transform: translate3d(0, -4px, 0);
-      border-color: var(--accent);
-      box-shadow: var(--hover-shadow);
-    }
-
-    .preview-kicker {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .preview-desc {
-      font-size: 12px;
-      line-height: 1.68;
-      color: var(--text-muted);
-      margin: 0 0 10px 0;
-    }
-
-    .preview-link {
-      display: inline-block;
-      text-decoration: none;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .preview-link:hover { text-decoration: underline; }
 
     .snap-hint {
       position: absolute;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 3;
+      z-index: 4;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 3px;
@@ -1017,17 +905,17 @@
 </head>
 <body>
 
-  <!-- HERO: TRÁI TIÊU ĐỀ CĂN GIỮA -> SNAP 1 NHỊP CHẠY NGANG 4 THANH NGANG + Ô XEM TRƯỚC -->
+  <!-- HERO KIỂU DIOR: TRÁI VIDEO + TIÊU ĐỀ CĂN GIỮA -> SNAP 1 NHỊP BUNG 4 KHUNG ĐỨNG BÊN PHẢI -->
   <section class="snap-hero-track" id="home">
     <div class="snap-hero-sticky">
       <div class="index-bg">
-        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite1.mp4"></video>
+        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
       </div>
       <div class="index-tint"></div>
 
-      <div class="index-stage">
-        <!-- Khối trái -->
-        <div class="index-left">
+      <!-- Cột trái: Ban đầu rộng 100% căn giữa màn hình; khi snap thu gọn còn 46% bên trái -->
+      <div class="atelier-left">
+        <div class="index-left-inner">
           <span class="index-kicker">MULTI-DOMAIN DATA PORTFOLIO</span>
           <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
           <p class="index-topic lang"
@@ -1052,56 +940,50 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Khối phải: 4 ô ảnh đứng xếp ngang + chú thích chạy có flow khi snap -->
-        <div class="index-right">
-          <div class="right-gallery-kicker lang" data-vi="Danh Mục 4 Mô Hình" data-en="Four Research Modules">Danh Mục 4 Mô Hình</div>
-          <div class="portrait-grid-4">
-            <a href="#sec-brown" class="portrait-tile flow-item flow-1 selected" onmouseenter="selectPreview(0)" onclick="selectPreview(0)">
-              <div class="portrait-img-box">
-                <canvas id="pTile01"></canvas>
-                <span class="portrait-idx">01</span>
-              </div>
-              <div class="portrait-cap-title lang" data-vi="Brown 3D" data-en="Brown 3D">Brown 3D</div>
-              <div class="portrait-cap-sub">Wiener [-5, 5]³</div>
-            </a>
+      <!-- Cột phải kiểu Dior: 4 khung hình đứng trực quan khoa học xếp ngang + chú thích -->
+      <div class="atelier-right">
+        <h2 class="atelier-right-heading lang" data-vi="Các Mô Hình Nghiên Cứu" data-en="Research Models">Các Mô Hình Nghiên Cứu</h2>
+        <p class="atelier-right-sub lang" data-vi="Bốn Bài Toán · 25CKDL" data-en="Four Modules · 25CKDL">Bốn Bài Toán · 25CKDL</p>
 
-            <a href="#sec-stock" class="portrait-tile flow-item flow-2" onmouseenter="selectPreview(1)" onclick="selectPreview(1)">
-              <div class="portrait-img-box">
-                <canvas id="pTile02"></canvas>
-                <span class="portrait-idx">02</span>
-              </div>
-              <div class="portrait-cap-title lang" data-vi="Cổ Phiếu ABC" data-en="ABC Stock">Cổ Phiếu ABC</div>
-              <div class="portrait-cap-sub">sv05 · SMA/RSI</div>
-            </a>
+        <div class="dior-cards-row">
+          <a href="#sec-brown" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <canvas id="diorThumb01"></canvas>
+              <span class="dior-num-tag">01</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Brown 3D" data-en="Brown 3D">Brown 3D</div>
+            <div class="dior-caption-meta">Wiener [-5, 5]³</div>
+          </a>
 
-            <a href="#sec-chol" class="portrait-tile flow-item flow-3" onmouseenter="selectPreview(2)" onclick="selectPreview(2)">
-              <div class="portrait-img-box">
-                <canvas id="pTile03"></canvas>
-                <span class="portrait-idx">03</span>
-              </div>
-              <div class="portrait-cap-title lang" data-vi="Cholesterol" data-en="Cholesterol">Cholesterol</div>
-              <div class="portrait-cap-sub">OLS · R² 0,88</div>
-            </a>
+          <a href="#sec-stock" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <canvas id="diorThumb02"></canvas>
+              <span class="dior-num-tag">02</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Cổ Phiếu sv05" data-en="Stock sv05">Cổ Phiếu sv05</div>
+            <div class="dior-caption-meta">365d · +164,5%</div>
+          </a>
 
-            <a href="#sec-macro" class="portrait-tile flow-item flow-4" onmouseenter="selectPreview(3)" onclick="selectPreview(3)">
-              <div class="portrait-img-box">
-                <img src="p4_ban_do_nhiet.png" alt="Kinh tế vĩ mô Việt Nam" onerror="this.style.display='none'; document.getElementById('pTile04Fallback').style.display='block';" />
-                <canvas id="pTile04Fallback" style="display:none;"></canvas>
-                <span class="portrait-idx">04</span>
-              </div>
-              <div class="portrait-cap-title lang" data-vi="Vĩ Mô VN" data-en="VN Macro">Vĩ Mô VN</div>
-              <div class="portrait-cap-sub">1985–2024</div>
-            </a>
-          </div>
+          <a href="#sec-chol" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <canvas id="diorThumb03"></canvas>
+              <span class="dior-num-tag">03</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Cholesterol" data-en="Cholesterol">Cholesterol</div>
+            <div class="dior-caption-meta">OLS · R² 0,8815</div>
+          </a>
 
-          <div class="index-preview-box flow-item flow-5">
-            <div class="preview-kicker" id="previewKicker">01 / SIMULATION</div>
-            <p class="preview-desc" id="previewDesc">
-              Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.
-            </p>
-            <a href="#sec-brown" class="preview-link lang" id="previewLink" data-vi="Xem chi tiết bài toán ↓" data-en="Jump to section ↓">Xem chi tiết bài toán ↓</a>
-          </div>
+          <a href="#sec-macro" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <img src="p4_ban_do_nhiet.png" alt="Kinh tế vĩ mô Việt Nam" onerror="this.style.display='none'; document.getElementById('diorThumb04Fallback').style.display='block';" />
+              <canvas id="diorThumb04Fallback" style="display:none;"></canvas>
+              <span class="dior-num-tag">04</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Vĩ Mô VN" data-en="VN Macro">Vĩ Mô VN</div>
+            <div class="dior-caption-meta">1985–2024 · 4 Eras</div>
+          </a>
         </div>
       </div>
 
@@ -1320,86 +1202,84 @@
       </div>
     </section>
 
-    <!-- PHẦN 03: HỒI QUY TUYẾN TÍNH CHOLESTEROL (TỐI ƯU NHẸ MƯỢT, ĐÚNG CÔNG THỨC PYTHON) -->
+    <!-- PHẦN 03: HỒI QUY TUYẾN TÍNH CHOLESTEROL -->
     <section class="section-block scroll-offset" id="sec-chol">
-      <div class="section-kicker">03 / LINEAR REGRESSION · HEALTH.CSV</div>
+      <div class="section-kicker">03 / LINEAR REGRESSION</div>
       <h2 class="lang" data-vi="Hồi Quy Tuyến Tính Dự Đoán Lượng Cholesterol" data-en="Linear Regression for Cholesterol Prediction">
         Hồi Quy Tuyến Tính Dự Đoán Lượng Cholesterol
       </h2>
       <p class="section-desc lang"
-         data-vi="Mô hình OLS (M1: age, M2: bmi, M3: age + bmi) kiểm định LOO-CV trên health.csv (n = 18), tích hợp thang đo BMI và khoảng dự báo 95%."
-         data-en="OLS models (M1: age, M2: bmi, M3: age + bmi) with LOO-CV on health.csv (n = 18), integrated with BMI scale and 95% prediction interval.">
-        Mô hình OLS (M1: age, M2: bmi, M3: age + bmi) kiểm định LOO-CV trên health.csv (n = 18), tích hợp thang đo BMI và khoảng dự báo 95%.
+         data-vi="So sánh ba mô hình hồi quy tuyến tính trên tập dữ liệu health.csv (n = 18), kết hợp công cụ tính chỉ số BMI theo thang phân loại WHO và dự đoán tức thì."
+         data-en="Comparing three OLS regression models on health.csv (n = 18), integrated with a WHO BMI calculator and real-time Cholesterol estimator.">
+        So sánh ba mô hình hồi quy tuyến tính trên tập dữ liệu health.csv (n = 18), kết hợp công cụ tính chỉ số BMI theo thang phân loại WHO và dự đoán tức thì.
       </p>
 
       <div class="split-grid">
         <div class="card-box">
-          <div class="field" style="margin-bottom:12px;">
-            <label class="lang" data-vi="Mô hình hồi quy (OLS)" data-en="OLS Model">Mô hình hồi quy (OLS)</label>
+          <div class="field" style="margin-bottom:14px;">
+            <label class="lang" data-vi="Mô hình hồi quy" data-en="Regression Model">Mô hình hồi quy</label>
             <select id="cholModel" class="select" onchange="updateChol()">
-              <option value="m3">M3: age + bmi (Đa biến)</option>
-              <option value="m1">M1: age (Đơn biến Tuổi)</option>
-              <option value="m2">M2: bmi (Đơn biến BMI)</option>
+              <option value="th3">TH3 · f(Age, BMI) — R² = 0,8815</option>
+              <option value="th1">TH1 · f(Age) — R² = 0,8775</option>
+              <option value="th2">TH2 · f(BMI) — R² = 0,4808</option>
             </select>
           </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
             <div class="field">
-              <label>Chiều cao (cm): <strong id="h2Val" style="color:var(--accent);">170.0</strong></label>
-              <input type="range" id="inHeight" min="120" max="210" step="0.5" value="170" style="accent-color:#2563eb;" oninput="updateChol()" />
+              <label class="lang" data-vi="Chiều cao (cm)" data-en="Height (cm)">Chiều cao (cm)</label>
+              <input type="number" id="inHeight" class="input" value="165" min="120" max="220" oninput="updateChol()" />
             </div>
             <div class="field">
-              <label>Cân nặng (kg): <strong id="w2Val" style="color:var(--accent);">65.0</strong></label>
-              <input type="range" id="inWeight" min="30" max="150" step="0.5" value="65" style="accent-color:#2563eb;" oninput="updateChol()" />
+              <label class="lang" data-vi="Cân nặng (kg)" data-en="Weight (kg)">Cân nặng (kg)</label>
+              <input type="number" id="inWeight" class="input" value="58" min="30" max="160" oninput="updateChol()" />
             </div>
           </div>
-
-          <div class="field" style="margin-bottom:10px;">
-            <label>Tuổi (năm): <strong id="ageDisplay" style="color:var(--accent);">35</strong></label>
-            <input type="range" id="inAge" min="15" max="80" step="1" value="35" style="accent-color:#2563eb;" oninput="updateChol()" />
+          <div class="field">
+            <label><span class="lang" data-vi="Tuổi (năm):" data-en="Age (years):">Tuổi (năm):</span> <strong id="ageDisplay" style="color:var(--accent);">35</strong></label>
+            <input type="range" id="inAge" min="18" max="75" value="35" style="accent-color:var(--accent);" oninput="updateChol()" />
           </div>
 
           <div class="gauge-box">
             <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:600;">
-              <span>BMI (14 – 42 kg/m²)</span>
-              <span id="bmiBadge">Bình thường (Normal)</span>
+              <span class="lang" data-vi="Thang đo BMI (WHO)" data-en="WHO BMI Scale">Thang đo BMI (WHO)</span>
+              <span id="bmiBadge" style="color:var(--up-color);">Normal</span>
             </div>
-            <div class="gauge-bar"><div class="gauge-pin" id="bmiPin" style="left:30%;"></div></div>
-            <div class="gauge-scale"><span>14</span><span>18.5</span><span>25</span><span>30</span><span>35</span><span>40</span></div>
+            <div class="gauge-bar"><div class="gauge-pin" id="bmiPin" style="left:35%;"></div></div>
+            <div class="gauge-scale"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40+</span></div>
           </div>
 
           <div class="res-pair">
             <div class="res-box">
-              <small>Chỉ số BMI</small>
-              <strong id="outBmi">22.49</strong>
-              <span id="outRisk" style="font-size:11px; color:var(--text-muted);">Nguy cơ: Trung bình</span>
+              <small class="lang" data-vi="Chỉ số BMI" data-en="Body Mass Index">Chỉ số BMI</small>
+              <strong id="outBmi">21.30</strong>
+              <span id="outRisk" style="font-size:11px; color:var(--text-muted);">Average</span>
             </div>
             <div class="res-box">
-              <small>Cholesterol dự đoán</small>
-              <strong id="outChol" style="color:#e11d48;">4.40</strong>
-              <span id="outCi" style="font-size:10.5px; color:var(--text-muted);">95% PI: —</span>
+              <small class="lang" data-vi="Cholesterol dự đoán" data-en="Predicted Cholesterol">Cholesterol dự đoán</small>
+              <strong id="outChol">3.06</strong>
+              <span style="font-size:11px; color:var(--text-muted);">mmol/L</span>
             </div>
           </div>
-
-          <div id="outDomainNote" style="margin-top:12px; padding:8px 10px; font-size:11px; border:1px solid var(--border-color); background:var(--bg-subtle);"></div>
-          <div style="margin-top:10px;"><button onclick="resetChol()">Đặt về mẫu</button></div>
         </div>
 
         <div class="card-box">
-          <div id="cholPlot" class="plot-area" style="height:310px;"></div>
-          <div class="table-scroll" style="margin-top:12px; max-height:none;">
+          <div id="cholPlot" class="plot-area" style="height:320px;"></div>
+          <div class="table-scroll" style="margin-top:14px; max-height:none;">
             <table>
               <thead>
                 <tr>
-                  <th>Mô hình</th>
-                  <th>Phương trình OLS</th>
+                  <th class="lang" data-vi="Mô hình" data-en="Model">Mô hình</th>
+                  <th class="lang" data-vi="Phương trình" data-en="Equation">Phương trình</th>
                   <th>R²</th>
-                  <th>R² h.chỉnh</th>
                   <th>RMSE</th>
-                  <th>LOO RMSE</th>
+                  <th>MAE</th>
                 </tr>
               </thead>
-              <tbody id="cholMetricsBody"></tbody>
+              <tbody>
+                <tr><td>TH1: f(Age)</td><td>1.089 + 0.058·Age</td><td>0.8775</td><td>0.285</td><td>0.244</td></tr>
+                <tr><td>TH2: f(BMI)</td><td>-2.832 + 0.264·BMI</td><td>0.4808</td><td>0.587</td><td>0.465</td></tr>
+                <tr><td>TH3: f(Age, BMI)</td><td>0.455 + 0.054·Age + 0.033·BMI</td><td>0.8815</td><td>0.281</td><td>0.247</td></tr>
+              </tbody>
             </table>
           </div>
         </div>
@@ -1515,7 +1395,7 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. SNAP 1 NHỊP: CHỮ THU NHỎ + 4 THANH NGANG CHẠY CÓ FLOW
+       1. SNAP 1 NHỊP: TRÁI THU 46% + PHẢI BUNG 4 KHUNG ĐỨNG KIỂU DIOR
        ========================================================= */
     const snapHero = document.getElementById('home');
     window.addEventListener('scroll', () => {
@@ -1527,115 +1407,87 @@
       }
     }, { passive: true });
 
-    const PREVIEWS = [
-      {
-        kicker: "01 / SIMULATION",
-        href: "#sec-brown",
-        vi: "Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.",
-        en: "Discretizing a 3D Wiener process with NumPy under elastic reflection boundaries in [-5, 5]³, displaying 3D trajectories alongside orthogonal xy, yz, xz projections."
-      },
-      {
-        kicker: "02 / FINANCIAL DASHBOARD",
-        href: "#sec-stock",
-        vi: "Tiền xử lý 365 phiên giao dịch từ tệp sv05.tsv (7 mốc/ngày, biên độ ±10%) sang cấu trúc chuẩn OHLC kèm đường trung bình động MA10, MA30.",
-        en: "Aggregating 365 trading sessions from sv05.tsv (7 intraday ticks/day, ±10% band) into OHLC metrics with MA10 and MA30 moving averages."
-      },
-      {
-        kicker: "03 / LINEAR REGRESSION",
-        href: "#sec-chol",
-        vi: "So sánh ba mô hình hồi quy tuyến tính trên tập dữ liệu health.csv (n = 18), kết hợp công cụ tính chỉ số BMI theo thang phân loại WHO và dự đoán tức thì.",
-        en: "Comparing three OLS regression models on health.csv (n = 18), integrated with a WHO BMI calculator and real-time Cholesterol estimator."
-      },
-      {
-        kicker: "04 / MACROECONOMICS",
-        href: "#sec-macro",
-        vi: "Khảo sát chuỗi dữ liệu vĩ mô giai đoạn 1985–2024 qua 4 giai đoạn kinh tế, đánh giá cú sốc lạm phát, đại dịch COVID-19 và bản đồ nhiệt theo thập niên.",
-        en: "Analyzing Vietnam's 1985–2024 macroeconomic time series across four eras, inflation shocks, COVID-19 impact, and decade heatmaps."
-      }
-    ];
-
-    function drawPortraitTiles() {
-      const t1 = document.getElementById('pTile01');
-      if (t1) {
-        const ctx = t1.getContext('2d');
-        t1.width = 220; t1.height = 312;
-        ctx.fillStyle = '#0d1321'; ctx.fillRect(0, 0, 220, 312);
-        ctx.strokeStyle = 'rgba(184, 151, 74, 0.45)'; ctx.strokeRect(32, 72, 156, 156);
-        ctx.strokeStyle = 'rgba(184, 151, 74, 0.22)'; ctx.strokeRect(50, 54, 156, 156);
+    /* =========================================================
+       VẼ 4 HÌNH MINH HỌA KHOA HỌC TỐI GIẢN CHO 4 KHUNG ĐỨNG KIỂU DIOR
+       ========================================================= */
+    function renderDiorPortraitThumbnails() {
+      // 01: Brown 3D trajectories in [-5, 5]^3
+      const c1 = document.getElementById('diorThumb01');
+      if (c1) {
+        const ctx = c1.getContext('2d');
+        c1.width = 240; c1.height = 336;
+        ctx.fillStyle = '#0d1321'; ctx.fillRect(0, 0, 240, 336);
+        ctx.strokeStyle = 'rgba(184, 151, 74, 0.45)'; ctx.lineWidth = 1;
+        ctx.strokeRect(36, 84, 168, 168);
+        ctx.strokeStyle = 'rgba(184, 151, 74, 0.22)';
+        ctx.strokeRect(56, 64, 168, 168);
         const cols = ['#FF9AA2', '#7BDEC3', '#9DABDD'];
-        let s = 23;
+        let s = 17;
         const rnd = () => { s = (s * 16807) % 2147483647; return (s / 2147483647) - 0.5; };
         cols.forEach((col, idx) => {
-          let x = 110 + (idx - 1) * 12, y = 150;
+          let x = 120 + (idx - 1) * 14, y = 168;
           ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x, y);
           for (let i = 0; i < 65; i++) {
-            x = Math.max(42, Math.min(178, x + rnd() * 14));
-            y = Math.max(82, Math.min(218, y + rnd() * 14));
+            x = Math.max(46, Math.min(194, x + rnd() * 14));
+            y = Math.max(94, Math.min(242, y + rnd() * 14));
             ctx.lineTo(x, y);
           }
           ctx.stroke();
         });
       }
 
-      const t2 = document.getElementById('pTile02');
-      if (t2) {
-        const ctx = t2.getContext('2d');
-        t2.width = 220; t2.height = 312;
-        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 220, 312);
-        const pts = [215, 228, 245, 200, 170, 180, 128, 148, 82, 118, 138];
+      // 02: Stock sv05 curve on warm ivory
+      const c2 = document.getElementById('diorThumb02');
+      if (c2) {
+        const ctx = c2.getContext('2d');
+        c2.width = 240; c2.height = 336;
+        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 240, 336);
+        const pts = [230, 245, 265, 220, 185, 195, 140, 160, 88, 130, 150];
         ctx.beginPath();
         pts.forEach((y, i) => {
-          const x = 18 + (i / (pts.length - 1)) * 184;
+          const x = 20 + (i / (pts.length - 1)) * 200;
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         });
-        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.4; ctx.stroke();
-        ctx.lineTo(202, 270); ctx.lineTo(18, 270); ctx.closePath();
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.12)'; ctx.fill();
+        ctx.strokeStyle = '#b8974a'; ctx.lineWidth = 2.4; ctx.stroke();
+        ctx.lineTo(220, 290); ctx.lineTo(20, 290); ctx.closePath();
+        ctx.fillStyle = 'rgba(184, 151, 74, 0.14)'; ctx.fill();
+        ctx.fillStyle = '#28B498'; ctx.beginPath(); ctx.arc(20 + (8 / 10) * 200, 88, 5, 0, Math.PI * 2); ctx.fill();
       }
 
-      const t3 = document.getElementById('pTile03');
-      if (t3) {
-        const ctx = t3.getContext('2d');
-        t3.width = 220; t3.height = 312;
-        ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 220, 312);
-        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
-        ctx.beginPath(); ctx.moveTo(28, 248); ctx.lineTo(192, 64); ctx.stroke(); ctx.setLineDash([]);
-        let s = 47;
+      // 03: Cholesterol OLS scatter + trendline
+      const c3 = document.getElementById('diorThumb03');
+      if (c3) {
+        const ctx = c3.getContext('2d');
+        c3.width = 240; c3.height = 336;
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 240, 336);
+        ctx.strokeStyle = 'rgba(184, 151, 74, 0.85)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(32, 265); ctx.lineTo(208, 72); ctx.stroke(); ctx.setLineDash([]);
+        let s = 99;
         const rnd = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
         for (let i = 0; i < 18; i++) {
           const t = i / 17;
-          ctx.fillStyle = '#2563eb';
-          ctx.beginPath();
-          ctx.arc(32 + t * 156 + (rnd() - 0.5) * 18, 240 - t * 165 + (rnd() - 0.5) * 22, 4.2, 0, Math.PI * 2);
-          ctx.fill();
+          const px = 36 + t * 168 + (rnd() - 0.5) * 22;
+          const py = 258 - t * 178 + (rnd() - 0.5) * 26;
+          ctx.fillStyle = '#28B498'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
         }
       }
 
-      const t4 = document.getElementById('pTile04Fallback');
-      if (t4) {
-        const ctx = t4.getContext('2d');
-        t4.width = 220; t4.height = 312;
-        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 220, 312);
-        const pal = ['#e0f2fe', '#bae6fd', '#fde68a', '#fca5a5', '#f87171', '#b91c1c'];
-        let s = 83;
-        for (let r = 0; r < 7; r++) {
-          for (let c = 0; c < 4; c++) {
+      // 04 fallback heatmap if p4_ban_do_nhiet.png isn't loaded locally
+      const c4 = document.getElementById('diorThumb04Fallback');
+      if (c4) {
+        const ctx = c4.getContext('2d');
+        c4.width = 240; c4.height = 336;
+        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 240, 336);
+        const palette = ['#e0f2fe', '#bae6fd', '#fde68a', '#fca5a5', '#f87171', '#b91c1c'];
+        let s = 71;
+        for (let r = 0; r < 8; r++) {
+          for (let col = 0; col < 5; col++) {
             s = (s * 16807) % 2147483647;
-            ctx.fillStyle = pal[s % pal.length];
-            ctx.fillRect(24 + c * 44, 54 + r * 30, 38, 24);
+            ctx.fillStyle = palette[s % palette.length];
+            ctx.fillRect(28 + col * 38, 60 + r * 28, 32, 22);
           }
         }
       }
-    }
-
-    function selectPreview(idx) {
-      const rows = document.querySelectorAll(".portrait-tile");
-      rows.forEach((r, i) => r.classList.toggle("selected", i === idx));
-      const item = PREVIEWS[idx];
-      if (!item) return;
-      document.getElementById("previewKicker").textContent = item.kicker;
-      document.getElementById("previewDesc").textContent = isEnglish ? item.en : item.vi;
-      document.getElementById("previewLink").href = item.href;
     }
 
     /* =========================================================
@@ -1649,7 +1501,7 @@
       const isDark = document.body.classList.contains('dark-mode');
       themeToggle.innerText = isDark ? 'LIGHT' : 'DARK';
 
-      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite1.mp4';
+      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite.mp4';
       heroVideo.load();
       heroVideo.play().catch(() => {});
 
@@ -2241,228 +2093,76 @@
     }
 
     /* =========================================================
-       5. PHẦN 03: HỒI QUY CHOLESTEROL — NHẸ MƯỢT, ĐÚNG CÔNG THỨC PYTHON
+       5. PHẦN 03: HỒI QUY CHOLESTEROL
        ========================================================= */
-    let healthRows = [
-      [22.0, 20.1, 3.6], [25.0, 21.4, 3.9], [28.0, 22.0, 4.1], [31.0, 23.2, 4.3],
-      [34.0, 21.8, 4.2], [37.0, 24.5, 4.7], [40.0, 23.8, 4.6], [43.0, 25.1, 5.0],
-      [46.0, 24.0, 4.9], [49.0, 26.2, 5.3], [52.0, 25.4, 5.2], [55.0, 27.0, 5.6],
-      [58.0, 26.5, 5.5], [61.0, 28.1, 5.9], [64.0, 27.2, 5.8], [67.0, 28.6, 6.1],
-      [70.0, 27.8, 6.0], [73.0, 29.0, 6.3]
+    let healthData = [
+      { Age: 20, BMI: 19.8, Cholesterol: 1.9 }, { Age: 22, BMI: 20.5, Cholesterol: 2.2 },
+      { Age: 25, BMI: 21.2, Cholesterol: 2.5 }, { Age: 26, BMI: 21.8, Cholesterol: 2.4 },
+      { Age: 29, BMI: 22.4, Cholesterol: 2.9 }, { Age: 31, BMI: 22.8, Cholesterol: 2.8 },
+      { Age: 34, BMI: 22.6, Cholesterol: 3.1 }, { Age: 37, BMI: 23.1, Cholesterol: 3.0 },
+      { Age: 40, BMI: 23.0, Cholesterol: 3.3 }, { Age: 43, BMI: 23.5, Cholesterol: 3.6 },
+      { Age: 46, BMI: 24.1, Cholesterol: 3.8 }, { Age: 48, BMI: 24.8, Cholesterol: 3.9 },
+      { Age: 50, BMI: 25.1, Cholesterol: 4.1 }, { Age: 52, BMI: 25.5, Cholesterol: 4.0 },
+      { Age: 55, BMI: 25.9, Cholesterol: 4.2 }, { Age: 58, BMI: 26.2, Cholesterol: 4.4 },
+      { Age: 60, BMI: 26.4, Cholesterol: 4.3 }, { Age: 63, BMI: 26.7, Cholesterol: 4.6 }
     ];
-
-    const BMI_BANDS = [
-      [0, 18.5, "Thiếu cân (Underweight)", "Thấp", "#38bdf8"],
-      [18.5, 25, "Bình thường (Normal)", "Trung bình", "#22c55e"],
-      [25, 30, "Thừa cân (Overweight)", "Tăng nhẹ", "#facc15"],
-      [30, 35, "Béo phì độ I (Obese I)", "Vừa", "#fb923c"],
-      [35, 40, "Béo phì độ II (Obese II)", "Nặng", "#ef4444"],
-      [40, 99, "Béo phì độ III (Obese III)", "Rất nặng", "#991b1b"]
-    ];
-
-    function calcBmiPy(hCm, wKg) {
-      return wKg / Math.pow(hCm / 100.0, 2);
-    }
-
-    function bmiCatPy(bmi) {
-      for (const [lo, hi, name, risk, col] of BMI_BANDS) {
-        if (bmi >= lo && bmi < hi) return { name, risk, col };
-      }
-      return { name: BMI_BANDS[5][2], risk: BMI_BANDS[5][3], col: BMI_BANDS[5][4] };
-    }
-
-    function solveSys(A, b) {
-      const m = b.length;
-      const aug = A.map((r, i) => [...r, b[i]]);
-      for (let c = 0; c < m; c++) {
-        let piv = c;
-        for (let r = c + 1; r < m; r++) if (Math.abs(aug[r][c]) > Math.abs(aug[piv][c])) piv = r;
-        [aug[c], aug[piv]] = [aug[piv], aug[c]];
-        const d = aug[c][c] || 1e-12;
-        for (let j = c; j <= m; j++) aug[c][j] /= d;
-        for (let r = 0; r < m; r++) if (r !== c) {
-          const f = aug[r][c];
-          for (let j = c; j <= m; j++) aug[r][j] -= f * aug[c][j];
-        }
-      }
-      return aug.map(r => r[m]);
-    }
-
-    function invMat(M) {
-      const n = M.length;
-      return Array.from({ length: n }, (_, c) => solveSys(M, Array.from({ length: n }, (_, i) => (i === c ? 1 : 0))));
-    }
-
-    function quad(x, inv) {
-      let s = 0;
-      for (let i = 0; i < x.length; i++) {
-        let r = 0;
-        for (let j = 0; j < x.length; j++) r += inv[i][j] * x[j];
-        s += x[i] * r;
-      }
-      return s;
-    }
-
-    function fitOlsPy(rows, feats) {
-      const n = rows.length, k = feats.length, p = k + 1;
-      const Xd = rows.map(r => [1.0, ...feats.map(idx => r[idx])]);
-      const y = rows.map(r => r[2]);
-      const xtx = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => Xd.reduce((a, row) => a + row[i] * row[j], 0)));
-      const xty = Array.from({ length: p }, (_, i) => Xd.reduce((a, row, idx) => a + row[i] * y[idx], 0));
-      const beta = solveSys(xtx, xty);
-      const inv = invMat(xtx);
-      const yhat = Xd.map(row => row.reduce((a, v, i) => a + v * beta[i], 0));
-      const res = y.map((v, i) => v - yhat[i]);
-      const rss = res.reduce((a, v) => a + v * v, 0);
-      const s = Math.sqrt(rss / Math.max(1, n - p));
-      const yMean = y.reduce((a, b) => a + b, 0) / n;
-      const tss = y.reduce((a, v) => a + (v - yMean) ** 2, 0);
-      const r2 = tss ? 1 - rss / tss : 0;
-      const adjR2 = n > k + 1 ? 1 - (1 - r2) * (n - 1) / (n - k - 1) : r2;
-      const rmse = Math.sqrt(rss / n);
-
-      let looErr = 0;
-      for (let i = 0; i < n; i++) {
-        const sub = rows.filter((_, idx) => idx !== i);
-        const fSub = fitOlsPy(sub, feats);
-        const predI = [1.0, ...feats.map(idx => rows[i][idx])].reduce((a, v, j) => a + v * fSub.beta[j], 0);
-        looErr += (y[i] - predI) ** 2;
-      }
-      return { beta, inv, s, r2, adjR2, rmse, looRmse: Math.sqrt(looErr / n) };
-    }
-
-    function resetChol() {
-      document.getElementById('inHeight').value = 170;
-      document.getElementById('inWeight').value = 65;
-      document.getElementById('inAge').value = 35;
-      document.getElementById('cholModel').value = 'm3';
-      updateChol();
-    }
 
     async function loadHealthData() {
       try {
         const res = await fetch('health.csv');
         if (!res.ok) throw new Error('fallback');
         const txt = await res.text();
-        const lines = txt.trim().split(/\r?\n/);
-        const hdr = lines[0].toLowerCase().split(',').map(s => s.trim());
-        const ia = hdr.indexOf('age') >= 0 ? hdr.indexOf('age') : 0;
-        const ib = hdr.indexOf('bmi') >= 0 ? hdr.indexOf('bmi') : 1;
-        const ic = hdr.indexOf('chol') >= 0 ? hdr.indexOf('chol') : (hdr.indexOf('cholesterol') >= 0 ? hdr.indexOf('cholesterol') : 2);
-        const parsed = lines.slice(1).map(l => {
+        const parsed = txt.trim().split(/\r?\n/).slice(1).map(l => {
           const p = l.split(',').map(Number);
-          return [p[ia], p[ib], p[ic]];
-        }).filter(r => r.every(x => !isNaN(x)));
-        if (parsed.length >= 6) healthRows = parsed;
+          return { Age: p[0], BMI: p[1], Cholesterol: p[2] };
+        }).filter(r => !isNaN(r.Age) && !isNaN(r.BMI) && !isNaN(r.Cholesterol));
+        if (parsed.length >= 10) healthData = parsed;
       } catch {}
       updateChol();
     }
 
-    function updateChol() {
-      const h = Math.max(100, Number(document.getElementById('inHeight').value) || 170);
-      const w = Math.max(25, Number(document.getElementById('inWeight').value) || 65);
-      const age = Number(document.getElementById('inAge').value) || 35;
-      const sel = document.getElementById('cholModel').value || 'm3';
+    function classifyBmi(bmi) {
+      if (bmi < 18.5) return { cat: isEnglish ? 'Underweight' : 'Thiếu cân (Underweight)', risk: isEnglish ? 'Low risk' : 'Nguy cơ thấp', color: '#60a5fa' };
+      if (bmi < 25.0) return { cat: isEnglish ? 'Normal' : 'Bình thường (Normal)', risk: isEnglish ? 'Average risk' : 'Nguy cơ trung bình', color: 'var(--up-color)' };
+      if (bmi < 30.0) return { cat: isEnglish ? 'Overweight' : 'Thừa cân (Overweight)', risk: isEnglish ? 'Mildly increased' : 'Tăng nhẹ', color: '#f59e0b' };
+      if (bmi < 35.0) return { cat: isEnglish ? 'Obese Class I' : 'Béo phì độ I', risk: isEnglish ? 'Moderate' : 'Trung bình – Cao', color: '#f97316' };
+      if (bmi < 40.0) return { cat: isEnglish ? 'Obese Class II' : 'Béo phì độ II', risk: isEnglish ? 'Severe' : 'Nghiêm trọng', color: '#ef4444' };
+      return { cat: isEnglish ? 'Obese Class III' : 'Béo phì độ III', risk: isEnglish ? 'Very Severe' : 'Rất nghiêm trọng', color: '#991b1b' };
+    }
 
-      document.getElementById('h2Val').textContent = h.toFixed(1);
-      document.getElementById('w2Val').textContent = w.toFixed(1);
+    function updateChol() {
+      const h = Math.max(100, Number(document.getElementById('inHeight').value) || 165);
+      const w = Math.max(25, Number(document.getElementById('inWeight').value) || 58);
+      const age = Number(document.getElementById('inAge').value) || 35;
+      const model = document.getElementById('cholModel').value;
       document.getElementById('ageDisplay').textContent = age;
 
-      const bmi = calcBmiPy(h, w);
-      const cat = bmiCatPy(bmi);
+      const bmi = w / Math.pow(h / 100, 2);
+      let chol = 0;
+      if (model === 'th1') chol = 1.089 + 0.058 * age;
+      else if (model === 'th2') chol = -2.832 + 0.264 * bmi;
+      else chol = 0.455458 + 0.054052 * age + 0.033364 * bmi;
+
+      const info = classifyBmi(bmi);
       document.getElementById('outBmi').textContent = bmi.toFixed(2);
-      document.getElementById('bmiBadge').textContent = cat.name;
-      document.getElementById('bmiBadge').style.color = cat.col;
-      document.getElementById('outRisk').textContent = `Nguy cơ: ${cat.risk}`;
-      const pinPct = ((Math.min(Math.max(bmi, 14.0), 42.0) - 14.0) / 28.0) * 100;
-      document.getElementById('bmiPin').style.left = pinPct.toFixed(1) + '%';
+      document.getElementById('outChol').textContent = chol.toFixed(2);
+      document.getElementById('bmiBadge').textContent = info.cat;
+      document.getElementById('bmiBadge').style.color = info.color;
+      document.getElementById('outRisk').textContent = info.risk;
+      document.getElementById('bmiPin').style.left = Math.max(2, Math.min(98, ((bmi - 15) / 27) * 100)) + '%';
 
-      const m1 = fitOlsPy(healthRows, [0]);
-      const m2 = fitOlsPy(healthRows, [1]);
-      const m3 = fitOlsPy(healthRows, [0, 1]);
+      const isBmiAxis = model === 'th2';
+      const xData = healthData.map(d => isBmiAxis ? d.BMI : d.Age);
+      const yData = healthData.map(d => d.Cholesterol);
+      const xMin = Math.min(...xData) - 1, xMax = Math.max(...xData) + 1;
+      const lineY = isBmiAxis ? [-2.832 + 0.264 * xMin, -2.832 + 0.264 * xMax] : [1.089 + 0.058 * xMin, 1.089 + 0.058 * xMax];
 
-      const rowsInfo = [
-        { key: 'm1', name: 'M1: age', fit: m1, eq: `chol = ${m1.beta[0].toFixed(3)} ${m1.beta[1] >= 0 ? '+' : ''}${m1.beta[1].toFixed(4)}·age` },
-        { key: 'm2', name: 'M2: bmi', fit: m2, eq: `chol = ${m2.beta[0].toFixed(3)} ${m2.beta[1] >= 0 ? '+' : ''}${m2.beta[1].toFixed(4)}·bmi` },
-        { key: 'm3', name: 'M3: age + bmi', fit: m3, eq: `chol = ${m3.beta[0].toFixed(3)} ${m3.beta[1] >= 0 ? '+' : ''}${m3.beta[1].toFixed(4)}·age ${m3.beta[2] >= 0 ? '+' : ''}${m3.beta[2].toFixed(4)}·bmi` }
-      ];
-
-      document.getElementById('cholMetricsBody').innerHTML = rowsInfo.map(r => `
-        <tr>
-          <td><b>${r.name}</b></td>
-          <td>${r.eq}</td>
-          <td>${r.fit.r2.toFixed(3)}</td>
-          <td>${r.fit.adjR2.toFixed(3)}</td>
-          <td>${r.fit.rmse.toFixed(3)}</td>
-          <td>${r.fit.looRmse.toFixed(3)}</td>
-        </tr>
-      `).join('');
-
-      const ages = healthRows.map(r => r[0]);
-      const bmis = healthRows.map(r => r[1]);
-      const chols = healthRows.map(r => r[2]);
-      const minA = Math.min(...ages), maxA = Math.max(...ages);
-      const minB = Math.min(...bmis), maxB = Math.max(...bmis);
-      const inside = (age >= minA && age <= maxA) && (bmi >= minB && bmi <= maxB);
-      document.getElementById('outDomainNote').innerHTML = inside
-        ? `✔ Nằm trong miền huấn luyện (tuổi ${minA.toFixed(0)}–${maxA.toFixed(0)}, BMI ${minB.toFixed(1)}–${maxB.toFixed(1)}).`
-        : `⚠ Ngoại suy ngoài miền huấn luyện (tuổi ${minA.toFixed(0)}–${maxA.toFixed(0)}, BMI ${minB.toFixed(1)}–${maxB.toFixed(1)}).`;
-
-      let est = 0, lo = 0, hi = 0;
-      let plotTraces = [];
-      let xLabel = 'Tuổi (năm)';
-
-      if (sel === 'm1') {
-        est = m1.beta[0] + m1.beta[1] * age;
-        const sd = m1.s * Math.sqrt(1 + quad([1.0, age], m1.inv));
-        lo = est - 1.96 * sd; hi = est + 1.96 * sd;
-        const xs = Array.from({ length: 61 }, (_, i) => 15 + i);
-        const mus = xs.map(a => m1.beta[0] + m1.beta[1] * a);
-        const sds = xs.map(a => m1.s * Math.sqrt(1 + quad([1.0, a], m1.inv)));
-        plotTraces = [
-          { x: xs, y: mus.map((v, i) => v + 1.96 * sds[i]), mode: 'lines', line: { width: 0 }, showlegend: false, hoverinfo: 'skip' },
-          { x: xs, y: mus.map((v, i) => v - 1.96 * sds[i]), mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(37,99,235,0.12)', line: { width: 0 }, name: '95% PI' },
-          { x: xs, y: mus, mode: 'lines', name: 'M1 OLS', line: { color: '#2563eb', width: 2.2 } },
-          { x: ages, y: chols, mode: 'markers', name: 'health.csv', marker: { size: 8, color: '#2563eb' } },
-          { x: [age], y: [est], mode: 'markers', name: 'Dự đoán', marker: { symbol: 'star', size: 15, color: '#e11d48' } }
-        ];
-      } else if (sel === 'm2') {
-        est = m2.beta[0] + m2.beta[1] * bmi;
-        const sd = m2.s * Math.sqrt(1 + quad([1.0, bmi], m2.inv));
-        lo = est - 1.96 * sd; hi = est + 1.96 * sd;
-        xLabel = 'BMI (kg/m²)';
-        const xs = Array.from({ length: 61 }, (_, i) => 14 + (i / 60) * 28);
-        const mus = xs.map(b => m2.beta[0] + m2.beta[1] * b);
-        const sds = xs.map(b => m2.s * Math.sqrt(1 + quad([1.0, b], m2.inv)));
-        plotTraces = [
-          { x: xs, y: mus.map((v, i) => v + 1.96 * sds[i]), mode: 'lines', line: { width: 0 }, showlegend: false, hoverinfo: 'skip' },
-          { x: xs, y: mus.map((v, i) => v - 1.96 * sds[i]), mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(245,158,11,0.14)', line: { width: 0 }, name: '95% PI' },
-          { x: xs, y: mus, mode: 'lines', name: 'M2 OLS', line: { color: '#f59e0b', width: 2.2 } },
-          { x: bmis, y: chols, mode: 'markers', name: 'health.csv', marker: { size: 8, color: '#f59e0b' } },
-          { x: [bmi], y: [est], mode: 'markers', name: 'Dự đoán', marker: { symbol: 'star', size: 15, color: '#e11d48' } }
-        ];
-      } else {
-        est = m3.beta[0] + m3.beta[1] * age + m3.beta[2] * bmi;
-        const sd = m3.s * Math.sqrt(1 + quad([1.0, age, bmi], m3.inv));
-        lo = est - 1.96 * sd; hi = est + 1.96 * sd;
-        const xs = Array.from({ length: 61 }, (_, i) => 15 + i);
-        const mus = xs.map(a => m3.beta[0] + m3.beta[1] * a + m3.beta[2] * bmi);
-        const sds = xs.map(a => m3.s * Math.sqrt(1 + quad([1.0, a, bmi], m3.inv)));
-        plotTraces = [
-          { x: xs, y: mus.map((v, i) => v + 1.96 * sds[i]), mode: 'lines', line: { width: 0 }, showlegend: false, hoverinfo: 'skip' },
-          { x: xs, y: mus.map((v, i) => v - 1.96 * sds[i]), mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(225,29,72,0.12)', line: { width: 0 }, name: '95% PI' },
-          { x: xs, y: mus, mode: 'lines', name: `M3 (BMI=${bmi.toFixed(1)})`, line: { color: '#e11d48', width: 2.2 } },
-          { x: ages, y: chols, mode: 'markers', name: 'health.csv', marker: { size: 8, color: '#2563eb' } },
-          { x: [age], y: [est], mode: 'markers', name: 'Dự đoán', marker: { symbol: 'star', size: 15, color: '#111827' } }
-        ];
-      }
-
-      document.getElementById('outChol').textContent = est.toFixed(2);
-      document.getElementById('outCi').textContent = `95% PI: ${lo.toFixed(2)} – ${hi.toFixed(2)} mmol/L`;
-
-      Plotly.newPlot('cholPlot', plotTraces, plotlyLayout({
-        margin: { l: 50, r: 16, t: 28, b: 40 },
-        xaxis: { title: xLabel },
+      Plotly.newPlot('cholPlot', [
+        { x: xData, y: yData, mode: 'markers', name: 'health.csv (n=18)', marker: { size: 9, color: '#28B498' } },
+        { x: [xMin, xMax], y: lineY, mode: 'lines', name: 'OLS', line: { color: '#b8974a', width: 2, dash: 'dash' } },
+        { x: [isBmiAxis ? bmi : age], y: [chol], mode: 'markers', name: isEnglish ? 'Your Prediction' : 'Dự đoán của bạn', marker: { symbol: 'star', size: 15, color: '#FF9AA2', line: { color: '#000', width: 1 } } }
+      ], plotlyLayout({
+        xaxis: { title: isBmiAxis ? 'BMI (kg/m²)' : (isEnglish ? 'Age (years)' : 'Tuổi (năm)') },
         yaxis: { title: 'Cholesterol (mmol/L)' }
       }), { responsive: true, displayModeBar: false });
     }
@@ -2599,7 +2299,7 @@
     }, { rootMargin: '-30% 0px -55% 0px' });
     ['sec-brown', 'sec-stock', 'sec-chol', 'sec-macro'].forEach(id => observer.observe(document.getElementById(id)));
 
-    drawPortraitTiles();
+    renderDiorPortraitThumbnails();
     loadStockData();
     loadHealthData();
     loadMacroData();
