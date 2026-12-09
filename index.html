@@ -1,10 +1,10 @@
-html_content = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tiểu Luận Cuối Kỳ · Python Nâng Cao — Nguyễn Thị Hạnh</title>
-  <link rel="icon" type="image/png" href="IMG_6263.JPG" />
+  <link rel="icon" type="image/png" href="logo_truong.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@ html_content = r'''<!DOCTYPE html>
       --up-color: #1b5e20;
       --down-color: #b71c1c;
       --shadow: rgba(0, 0, 0, 0.05);
-      --video-overlay: rgba(255, 255, 255, 0.14);
+      --video-overlay: rgba(255, 255, 255, 0.12);
     }
 
     body.dark-mode {
@@ -367,7 +367,7 @@ html_content = r'''<!DOCTYPE html>
       box-shadow: 0 10px 30px var(--shadow);
     }
 
-    /* KPI ĐẢO NỔI (PHONG CÁCH GIỮA KỲ) */
+    /* KPI ĐẢO NỔI */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -411,7 +411,7 @@ html_content = r'''<!DOCTYPE html>
     .up { color: var(--up-color); }
     .down { color: var(--down-color); }
 
-    /* PHẦN 01: BROWNIAN 3D (VIDEO + LIVE CANVAS + PHÓNG TO) */
+    /* PHẦN 01: BROWNIAN 3D */
     .media-stage {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -610,6 +610,37 @@ html_content = r'''<!DOCTYPE html>
       margin: 4px 0;
     }
 
+    /* GALLERY ẢNH PHẦN 04 (ĐỌC TRỰC TIẾP TỪ GITHUB CỦA BẠN) */
+    .macro-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-color);
+    }
+    .macro-fig {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .macro-fig img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+      background: #ffffff;
+    }
+    .macro-fig img:hover { transform: scale(1.015); }
+    .macro-fig figcaption {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
     /* MODAL PHÓNG TO TOÀN MÀN HÌNH */
     .modal {
       display: none;
@@ -631,9 +662,13 @@ html_content = r'''<!DOCTYPE html>
       overflow: hidden;
       border: 1px solid rgba(184, 151, 74, 0.4);
       background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .modal-stage video,
-    .modal-stage canvas {
+    .modal-stage canvas,
+    .modal-stage img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -717,7 +752,7 @@ html_content = r'''<!DOCTYPE html>
       .hero-right-box { width: 100% !important; height: auto; position: relative; opacity: 1 !important; pointer-events: auto !important; padding: 48px 20px; border-top: 1px solid var(--border-color); }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
-      .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid { grid-template-columns: 1fr; }
+      .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
       .footer-col { text-align: center !important; }
       .social-links { align-items: center; }
     }
@@ -729,7 +764,7 @@ html_content = r'''<!DOCTYPE html>
   <div class="hero-scroll-track" id="home">
     <div class="hero-sticky-container">
       <div class="hero-video-box" id="heroVideoBox">
-        <video id="heroVideo" autoplay loop muted playsinline src="bg_light.mp4"></video>
+        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
         <div class="hero-overlay"></div>
         <div class="hero-center-text" id="heroCenterText">
           <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
@@ -1035,6 +1070,26 @@ html_content = r'''<!DOCTYPE html>
           <button class="lang" id="tabMacroHm" onclick="setMacroView('heatmap', this)" data-vi="Bản Đồ Nhiệt Thập Niên" data-en="Decade Heatmap">Bản Đồ Nhiệt Thập Niên</button>
         </div>
         <div id="macroPlot" class="plot-area" style="height:420px;"></div>
+
+        <!-- Bộ ảnh Seaborn xuất trực tiếp từ Python (nhấp để phóng to) -->
+        <div class="macro-gallery">
+          <figure class="macro-fig">
+            <img src="p4_dong_thoi_gian.png" alt="Diễn biến GDP và Lạm phát" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
+            <figcaption class="lang" data-vi="Chuỗi thời gian GDP & Lạm phát (Nhấp để phóng to)" data-en="GDP & Inflation Time Series (Click to zoom)">Chuỗi thời gian GDP & Lạm phát (Nhấp để phóng to)</figcaption>
+          </figure>
+          <figure class="macro-fig">
+            <img src="p4_giai_doan.png" alt="So sánh 4 giai đoạn" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
+            <figcaption class="lang" data-vi="Phân bố qua 4 giai đoạn kinh tế (Nhấp để phóng to)" data-en="Distribution across 4 Economic Eras (Click to zoom)">Phân bố qua 4 giai đoạn kinh tế (Nhấp để phóng to)</figcaption>
+          </figure>
+          <figure class="macro-fig">
+            <img src="p4_ban_do_nhiet.png" alt="Bản đồ nhiệt thập niên" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
+            <figcaption class="lang" data-vi="Bản đồ nhiệt theo năm và thập niên (Nhấp để phóng to)" data-en="Decade & Annual Heatmap (Click to zoom)">Bản đồ nhiệt theo năm và thập niên (Nhấp để phóng to)</figcaption>
+          </figure>
+          <figure class="macro-fig">
+            <img src="p4_tuong_quan_truot_tre.png" alt="Tương quan trượt và độ trễ" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
+            <figcaption class="lang" data-vi="Tương quan trượt 10 năm & độ trễ (Nhấp để phóng to)" data-en="10-Year Rolling & Lagged Correlation (Click to zoom)">Tương quan trượt 10 năm & độ trễ (Nhấp để phóng to)</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -1070,7 +1125,7 @@ html_content = r'''<!DOCTYPE html>
     </div>
   </footer>
 
-  <!-- MODAL PHÓNG TO PHẦN 01 -->
+  <!-- MODAL PHÓNG TO TOÀN MÀN HÌNH -->
   <div id="imageModal" class="modal" onclick="if(event.target===this) closeModal()">
     <span class="close" onclick="closeModal()">&times;</span>
     <div class="modal-stage" id="modalStage"></div>
@@ -1113,7 +1168,7 @@ html_content = r'''<!DOCTYPE html>
       const isDark = document.body.classList.contains('dark-mode');
       themeToggle.innerText = isDark ? 'LIGHT' : 'DARK';
 
-      heroVideo.src = isDark ? 'bg_dark.mp4' : 'bg_light.mp4';
+      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite.mp4';
       heroVideo.load();
       heroVideo.play().catch(() => {});
 
@@ -1301,6 +1356,12 @@ html_content = r'''<!DOCTYPE html>
       }
       modal.classList.add('open');
     }
+    function openImgModal(src) {
+      const modal = document.getElementById('imageModal');
+      const stage = document.getElementById('modalStage');
+      stage.innerHTML = `<img src="${src}" alt="Preview" />`;
+      modal.classList.add('open');
+    }
     function closeModal() {
       document.getElementById('imageModal').classList.remove('open');
       document.getElementById('modalStage').innerHTML = '';
@@ -1308,7 +1369,7 @@ html_content = r'''<!DOCTYPE html>
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     /* =========================================================
-       4. PHẦN 02: CỔ PHIẾU SV05.TSV (CÓ DỮ LIỆU DỰ PHÒNG KHI XEM TRƯỚC)
+       4. PHẦN 02: CỔ PHIẾU SV05.TSV (CÓ DỮ LIỆU DỰ PHÒNG)
        ========================================================= */
     let stockData = [];
 
@@ -1542,7 +1603,7 @@ html_content = r'''<!DOCTYPE html>
     }
 
     /* =========================================================
-       6. PHẦN 04: GDP & LẠM PHÁT VIỆT NAM (CÓ DỮ LIỆU DỰ PHÒNG)
+       6. PHẦN 04: GDP & LẠM PHÁT VIỆT NAM (ĐỌC CSV THẬT TỪ GITHUB)
        ========================================================= */
     let gdpSeries = [
       [1985,3.8],[1986,2.8],[1987,3.6],[1988,5.1],[1989,7.4],[1990,5.1],[1991,6.0],[1992,8.7],[1993,8.1],[1994,8.8],
@@ -1684,4 +1745,4 @@ html_content = r'''<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_content)
 
-print("Generated index.html successfully:", len(html_content))
+print("Saved clean index.html:", len(html_content), "bytes")
