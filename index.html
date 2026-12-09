@@ -27,7 +27,8 @@
       --down-color: #b71c1c;
       --shadow: rgba(0, 0, 0, 0.05);
       --hover-shadow: 0 14px 32px rgba(184, 151, 74, 0.16), 0 6px 16px rgba(0, 0, 0, 0.08);
-      --video-overlay: rgba(255, 255, 255, 0.50);
+      --video-overlay: rgba(255, 255, 255, 0.45);
+      --atelier-right-bg: #ffffff;
     }
 
     body.dark-mode {
@@ -42,7 +43,8 @@
       --down-color: #f44336;
       --shadow: rgba(0, 0, 0, 0.35);
       --hover-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(184, 151, 74, 0.38);
-      --video-overlay: rgba(10, 10, 10, 0.64);
+      --video-overlay: rgba(10, 10, 10, 0.58);
+      --atelier-right-bg: #0e1016;
     }
 
     body {
@@ -56,7 +58,7 @@
     }
 
     /* =========================================================
-       1. HERO: CĂN CHỮ CHÍNH GIỮA CẢ TRƯỚC & SAU KHI THU NHỎ GÓC TRÁI
+       1. HERO KIỂU DIOR: TRÁI VIDEO + TIÊU ĐỀ CĂN GIỮA -> SNAP 1 NHỊP BUNG 4 KHUNG ĐỨNG BÊN PHẢI
        ========================================================= */
     .snap-hero-track {
       height: 122vh;
@@ -73,7 +75,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 32px clamp(20px, 4.5vw, 64px);
     }
 
     .index-bg {
@@ -98,40 +99,35 @@
       inset: 0;
       z-index: 1;
       background: var(--video-overlay);
-      backdrop-filter: blur(4px);
       transition: background 0.4s ease;
     }
 
-    .index-stage {
-      position: relative;
-      z-index: 2;
+    /* Nửa bên trái (khi snapped thu về 46% bên trái trên nền video) */
+    .atelier-left {
+      position: absolute;
+      left: 0;
+      top: 0;
       width: 100%;
-      max-width: 1240px;
-      height: 540px;
+      height: 100%;
+      z-index: 2;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
-
-    /* Khối trái: Luôn căn chữ chính giữa (text-align: center) kể cả sau khi thu gọn sang trái */
-    .index-left {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(92vw, 680px);
-      transform: translate3d(-50%, -50%, 0);
+      padding: 32px clamp(20px, 4vw, 48px);
       text-align: center;
-      will-change: transform, left, width;
-      transition:
-        left 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: width;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.85s ease;
     }
 
-    .snap-hero-track.snapped .index-left {
-      left: 0;
-      width: min(46vw, 550px);
-      transform: translate3d(0, -50%, 0);
+    .snap-hero-track.snapped .atelier-left {
+      width: 46%;
+      box-shadow: 10px 0 36px rgba(0, 0, 0, 0.10);
+    }
+
+    .index-left-inner {
+      width: min(92vw, 660px);
       text-align: center;
     }
 
@@ -146,10 +142,11 @@
       transition: font-size 0.85s ease;
     }
     .snap-hero-track.snapped .index-kicker {
-      font-size: 10px;
+      font-size: 9.5px;
+      letter-spacing: 2.8px;
     }
 
-    .index-left h1 {
+    .index-left-inner h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(54px, 5.6vw, 84px);
       font-weight: 600;
@@ -161,9 +158,9 @@
       transition: font-size 0.85s cubic-bezier(0.22, 1, 0.36, 1), margin 0.85s ease;
     }
 
-    .snap-hero-track.snapped .index-left h1 {
-      font-size: clamp(40px, 4.1vw, 62px);
-      margin-bottom: 14px;
+    .snap-hero-track.snapped .index-left-inner h1 {
+      font-size: clamp(36px, 3.6vw, 54px);
+      margin-bottom: 12px;
     }
 
     .index-topic {
@@ -173,31 +170,31 @@
       text-transform: uppercase;
       line-height: 1.85;
       color: var(--text-muted);
-      margin: 0 auto 30px auto;
-      max-width: 620px;
+      margin: 0 auto 28px auto;
+      max-width: 600px;
+      text-align: center;
       transition: font-size 0.85s ease, letter-spacing 0.85s ease, margin 0.85s ease;
     }
 
     .snap-hero-track.snapped .index-topic {
-      font-size: clamp(10px, 0.88vw, 12px);
-      letter-spacing: 2.5px;
-      margin: 0 auto 24px auto;
-      max-width: 530px;
+      font-size: clamp(9.5px, 0.78vw, 11px);
+      letter-spacing: 2px;
+      margin: 0 auto 22px auto;
+      max-width: 440px;
     }
 
-    /* Các khung vuông góc sắc nét (border-radius: 2px), không bo tròn nhiều */
     .index-profile {
       display: flex;
       align-items: center;
-      gap: 20px;
-      padding: 20px 24px;
+      gap: 18px;
+      padding: 18px 22px;
       border-radius: 2px;
       background: var(--bg-glass);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-color);
       box-shadow: 0 10px 30px var(--shadow);
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
       text-align: left;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -212,8 +209,8 @@
     }
 
     .index-logo {
-      width: 64px;
-      height: 64px;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
       flex-shrink: 0;
     }
@@ -222,12 +219,12 @@
     .index-people {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px 24px;
+      gap: 10px 20px;
       width: 100%;
     }
     .index-people small {
       display: block;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -236,181 +233,159 @@
     }
     .index-people strong {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-main);
       display: block;
-      line-height: 1.25;
+      line-height: 1.2;
     }
     .index-people span {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
     }
 
-    /* Khối phải: 4 mục lục chạy ngang nối đuôi nhau có flow */
-    .index-right {
+    /* Nửa bên phải kiểu Dior: nền sáng/tối sạch, 4 khung hình đứng xếp ngang + chú thích bên dưới */
+    .atelier-right {
       position: absolute;
       right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: min(46vw, 560px);
+      top: 0;
+      width: 54%;
+      height: 100%;
+      z-index: 2;
+      background: var(--atelier-right-bg);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      pointer-events: none;
-    }
-
-    .snap-hero-track.snapped .index-right {
-      pointer-events: auto;
-    }
-
-    .index-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .flow-item {
+      align-items: center;
+      justify-content: center;
+      padding: 36px clamp(20px, 3.2vw, 48px);
+      text-align: center;
       opacity: 0;
-      transform: translate3d(85px, 0, 0);
+      pointer-events: none;
+      transform: translate3d(90px, 0, 0);
       will-change: transform, opacity;
-      transition:
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.55s ease,
-        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.28s ease,
-        background 0.28s ease;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.65s ease,
+                  background 0.4s ease;
     }
 
-    .snap-hero-track.snapped .flow-item {
+    .snap-hero-track.snapped .atelier-right {
       opacity: 1;
+      pointer-events: auto;
       transform: translate3d(0, 0, 0);
     }
 
-    .snap-hero-track.snapped .flow-1 { transition-delay: 0.06s, 0.06s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-2 { transition-delay: 0.14s, 0.14s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-3 { transition-delay: 0.22s, 0.22s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-4 { transition-delay: 0.30s, 0.30s, 0s, 0s, 0s; }
-    .snap-hero-track.snapped .flow-5 { transition-delay: 0.38s, 0.38s, 0s, 0s, 0s; }
+    .atelier-right-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 2.5vw, 38px);
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin: 0 0 6px 0;
+      color: var(--text-main);
+    }
 
-    .index-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 20px;
-      border-radius: 2px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 8px 22px var(--shadow);
+    .atelier-right-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 24px 0;
+    }
+
+    .dior-cards-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .dior-card-link {
       text-decoration: none;
       color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .snap-hero-track.snapped .index-row:hover {
-      transform: translate3d(6px, -4px, 0);
-      border-color: var(--accent);
-      background: var(--bg-card);
-      box-shadow: var(--hover-shadow);
-    }
-
-    .index-row.selected {
-      border-color: var(--accent);
-      background: var(--bg-card);
-      box-shadow: 0 12px 28px rgba(184, 151, 74, 0.14);
-    }
-
-    .index-row-left {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 18px;
-      text-align: left;
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(50px, 0, 0);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.5s ease;
     }
 
-    .index-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      font-weight: 600;
-      color: var(--accent);
-      line-height: 1;
-    }
+    .snap-hero-track.snapped .dior-card-link { opacity: 1; transform: translate3d(0, 0, 0); }
+    .snap-hero-track.snapped .dior-card-link:nth-child(1) { transition-delay: 0.08s; }
+    .snap-hero-track.snapped .dior-card-link:nth-child(2) { transition-delay: 0.16s; }
+    .snap-hero-track.snapped .dior-card-link:nth-child(3) { transition-delay: 0.24s; }
+    .snap-hero-track.snapped .dior-card-link:nth-child(4) { transition-delay: 0.32s; }
 
-    .index-row-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-
-    .index-row-tag {
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .index-arrow {
-      font-size: 15px;
-      color: var(--accent);
-      font-weight: 600;
-      transition: transform 0.25s ease;
-    }
-    .index-row:hover .index-arrow {
-      transform: translateX(4px);
-    }
-
-    .index-preview-box {
-      padding: 16px 22px;
-      border-radius: 2px;
-      background: var(--bg-card);
+    .dior-portrait-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
       border: 1px solid var(--border-color);
-      box-shadow: 0 10px 26px var(--shadow);
-      text-align: left;
+      border-radius: 0;
+      overflow: hidden;
+      background: #0d1321;
+      position: relative;
+      box-shadow: 0 6px 18px var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
     }
 
-    .snap-hero-track.snapped .index-preview-box:hover {
-      transform: translate3d(0, -4px, 0);
+    .dior-card-link:hover .dior-portrait-frame {
+      transform: translateY(-6px);
       border-color: var(--accent);
       box-shadow: var(--hover-shadow);
     }
 
-    .preview-kicker {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
+    .dior-portrait-frame canvas,
+    .dior-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .preview-desc {
-      font-size: 12px;
-      line-height: 1.68;
+    .dior-num-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(10, 10, 10, 0.72);
+      color: #f3e5ab;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 2px 7px;
+    }
+
+    .dior-caption-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 10px 0 3px 0;
+      color: var(--text-main);
+      transition: color 0.25s ease;
+    }
+    .dior-card-link:hover .dior-caption-title { color: var(--accent); }
+
+    .dior-caption-meta {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       color: var(--text-muted);
-      margin: 0 0 10px 0;
+      line-height: 1.4;
     }
-
-    .preview-link {
-      display: inline-block;
-      text-decoration: none;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .preview-link:hover { text-decoration: underline; }
 
     .snap-hint {
       position: absolute;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 3;
+      z-index: 4;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 3px;
@@ -523,7 +498,6 @@
       margin-bottom: 8px;
     }
 
-    /* Tiêu đề các phần gọn gàng vừa vặn (24px–31px) để không quá to hay ngắt dòng thô */
     h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(23px, 2.4vw, 31px);
@@ -593,9 +567,7 @@
     .up { color: var(--up-color); }
     .down { color: var(--down-color); }
 
-    /* =========================================================
-       PHẦN 01: GỌN GÀNG, SẮC NÉT, GÓC VUÔNG, NHẤP VÀO MỚI PHÓNG TO
-       ========================================================= */
+    /* PHẦN 01 */
     .brown-layout {
       display: grid;
       grid-template-columns: 1.32fr 0.68fr;
@@ -914,16 +886,14 @@
 
     @media (max-width: 1024px) {
       .snap-hero-track { height: auto; }
-      .snap-hero-sticky { position: relative; height: auto; padding: 48px 18px; }
-      .index-stage { height: auto; flex-direction: column; gap: 28px; }
-      .index-left, .snap-hero-track.snapped .index-left { position: relative; left: auto; top: auto; transform: none; width: 100%; max-width: 580px; text-align: center; }
-      .index-left h1 { white-space: normal; }
-      .index-topic, .snap-hero-track.snapped .index-topic { margin: 0 auto 24px auto; }
+      .snap-hero-sticky { position: relative; height: auto; flex-direction: column; }
+      .atelier-left, .snap-hero-track.snapped .atelier-left { position: relative; width: 100%; height: auto; padding: 48px 18px 28px; box-shadow: none; }
+      .index-left-inner h1, .snap-hero-track.snapped .index-left-inner h1 { white-space: normal; font-size: clamp(44px, 8vw, 64px); }
       .index-profile { flex-direction: column; text-align: center; }
       .index-people { grid-template-columns: 1fr; }
-      .index-right, .snap-hero-track.snapped .index-right { position: relative; right: auto; top: auto; transform: none; width: 100%; max-width: 580px; pointer-events: auto; }
-      .flow-item { opacity: 1 !important; transform: none !important; }
-      .index-preview-box { text-align: center; }
+      .atelier-right, .snap-hero-track.snapped .atelier-right { position: relative; width: 100%; height: auto; opacity: 1; pointer-events: auto; transform: none; padding: 32px 18px 48px; border-top: 1px solid var(--border-color); }
+      .dior-cards-row { grid-template-columns: repeat(2, 1fr); max-width: 520px; }
+      .dior-card-link { opacity: 1 !important; transform: none !important; }
       .snap-hint { display: none; }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
@@ -935,17 +905,17 @@
 </head>
 <body>
 
-  <!-- HERO: CĂN CHỮ CHÍNH GIỮA CẢ LÚC ĐẦU LẪN SAU KHI THU NHỎ GÓC TRÁI -->
+  <!-- HERO KIỂU DIOR: TRÁI VIDEO + TIÊU ĐỀ CĂN GIỮA -> SNAP 1 NHỊP BUNG 4 KHUNG ĐỨNG BÊN PHẢI -->
   <section class="snap-hero-track" id="home">
     <div class="snap-hero-sticky">
       <div class="index-bg">
-        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
+        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite1.mp4"></video>
       </div>
       <div class="index-tint"></div>
 
-      <div class="index-stage">
-        <!-- Khối trái -->
-        <div class="index-left">
+      <!-- Cột trái: Ban đầu rộng 100% căn giữa màn hình; khi snap thu gọn còn 46% bên trái -->
+      <div class="atelier-left">
+        <div class="index-left-inner">
           <span class="index-kicker">MULTI-DOMAIN DATA PORTFOLIO</span>
           <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
           <p class="index-topic lang"
@@ -970,62 +940,50 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Khối phải -->
-        <div class="index-right">
-          <div class="index-list">
-            <a href="#sec-brown" class="index-row flow-item flow-1 selected" onmouseenter="selectPreview(0)" onclick="selectPreview(0)">
-              <div class="index-row-left">
-                <span class="index-num">01</span>
-                <div>
-                  <div class="index-row-title lang" data-vi="Chuyển Động Brown 3D" data-en="3D Brownian Motion">Chuyển Động Brown 3D</div>
-                  <div class="index-row-tag lang" data-vi="Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu" data-en="Wiener [-5, 5]³ &amp; 3 projections">Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu</div>
-                </div>
-              </div>
-              <span class="index-arrow">→</span>
-            </a>
+      <!-- Cột phải kiểu Dior: 4 khung hình đứng trực quan khoa học xếp ngang + chú thích -->
+      <div class="atelier-right">
+        <h2 class="atelier-right-heading lang" data-vi="Các Mô Hình Nghiên Cứu" data-en="Research Models">Các Mô Hình Nghiên Cứu</h2>
+        <p class="atelier-right-sub lang" data-vi="Bốn Bài Toán · 25CKDL" data-en="Four Modules · 25CKDL">Bốn Bài Toán · 25CKDL</p>
 
-            <a href="#sec-stock" class="index-row flow-item flow-2" onmouseenter="selectPreview(1)" onclick="selectPreview(1)">
-              <div class="index-row-left">
-                <span class="index-num">02</span>
-                <div>
-                  <div class="index-row-title lang" data-vi="Cổ Phiếu sv05.tsv" data-en="Stock sv05.tsv">Cổ Phiếu sv05.tsv</div>
-                  <div class="index-row-tag lang" data-vi="365 phiên OHLC, MA10/MA30 &amp; ±10%" data-en="365-day OHLC, MA10/30 &amp; ±10%">365 phiên OHLC, MA10/MA30 &amp; ±10%</div>
-                </div>
-              </div>
-              <span class="index-arrow">→</span>
-            </a>
+        <div class="dior-cards-row">
+          <a href="#sec-brown" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <canvas id="diorThumb01"></canvas>
+              <span class="dior-num-tag">01</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Brown 3D" data-en="Brown 3D">Brown 3D</div>
+            <div class="dior-caption-meta">Wiener [-5, 5]³</div>
+          </a>
 
-            <a href="#sec-chol" class="index-row flow-item flow-3" onmouseenter="selectPreview(2)" onclick="selectPreview(2)">
-              <div class="index-row-left">
-                <span class="index-num">03</span>
-                <div>
-                  <div class="index-row-title lang" data-vi="Hồi Quy Cholesterol" data-en="Cholesterol OLS">Hồi Quy Cholesterol</div>
-                  <div class="index-row-tag lang" data-vi="3 mô hình OLS (R² = 0,8815) &amp; BMI WHO" data-en="3 OLS models (R² = 0.8815) &amp; BMI">3 mô hình OLS (R² = 0,8815) &amp; BMI WHO</div>
-                </div>
-              </div>
-              <span class="index-arrow">→</span>
-            </a>
+          <a href="#sec-stock" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <canvas id="diorThumb02"></canvas>
+              <span class="dior-num-tag">02</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Cổ Phiếu sv05" data-en="Stock sv05">Cổ Phiếu sv05</div>
+            <div class="dior-caption-meta">365d · +164,5%</div>
+          </a>
 
-            <a href="#sec-macro" class="index-row flow-item flow-4" onmouseenter="selectPreview(3)" onclick="selectPreview(3)">
-              <div class="index-row-left">
-                <span class="index-num">04</span>
-                <div>
-                  <div class="index-row-title lang" data-vi="Kinh Tế Vĩ Mô Việt Nam" data-en="VN Macroeconomics">Kinh Tế Vĩ Mô Việt Nam</div>
-                  <div class="index-row-tag lang" data-vi="GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn" data-en="GDP &amp; Inflation 1985–2024 across 4 eras">GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn</div>
-                </div>
-              </div>
-              <span class="index-arrow">→</span>
-            </a>
-          </div>
+          <a href="#sec-chol" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <canvas id="diorThumb03"></canvas>
+              <span class="dior-num-tag">03</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Cholesterol" data-en="Cholesterol">Cholesterol</div>
+            <div class="dior-caption-meta">OLS · R² 0,8815</div>
+          </a>
 
-          <div class="index-preview-box flow-item flow-5">
-            <div class="preview-kicker" id="previewKicker">01 / SIMULATION</div>
-            <p class="preview-desc" id="previewDesc">
-              Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.
-            </p>
-            <a href="#sec-brown" class="preview-link lang" id="previewLink" data-vi="Xem chi tiết bài toán ↓" data-en="Jump to section ↓">Xem chi tiết bài toán ↓</a>
-          </div>
+          <a href="#sec-macro" class="dior-card-link">
+            <div class="dior-portrait-frame">
+              <img src="p4_ban_do_nhiet.png" alt="Kinh tế vĩ mô Việt Nam" onerror="this.style.display='none'; document.getElementById('diorThumb04Fallback').style.display='block';" />
+              <canvas id="diorThumb04Fallback" style="display:none;"></canvas>
+              <span class="dior-num-tag">04</span>
+            </div>
+            <div class="dior-caption-title lang" data-vi="Vĩ Mô VN" data-en="VN Macro">Vĩ Mô VN</div>
+            <div class="dior-caption-meta">1985–2024 · 4 Eras</div>
+          </a>
         </div>
       </div>
 
@@ -1064,7 +1022,6 @@
 
       <div class="card-box">
         <div class="brown-layout">
-          <!-- Cột trái: Khung mô phỏng thu gọn (bấm vào khung hoặc nút để phóng to) -->
           <div class="brown-left-col">
             <div class="media-stage" onclick="openModal()" title="Nhấp để phóng to toàn màn hình">
               <video id="brownVideo" controls loop playsinline style="display:none;" onclick="event.stopPropagation()">
@@ -1084,7 +1041,6 @@
             </div>
           </div>
 
-          <!-- Cột phải: Bảng tham số đường kẻ ngang thanh mảnh, sắc nét -->
           <div class="brown-right-col">
             <div class="brown-spec-head lang" data-vi="Tham Số Mô Hình Wiener 3D" data-en="3D Wiener Model Parameters">
               Tham Số Mô Hình Wiener 3D
@@ -1388,7 +1344,7 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. SNAP 1 NHỊP: CHỮ THU NHỎ + CỤM PHẢI CHẠY NGANG CÓ FLOW
+       1. SNAP 1 NHỊP: TRÁI THU 46% + PHẢI BUNG 4 KHUNG ĐỨNG KIỂU DIOR
        ========================================================= */
     const snapHero = document.getElementById('home');
     window.addEventListener('scroll', () => {
@@ -1400,41 +1356,87 @@
       }
     }, { passive: true });
 
-    const PREVIEWS = [
-      {
-        kicker: "01 / SIMULATION",
-        href: "#sec-brown",
-        vi: "Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.",
-        en: "Discretizing a 3D Wiener process with NumPy under elastic reflection boundaries in [-5, 5]³, displaying 3D trajectories alongside orthogonal xy, yz, xz projections."
-      },
-      {
-        kicker: "02 / FINANCIAL DASHBOARD",
-        href: "#sec-stock",
-        vi: "Tiền xử lý 365 phiên giao dịch từ tệp sv05.tsv (7 mốc/ngày, biên độ ±10%) sang cấu trúc chuẩn OHLC kèm đường trung bình động MA10, MA30.",
-        en: "Aggregating 365 trading sessions from sv05.tsv (7 intraday ticks/day, ±10% band) into OHLC metrics with MA10 and MA30 moving averages."
-      },
-      {
-        kicker: "03 / LINEAR REGRESSION",
-        href: "#sec-chol",
-        vi: "So sánh ba mô hình hồi quy tuyến tính trên tập dữ liệu health.csv (n = 18), kết hợp công cụ tính chỉ số BMI theo thang phân loại WHO và dự đoán tức thì.",
-        en: "Comparing three OLS regression models on health.csv (n = 18), integrated with a WHO BMI calculator and real-time Cholesterol estimator."
-      },
-      {
-        kicker: "04 / MACROECONOMICS",
-        href: "#sec-macro",
-        vi: "Khảo sát chuỗi dữ liệu vĩ mô giai đoạn 1985–2024 qua 4 giai đoạn kinh tế, đánh giá cú sốc lạm phát, đại dịch COVID-19 và bản đồ nhiệt theo thập niên.",
-        en: "Analyzing Vietnam's 1985–2024 macroeconomic time series across four eras, inflation shocks, COVID-19 impact, and decade heatmaps."
+    /* =========================================================
+       VẼ 4 HÌNH MINH HỌA KHOA HỌC TỐI GIẢN CHO 4 KHUNG ĐỨNG KIỂU DIOR
+       ========================================================= */
+    function renderDiorPortraitThumbnails() {
+      // 01: Brown 3D trajectories in [-5, 5]^3
+      const c1 = document.getElementById('diorThumb01');
+      if (c1) {
+        const ctx = c1.getContext('2d');
+        c1.width = 240; c1.height = 336;
+        ctx.fillStyle = '#0d1321'; ctx.fillRect(0, 0, 240, 336);
+        ctx.strokeStyle = 'rgba(184, 151, 74, 0.45)'; ctx.lineWidth = 1;
+        ctx.strokeRect(36, 84, 168, 168);
+        ctx.strokeStyle = 'rgba(184, 151, 74, 0.22)';
+        ctx.strokeRect(56, 64, 168, 168);
+        const cols = ['#FF9AA2', '#7BDEC3', '#9DABDD'];
+        let s = 17;
+        const rnd = () => { s = (s * 16807) % 2147483647; return (s / 2147483647) - 0.5; };
+        cols.forEach((col, idx) => {
+          let x = 120 + (idx - 1) * 14, y = 168;
+          ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x, y);
+          for (let i = 0; i < 65; i++) {
+            x = Math.max(46, Math.min(194, x + rnd() * 14));
+            y = Math.max(94, Math.min(242, y + rnd() * 14));
+            ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
       }
-    ];
 
-    function selectPreview(idx) {
-      const rows = document.querySelectorAll(".index-row");
-      rows.forEach((r, i) => r.classList.toggle("selected", i === idx));
-      const item = PREVIEWS[idx];
-      if (!item) return;
-      document.getElementById("previewKicker").textContent = item.kicker;
-      document.getElementById("previewDesc").textContent = isEnglish ? item.en : item.vi;
-      document.getElementById("previewLink").href = item.href;
+      // 02: Stock sv05 curve on warm ivory
+      const c2 = document.getElementById('diorThumb02');
+      if (c2) {
+        const ctx = c2.getContext('2d');
+        c2.width = 240; c2.height = 336;
+        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 240, 336);
+        const pts = [230, 245, 265, 220, 185, 195, 140, 160, 88, 130, 150];
+        ctx.beginPath();
+        pts.forEach((y, i) => {
+          const x = 20 + (i / (pts.length - 1)) * 200;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#b8974a'; ctx.lineWidth = 2.4; ctx.stroke();
+        ctx.lineTo(220, 290); ctx.lineTo(20, 290); ctx.closePath();
+        ctx.fillStyle = 'rgba(184, 151, 74, 0.14)'; ctx.fill();
+        ctx.fillStyle = '#28B498'; ctx.beginPath(); ctx.arc(20 + (8 / 10) * 200, 88, 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 03: Cholesterol OLS scatter + trendline
+      const c3 = document.getElementById('diorThumb03');
+      if (c3) {
+        const ctx = c3.getContext('2d');
+        c3.width = 240; c3.height = 336;
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 240, 336);
+        ctx.strokeStyle = 'rgba(184, 151, 74, 0.85)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(32, 265); ctx.lineTo(208, 72); ctx.stroke(); ctx.setLineDash([]);
+        let s = 99;
+        const rnd = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+        for (let i = 0; i < 18; i++) {
+          const t = i / 17;
+          const px = 36 + t * 168 + (rnd() - 0.5) * 22;
+          const py = 258 - t * 178 + (rnd() - 0.5) * 26;
+          ctx.fillStyle = '#28B498'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // 04 fallback heatmap if p4_ban_do_nhiet.png isn't loaded locally
+      const c4 = document.getElementById('diorThumb04Fallback');
+      if (c4) {
+        const ctx = c4.getContext('2d');
+        c4.width = 240; c4.height = 336;
+        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 240, 336);
+        const palette = ['#e0f2fe', '#bae6fd', '#fde68a', '#fca5a5', '#f87171', '#b91c1c'];
+        let s = 71;
+        for (let r = 0; r < 8; r++) {
+          for (let col = 0; col < 5; col++) {
+            s = (s * 16807) % 2147483647;
+            ctx.fillStyle = palette[s % palette.length];
+            ctx.fillRect(28 + col * 38, 60 + r * 28, 32, 22);
+          }
+        }
+      }
     }
 
     /* =========================================================
@@ -1448,7 +1450,7 @@
       const isDark = document.body.classList.contains('dark-mode');
       themeToggle.innerText = isDark ? 'LIGHT' : 'DARK';
 
-      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite.mp4';
+      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite1.mp4';
       heroVideo.load();
       heroVideo.play().catch(() => {});
 
@@ -1465,8 +1467,6 @@
         const text = isEnglish ? el.getAttribute('data-en') : el.getAttribute('data-vi');
         if (text) el.innerHTML = text;
       });
-      const selIdx = Array.from(document.querySelectorAll(".index-row")).findIndex(r => r.classList.contains("selected"));
-      selectPreview(selIdx >= 0 ? selIdx : 0);
       renderStock();
       updateChol();
       renderMacro();
@@ -1982,6 +1982,7 @@
     }, { rootMargin: '-30% 0px -55% 0px' });
     ['sec-brown', 'sec-stock', 'sec-chol', 'sec-macro'].forEach(id => observer.observe(document.getElementById(id)));
 
+    renderDiorPortraitThumbnails();
     loadStockData();
     loadHealthData();
     loadMacroData();
