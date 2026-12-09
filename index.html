@@ -16,22 +16,23 @@
     :root {
       --bg-body: #ffffff;
       --bg-card: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.84);
       --bg-subtle: #faf8f4;
-      --text-main: #000000;
+      --text-main: #111111;
       --text-muted: #555555;
       --border-color: #dddddd;
       --accent: #b8974a;
       --accent-soft: rgba(184, 151, 74, 0.12);
       --up-color: #1b5e20;
       --down-color: #b71c1c;
-      --shadow: rgba(0, 0, 0, 0.05);
-      --video-overlay: rgba(255, 255, 255, 0.14);
-      --curtain-bg: #faf8f4;
+      --shadow: rgba(0, 0, 0, 0.06);
+      --video-overlay: rgba(255, 255, 255, 0.66);
     }
 
     body.dark-mode {
       --bg-body: #0a0a0a;
       --bg-card: #141414;
+      --bg-glass: rgba(20, 20, 20, 0.84);
       --bg-subtle: #1c1c1c;
       --text-main: #ffffff;
       --text-muted: #aaaaaa;
@@ -39,8 +40,7 @@
       --up-color: #4caf50;
       --down-color: #f44336;
       --shadow: rgba(255, 255, 255, 0.03);
-      --video-overlay: rgba(0, 0, 0, 0.45);
-      --curtain-bg: #0c0f17;
+      --video-overlay: rgba(10, 10, 10, 0.68);
     }
 
     body {
@@ -54,69 +54,55 @@
     }
 
     /* =========================================================
-       1. KIỂU 3: MÀN BÌA TRƯỢT ÊM LÊN ĐỂ LỘ NỘI DUNG (CURTAIN REVEAL)
+       1. KIỂU 2: MỤC LỤC TRIỂN LÃM & XEM TRƯỚC TRỰC TIẾP
        ========================================================= */
-    .curtain-stage {
+    .index-hero {
       position: relative;
       min-height: 100vh;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px clamp(20px, 5vw, 64px) 36px;
       overflow: hidden;
       border-bottom: 1px solid var(--border-color);
     }
 
-    .curtain-bg-video {
+    .index-bg {
       position: absolute;
       inset: 0;
+      z-index: 0;
+      background: linear-gradient(135deg, #f6efe2 0%, #eae3f2 50%, #e1eef6 100%);
+    }
+    body.dark-mode .index-bg {
+      background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #111827 100%);
+    }
+
+    .index-bg video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      z-index: 0;
-      background: linear-gradient(135deg, #f6efe2 0%, #eae3f2 50%, #e1eef6 100%);
     }
 
-    body.dark-mode .curtain-bg-video {
-      background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #111827 100%);
-    }
-
-    .curtain-bg-tint {
+    .index-tint {
       position: absolute;
       inset: 0;
       z-index: 1;
       background: var(--video-overlay);
+      backdrop-filter: blur(5px);
       transition: background 0.4s ease;
     }
 
-    /* Tấm rèm bìa trượt êm lên trên khi bấm nút hoặc cuộn xuống */
-    .curtain-sheet {
+    .index-topbar {
       position: relative;
       z-index: 2;
-      min-height: 100vh;
-      width: 100%;
-      background: var(--curtain-bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      padding: 40px clamp(20px, 5vw, 64px) 36px;
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
-      will-change: transform;
-    }
-
-    .curtain-stage.lifted .curtain-sheet {
-      transform: translate3d(0, -100%, 0);
-      pointer-events: none;
-    }
-
-    .curtain-top-bar {
-      width: 100%;
-      max-width: 1220px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 2.5px;
@@ -124,109 +110,210 @@
       color: var(--text-muted);
     }
 
-    .curtain-center {
-      max-width: 860px;
-      margin: auto;
-      padding: 24px 0;
-      display: flex;
-      flex-direction: column;
+    .index-main {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 4.5vw, 72px);
       align-items: center;
+      margin: auto 0;
+      padding: 28px 0;
     }
 
-    .curtain-logo {
-      width: 112px;
-      height: auto;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 8px 18px var(--shadow));
+    /* Cột trái: Tiêu đề & thông tin học thuật */
+    .index-left {
+      text-align: left;
     }
-    body:not(.dark-mode) .curtain-logo { mix-blend-mode: multiply; }
 
-    .curtain-kicker {
+    .index-kicker {
+      display: inline-block;
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 3.5px;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .curtain-center h1 {
+    .index-left h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(48px, 6.2vw, 86px);
+      font-size: clamp(46px, 5.6vw, 80px);
       font-weight: 600;
       line-height: 1.05;
-      letter-spacing: 2px;
-      margin: 0 0 14px 0;
+      letter-spacing: 1.5px;
+      margin: 0 0 16px 0;
       color: var(--text-main);
     }
 
-    .curtain-topic {
-      font-size: clamp(11px, 1.08vw, 14px);
+    .index-topic {
+      font-size: clamp(11px, 1vw, 13px);
       font-weight: 600;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       text-transform: uppercase;
       line-height: 1.8;
       color: var(--text-muted);
-      margin: 0 auto 28px;
-      max-width: 720px;
+      margin: 0 0 28px 0;
+      max-width: 560px;
     }
 
-    .curtain-meta {
+    .index-profile {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px 36px;
-      padding: 16px 28px;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 30px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 24px;
+      border-radius: 12px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px var(--shadow);
+      max-width: 560px;
     }
-    .curtain-meta strong {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+
+    .index-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    body:not(.dark-mode) .index-logo { mix-blend-mode: multiply; }
+
+    .index-people {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      width: 100%;
+    }
+    .index-people small {
+      display: block;
+      font-size: 9px;
       font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-right: 8px;
+      margin-bottom: 3px;
     }
-
-    .curtain-enter-btn {
-      padding: 13px 32px;
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    .curtain-enter-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-2px);
-    }
-
-    .curtain-bottom-note {
-      font-size: 10px;
+    .index-people strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
       font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
+      color: var(--text-main);
+      display: block;
+      line-height: 1.25;
+    }
+    .index-people span {
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
-    /* Khi rèm kéo lên, lớp nền bên dưới hiện ra gọn gàng phía trên nội dung */
-    .revealed-banner {
-      position: relative;
-      z-index: 1;
-      padding: 46px 24px 18px;
-      text-align: center;
-      max-width: 960px;
-      margin: 0 auto;
+    /* Cột phải: 4 hàng chỉ mục số lớn + khung xem trước đổi theo mục đang chọn */
+    .index-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
-    .revealed-banner h2 {
-      margin-bottom: 8px;
+
+    .index-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
+
+    .index-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .index-row:hover,
+    .index-row.selected {
+      transform: translateX(6px);
+      border-color: var(--accent);
+      background: var(--bg-card);
+    }
+
+    .index-row-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+    }
+
+    .index-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .index-row-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .index-row-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .index-arrow {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .index-preview-box {
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 12px 32px var(--shadow);
+      text-align: left;
+    }
+
+    .preview-kicker {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .preview-desc {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin: 0 0 12px 0;
+    }
+
+    .preview-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .preview-link:hover { text-decoration: underline; }
 
     /* =========================================================
        2. NAVBAR BÁM ĐỈNH
@@ -307,7 +394,7 @@
     .scroll-offset { scroll-margin-top: 90px; }
 
     /* =========================================================
-       3. CONTAINER & TYPOGRAPHY NỘI DUNG CUỐI KỲ
+       3. NỘI DUNG 4 BÀI TOÁN CUỐI KỲ
        ========================================================= */
     .container {
       max-width: 1300px;
@@ -623,9 +710,13 @@
     .social-links a:hover { color: var(--accent); }
     .footer-bottom { text-align: center; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-color); opacity: 0.55; font-size: 11px; }
 
-    @media (max-width: 900px) {
-      .curtain-top-bar { flex-direction: column; text-align: center; }
-      .curtain-meta { flex-direction: column; gap: 8px; }
+    @media (max-width: 960px) {
+      .index-main { grid-template-columns: 1fr; text-align: center; }
+      .index-left { text-align: center; }
+      .index-topic { margin: 0 auto 24px; }
+      .index-profile { margin: 0 auto; flex-direction: column; text-align: center; }
+      .index-people { grid-template-columns: 1fr; }
+      .index-preview-box { text-align: center; }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
       .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
@@ -636,50 +727,108 @@
 </head>
 <body>
 
-  <!-- KIỂU 3: MÀN BÌA TRƯỢT ÊM LÊN ĐỂ LỘ NỀN VIDEO & NỘI DUNG BÊN DƯỚI -->
-  <div class="curtain-stage" id="home">
-    <video id="heroVideo" class="curtain-bg-video" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
-    <div class="curtain-bg-tint"></div>
+  <!-- KIỂU 2: MỤC LỤC TRIỂN LÃM & XEM TRƯỚC TRỰC TIẾP -->
+  <section class="index-hero" id="home">
+    <div class="index-bg">
+      <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
+    </div>
+    <div class="index-tint"></div>
 
-    <div class="curtain-sheet" id="curtainSheet">
-      <div class="curtain-top-bar">
-        <span class="lang" data-vi="Trường Đại học Sư phạm – Đại học Đà Nẵng" data-en="University of Science and Education – UD">
-          Trường Đại học Sư phạm – Đại học Đà Nẵng
-        </span>
-        <span>KHOA TOÁN – TIN · 25CKDL</span>
-      </div>
+    <div class="index-topbar">
+      <span class="lang" data-vi="Trường Đại học Sư phạm – Đại học Đà Nẵng" data-en="University of Science and Education – UD">
+        Trường Đại học Sư phạm – Đại học Đà Nẵng
+      </span>
+      <span>KHOA TOÁN – TIN · 25CKDL</span>
+    </div>
 
-      <div class="curtain-center">
-        <img src="logo_truong.png" class="curtain-logo" alt="Logo Trường" onerror="this.style.display='none'" />
-        <span class="curtain-kicker">DATA SCIENCE PORTFOLIO · 2026</span>
+    <div class="index-main">
+      <!-- Cột trái: Tiêu đề & Thông tin GVHD / Sinh viên -->
+      <div class="index-left">
+        <span class="index-kicker">MULTI-DOMAIN DATA PORTFOLIO</span>
         <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
-        <p class="curtain-topic lang"
+        <p class="index-topic lang"
            data-vi="Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python"
            data-en="Multi-Domain Data Modeling, Analysis &amp; Visualization with Python">
           Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
         </p>
 
-        <div class="curtain-meta">
-          <div>
-            <strong class="lang" data-vi="Giảng viên hướng dẫn:" data-en="Lecturer:">Giảng viên hướng dẫn:</strong>
-            <span class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</span>
-          </div>
-          <div>
-            <strong class="lang" data-vi="Sinh viên thực hiện:" data-en="Student:">Sinh viên thực hiện:</strong>
-            <span class="lang" data-vi="Nguyễn Thị Hạnh · 3110525005" data-en="Nguyen Thi Hanh · 3110525005">Nguyễn Thị Hạnh · 3110525005</span>
+        <div class="index-profile">
+          <img src="logo_truong.png" class="index-logo" alt="Logo Trường" onerror="this.style.display='none'" />
+          <div class="index-people">
+            <div>
+              <small class="lang" data-vi="Giảng viên hướng dẫn" data-en="Lecturer">Giảng viên hướng dẫn</small>
+              <strong class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</strong>
+              <span class="lang" data-vi="Khoa Toán – Tin" data-en="Faculty of Math &amp; IT">Khoa Toán – Tin</span>
+            </div>
+            <div>
+              <small class="lang" data-vi="Sinh viên thực hiện" data-en="Student">Sinh viên thực hiện</small>
+              <strong class="lang" data-vi="Nguyễn Thị Hạnh" data-en="Nguyen Thi Hanh">Nguyễn Thị Hạnh</strong>
+              <span>3110525005 · 25CKDL</span>
+            </div>
           </div>
         </div>
-
-        <button class="curtain-enter-btn lang" onclick="liftCurtain()" data-vi="Khám Phá Báo Cáo ↑" data-en="Open Portfolio ↑">
-          Khám Phá Báo Cáo ↑
-        </button>
       </div>
 
-      <div class="curtain-bottom-note lang" data-vi="Bấm nút hoặc cuộn xuống để mở màn" data-en="Click or scroll down to reveal">
-        Bấm nút hoặc cuộn xuống để mở màn
+      <!-- Cột phải: 4 Hàng mục lục số lớn + Khung tóm tắt xem trước -->
+      <div class="index-right">
+        <div class="index-list">
+          <a href="#sec-brown" class="index-row selected" onmouseenter="selectPreview(0)" onclick="selectPreview(0)">
+            <div class="index-row-left">
+              <span class="index-num">01</span>
+              <div>
+                <div class="index-row-title lang" data-vi="Chuyển Động Brown 3D" data-en="3D Brownian Motion">Chuyển Động Brown 3D</div>
+                <div class="index-row-tag lang" data-vi="Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu" data-en="Wiener [-5, 5]³ &amp; 3 projections">Mô phỏng Wiener [-5, 5]³ &amp; 3 mặt chiếu</div>
+              </div>
+            </div>
+            <span class="index-arrow">→</span>
+          </a>
+
+          <a href="#sec-stock" class="index-row" onmouseenter="selectPreview(1)" onclick="selectPreview(1)">
+            <div class="index-row-left">
+              <span class="index-num">02</span>
+              <div>
+                <div class="index-row-title lang" data-vi="Cổ Phiếu sv05.tsv" data-en="Stock sv05.tsv">Cổ Phiếu sv05.tsv</div>
+                <div class="index-row-tag lang" data-vi="365 phiên OHLC, MA10/MA30 &amp; ±10%" data-en="365-day OHLC, MA10/30 &amp; ±10%">365 phiên OHLC, MA10/MA30 &amp; ±10%</div>
+              </div>
+            </div>
+            <span class="index-arrow">→</span>
+          </a>
+
+          <a href="#sec-chol" class="index-row" onmouseenter="selectPreview(2)" onclick="selectPreview(2)">
+            <div class="index-row-left">
+              <span class="index-num">03</span>
+              <div>
+                <div class="index-row-title lang" data-vi="Hồi Quy Cholesterol" data-en="Cholesterol OLS">Hồi Quy Cholesterol</div>
+                <div class="index-row-tag lang" data-vi="3 mô hình OLS (R² = 0,8815) &amp; BMI WHO" data-en="3 OLS models (R² = 0.8815) &amp; BMI">3 mô hình OLS (R² = 0,8815) &amp; BMI WHO</div>
+              </div>
+            </div>
+            <span class="index-arrow">→</span>
+          </a>
+
+          <a href="#sec-macro" class="index-row" onmouseenter="selectPreview(3)" onclick="selectPreview(3)">
+            <div class="index-row-left">
+              <span class="index-num">04</span>
+              <div>
+                <div class="index-row-title lang" data-vi="Kinh Tế Vĩ Mô Việt Nam" data-en="VN Macroeconomics">Kinh Tế Vĩ Mô Việt Nam</div>
+                <div class="index-row-tag lang" data-vi="GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn" data-en="GDP &amp; Inflation 1985–2024 across 4 eras">GDP &amp; Lạm phát 1985–2024 qua 4 giai đoạn</div>
+              </div>
+            </div>
+            <span class="index-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="index-preview-box">
+          <div class="preview-kicker" id="previewKicker">01 / SIMULATION</div>
+          <p class="preview-desc" id="previewDesc">
+            Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.
+          </p>
+          <a href="#sec-brown" class="preview-link lang" id="previewLink" data-vi="Xem chi tiết bài toán ↓" data-en="Jump to section ↓">Xem chi tiết bài toán ↓</a>
+        </div>
       </div>
     </div>
-  </div>
+
+    <div style="height:8px;"></div>
+  </section>
 
   <!-- NAVBAR 4 TAB NGANG -->
   <div class="navbar" id="mainNav">
@@ -1017,27 +1166,44 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. KIỂU 3: KÉO RÈM TRƯỢT ÊM LÊN ĐỂ LỘ NỘI DUNG
+       1. KIỂU 2: ĐỔI NỘI DUNG XEM TRƯỚC KHI RÊ / BẤM MỤC LỤC
        ========================================================= */
-    const curtainStage = document.getElementById('home');
-    let curtainAutoLifted = false;
-
-    function liftCurtain() {
-      if (!curtainStage) return;
-      curtainStage.classList.add('lifted');
-      curtainAutoLifted = true;
-      setTimeout(() => {
-        curtainStage.style.minHeight = '0';
-        curtainStage.style.height = '0';
-        curtainStage.style.borderBottom = 'none';
-      }, 850);
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!curtainAutoLifted && window.scrollY > 35) {
-        liftCurtain();
+    const PREVIEWS = [
+      {
+        kicker: "01 / SIMULATION",
+        href: "#sec-brown",
+        vi: "Rời rạc hóa quá trình Wiener ba chiều bằng NumPy với điều kiện biên phản xạ đàn hồi trong miền [-5, 5]³, hiển thị đồng thời không gian 3D và ba mặt phẳng chiếu xy, yz, xz.",
+        en: "Discretizing a 3D Wiener process with NumPy under elastic reflection boundaries in [-5, 5]³, displaying 3D trajectories alongside orthogonal xy, yz, xz projections."
+      },
+      {
+        kicker: "02 / FINANCIAL DASHBOARD",
+        href: "#sec-stock",
+        vi: "Tiền xử lý 365 phiên giao dịch từ tệp sv05.tsv (7 mốc/ngày, biên độ ±10%) sang cấu trúc chuẩn OHLC kèm đường trung bình động MA10, MA30.",
+        en: "Aggregating 365 trading sessions from sv05.tsv (7 intraday ticks/day, ±10% band) into OHLC metrics with MA10 and MA30 moving averages."
+      },
+      {
+        kicker: "03 / LINEAR REGRESSION",
+        href: "#sec-chol",
+        vi: "So sánh ba mô hình hồi quy tuyến tính trên tập dữ liệu health.csv (n = 18), kết hợp công cụ tính chỉ số BMI theo thang phân loại WHO và dự đoán tức thì.",
+        en: "Comparing three OLS regression models on health.csv (n = 18), integrated with a WHO BMI calculator and real-time Cholesterol estimator."
+      },
+      {
+        kicker: "04 / MACROECONOMICS",
+        href: "#sec-macro",
+        vi: "Khảo sát chuỗi dữ liệu vĩ mô giai đoạn 1985–2024 qua 4 giai đoạn kinh tế, đánh giá cú sốc lạm phát, đại dịch COVID-19 và bản đồ nhiệt theo thập niên.",
+        en: "Analyzing Vietnam's 1985–2024 macroeconomic time series across four eras, inflation shocks, COVID-19 impact, and decade heatmaps."
       }
-    }, { passive: true });
+    ];
+
+    function selectPreview(idx) {
+      const rows = document.querySelectorAll(".index-row");
+      rows.forEach((r, i) => r.classList.toggle("selected", i === idx));
+      const item = PREVIEWS[idx];
+      if (!item) return;
+      document.getElementById("previewKicker").textContent = item.kicker;
+      document.getElementById("previewDesc").textContent = isEnglish ? item.en : item.vi;
+      document.getElementById("previewLink").href = item.href;
+    }
 
     /* =========================================================
        2. DARK/LIGHT MODE & SONG NGỮ VIE/ENG
@@ -1067,6 +1233,8 @@
         const text = isEnglish ? el.getAttribute('data-en') : el.getAttribute('data-vi');
         if (text) el.innerHTML = text;
       });
+      const selIdx = Array.from(document.querySelectorAll(".index-row")).findIndex(r => r.classList.contains("selected"));
+      selectPreview(selIdx >= 0 ? selIdx : 0);
       renderStock();
       updateChol();
       renderMacro();
