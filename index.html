@@ -909,7 +909,7 @@
   <section class="snap-hero-track" id="home">
     <div class="snap-hero-sticky">
       <div class="index-bg">
-        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite1.mp4"></video>
+        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
       </div>
       <div class="index-tint"></div>
 
@@ -1064,19 +1064,18 @@
       </div>
     </section>
 
-    <!-- PHẦN 02: BẢNG ĐIỀU KHIỂN GIÁ CỔ PHIẾU ABC (GIAO DIỆN & BIỂU ĐỒ KHỚP CODE PYTHON) -->
+    <!-- PHẦN 02: BẢNG ĐIỀU KHIỂN GIÁ CỔ PHIẾU ABC (KHỚP ẢNH TIỂU LUẬN PYTHON) -->
     <section class="section-block scroll-offset" id="sec-stock">
       <div class="section-kicker">02 / FINANCIAL DASHBOARD · ABC</div>
       <h2 class="lang" data-vi="ABC · Biến Động Giá Cổ Phiếu" data-en="ABC · Stock Price Dynamics">
         ABC · Biến Động Giá Cổ Phiếu
       </h2>
       <p class="section-desc lang"
-         data-vi="Bố cục lưới 2x3 đúng cấu trúc GridSpec của code Python: biểu đồ giá + MA + giao cắt ▲▼ + Bollinger (±2σ), panel phụ dưới, phân bố lợi suất ngày và lợi suất theo tháng."
-         data-en="2x3 GridSpec layout matching the Python script: price + MA + ▲▼ crossovers + Bollinger (±2σ), sub-panel, daily return distribution, and monthly returns.">
-        Bố cục lưới 2x3 đúng cấu trúc GridSpec của code Python: biểu đồ giá + MA + giao cắt ▲▼ + Bollinger (±2σ), panel phụ dưới, phân bố lợi suất ngày và lợi suất theo tháng.
+         data-vi="Đồng bộ bố cục và trực quan với biểu đồ tiểu luận Python: Giá + Bollinger (±2σ) + SMA + Giao cắt ▲▼, RSI (14) có vùng quá mua/quá bán, Phân bố lợi suất ngày và Lợi suất theo tháng (%)."
+         data-en="Aligned with the Python thesis figure: Price + Bollinger (±2σ) + SMA + ▲▼ crossovers, RSI (14) zones, daily return distribution, and monthly returns (%).">
+        Đồng bộ bố cục và trực quan với biểu đồ tiểu luận Python: Giá + Bollinger (±2σ) + SMA + Giao cắt ▲▼, RSI (14) có vùng quá mua/quá bán, Phân bố lợi suất ngày và Lợi suất theo tháng (%).
       </p>
 
-      <!-- 6 thẻ KPI đúng 6 chỉ số trong kpi_html của code Python -->
       <div class="kpi-grid" style="grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px;">
         <div class="kpi-item" style="border-top: 3px solid #2563eb; padding: 14px 12px; text-align: left;">
           <div class="kpi-label" style="margin-bottom: 4px;">GIÁ CUỐI KỲ</div>
@@ -1111,7 +1110,6 @@
       </div>
 
       <div class="card-box">
-        <!-- Thanh điều khiển đồng bộ các tùy chọn của build_dashboard -->
         <div class="filter-row">
           <div class="field">
             <label>Loại giá</label>
@@ -1126,11 +1124,11 @@
           </div>
           <div class="field">
             <label>Từ phiên</label>
-            <input type="number" id="stockFrom" class="input" value="1" min="1" max="365" style="width:76px" onchange="renderStock()" />
+            <input type="number" id="stockFrom" class="input" value="61" min="1" max="365" style="width:76px" onchange="renderStock()" />
           </div>
           <div class="field">
             <label>Đến phiên</label>
-            <input type="number" id="stockTo" class="input" value="365" min="1" max="365" style="width:76px" onchange="renderStock()" />
+            <input type="number" id="stockTo" class="input" value="274" min="1" max="365" style="width:76px" onchange="renderStock()" />
           </div>
           <div class="field">
             <label>Loại MA</label>
@@ -1149,8 +1147,8 @@
           <div class="field">
             <label>Panel phụ</label>
             <select id="stockSub" class="select" onchange="renderStock()">
+              <option value="rsi" selected>RSI (14)</option>
               <option value="range">Biên độ ngày (High − Low)</option>
-              <option value="rsi">RSI (14)</option>
               <option value="ret">Lợi suất ngày (%)</option>
               <option value="dd">Drawdown (%)</option>
               <option value="vol">Biến động 20 phiên (%)</option>
@@ -1159,24 +1157,28 @@
           <div class="chk-wrap">
             <label><input type="checkbox" id="chkMA" checked onchange="renderStock()" /> MA</label>
             <label><input type="checkbox" id="chkCross" checked onchange="renderStock()" /> Giao cắt ▲▼</label>
-            <label><input type="checkbox" id="chkBB" onchange="renderStock()" /> Bollinger (±2σ)</label>
+            <label><input type="checkbox" id="chkBB" checked onchange="renderStock()" /> Bollinger (±2σ)</label>
           </div>
           <button onclick="resetStock()">Đặt lại</button>
         </div>
 
-        <!-- Lưới biểu đồ 2x3 đúng cấu trúc GridSpec(2, 3) của Python -->
-        <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch;">
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div id="stockPlot" style="width:100%; height:360px;"></div>
-            <div id="stockSubPlot" style="width:100%; height:175px;"></div>
-          </div>
+        <div id="stockHeaderBanner" style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border-color);">
+          <div id="stockFigTitle" style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:700; color:var(--text-main);">ABC · Biến động giá cổ phiếu</div>
+          <div id="stockFigSub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+
+        <!-- Bố cục 2 cột giống hệt ảnh tiểu luận: Trái trên (Giá) + Trái dưới (RSI/Sub) | Phải trên (Phân bố lợi suất) + Phải dưới (Lợi suất tháng) -->
+        <div style="display:grid; grid-template-columns: 1.52fr 1fr; gap: 22px; align-items: stretch;">
           <div style="display:flex; flex-direction:column; gap:14px;">
-            <div id="stockHistPlot" style="width:100%; height:260px;"></div>
-            <div id="stockMonthPlot" style="width:100%; height:260px;"></div>
+            <div id="stockPlot" style="width:100%; height:365px;"></div>
+            <div id="stockSubPlot" style="width:100%; height:215px;"></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div id="stockHistPlot" style="width:100%; height:310px;"></div>
+            <div id="stockMonthPlot" style="width:100%; height:250px;"></div>
           </div>
         </div>
 
-        <!-- Bảng số liệu 11 cột đúng TABLE_COLS -->
         <div class="table-scroll">
           <table>
             <thead>
@@ -1499,7 +1501,7 @@
       const isDark = document.body.classList.contains('dark-mode');
       themeToggle.innerText = isDark ? 'LIGHT' : 'DARK';
 
-      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite1.mp4';
+      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite.mp4';
       heroVideo.load();
       heroVideo.play().catch(() => {});
 
@@ -1692,7 +1694,7 @@
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     /* =========================================================
-       4. PHẦN 02: CỔ PHIẾU ABC (SV05.TSV) — ĐỒNG BỘ GIAO DIỆN & BIỂU ĐỒ PYTHON
+       4. PHẦN 02: CỔ PHIẾU ABC — KHỚP ẢNH TIỂU LUẬN PYTHON
        ========================================================= */
     let rawStockRows = [];
 
@@ -1722,8 +1724,12 @@
       return out;
     }
 
+    function sessionDateObj(idx) {
+      return new Date(Date.UTC(2024, 0, 1 + idx));
+    }
+
     function formatSessionDate(idx) {
-      const base = new Date(Date.UTC(2024, 0, 1 + idx));
+      const base = sessionDateObj(idx);
       const dd = String(base.getUTCDate()).padStart(2, '0');
       const mm = String(base.getUTCMonth() + 1).padStart(2, '0');
       const yyyy = base.getUTCFullYear();
@@ -1740,7 +1746,7 @@
         const sorted = [...v].sort((a, b) => a - b);
         const mid = Math.floor(sorted.length / 2);
         const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-        return { idx, dateStr: formatSessionDate(idx), Open: open, High: high, Low: low, Close: close, Mean: mean, Median: median };
+        return { idx, dt: sessionDateObj(idx), dateStr: formatSessionDate(idx), Open: open, High: high, Low: low, Close: close, Mean: mean, Median: median };
       });
     }
 
@@ -1827,20 +1833,26 @@
       } catch {
         rawStockRows = buildFallbackRawRows();
       }
+      document.getElementById('stockTo').max = rawStockRows.length;
+      document.getElementById('stockFrom').max = rawStockRows.length;
+      if (rawStockRows.length >= 274 && Number(document.getElementById('stockTo').value) === 365) {
+        document.getElementById('stockFrom').value = 61;
+        document.getElementById('stockTo').value = 274;
+      }
       renderStock();
     }
 
     function resetStock() {
       document.getElementById('stockPriceCol').value = 'Close';
-      document.getElementById('stockFrom').value = 1;
-      document.getElementById('stockTo').value = rawStockRows.length || 365;
+      document.getElementById('stockFrom').value = rawStockRows.length >= 274 ? 61 : 1;
+      document.getElementById('stockTo').value = rawStockRows.length >= 274 ? 274 : (rawStockRows.length || 365);
       document.getElementById('stockMaType').value = 'SMA';
       document.getElementById('stockWinS').value = 10;
       document.getElementById('stockWinL').value = 30;
-      document.getElementById('stockSub').value = 'range';
+      document.getElementById('stockSub').value = 'rsi';
       document.getElementById('chkMA').checked = true;
       document.getElementById('chkCross').checked = true;
-      document.getElementById('chkBB').checked = false;
+      document.getElementById('chkBB').checked = true;
       renderStock();
     }
 
@@ -1855,13 +1867,15 @@
       const cUp = isDark ? '#34d399' : '#16a34a';
       const cDown = isDark ? '#fb7185' : '#dc2626';
 
-      const priceKey = document.getElementById('stockPriceCol').value || 'Close';
+      const priceSelect = document.getElementById('stockPriceCol');
+      const priceKey = priceSelect.value || 'Close';
+      const priceLabel = priceSelect.options[priceSelect.selectedIndex].text.replace(/\s*\(.*\)/, '');
       const d1 = Math.max(1, Number(document.getElementById('stockFrom').value) || 1);
       const d2 = Math.min(rawStockRows.length, Number(document.getElementById('stockTo').value) || rawStockRows.length);
       const maType = document.getElementById('stockMaType').value || 'SMA';
       const winS = Math.max(3, Number(document.getElementById('stockWinS').value) || 10);
       const winL = Math.max(winS + 1, Number(document.getElementById('stockWinL').value) || 30);
-      const subMode = document.getElementById('stockSub').value || 'range';
+      const subMode = document.getElementById('stockSub').value || 'rsi';
       const showMA = document.getElementById('chkMA').checked;
       const showCross = document.getElementById('chkCross').checked;
       const showBB = document.getElementById('chkBB').checked;
@@ -1873,6 +1887,8 @@
       const sub = full.slice(Math.min(d1, d2) - 1, Math.max(d1, d2));
       if (sub.length < 3) return;
 
+      document.getElementById('stockFigSub').textContent = `${sub[0].dateStr} → ${sub[sub.length - 1].dateStr}  ·  ${sub.length} phiên  ·  giá tính theo: ${priceLabel}`;
+
       const last = sub[sub.length - 1];
       const first = sub[0];
       const chg = ((last.P / first.P) - 1) * 100;
@@ -1881,6 +1897,8 @@
       const rets = sub.map(r => r.Ret).filter(v => v !== null && !isNaN(v));
       const mu = rets.length ? rets.reduce((a, b) => a + b, 0) / rets.length : 0;
       const vol = rets.length > 1 ? Math.sqrt(rets.reduce((a, b) => a + (b - mu) ** 2, 0) / (rets.length - 1)) : 0;
+      const skewVal = rets.length > 2 ? (rets.reduce((a, b) => a + ((b - mu) / (vol || 1)) ** 3, 0) / rets.length) : 0;
+      const kurtVal = rets.length > 3 ? (rets.reduce((a, b) => a + ((b - mu) / (vol || 1)) ** 4, 0) / rets.length) - 3 : 0;
       const rngAvg = sub.reduce((a, b) => a + b.Range, 0) / sub.length;
       const mdd = Math.min(...sub.map(r => r.DD));
       const upCnt = rets.filter(v => v > 0).length;
@@ -1901,15 +1919,29 @@
       document.getElementById('kpiSessions').textContent = `${sub.length} phiên đang xét`;
 
       const x = sub.map(r => r.dateStr);
-      const traces = [{ x, y: sub.map(r => r.P), mode: 'lines', name: 'Giá', line: { color: cLine, width: 2 } }];
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const tickVals = [];
+      const tickTexts = [];
+      let seenMonth = '';
+      sub.forEach(r => {
+        const mIdx = r.dt.getUTCMonth();
+        const mKey = `${r.dt.getUTCFullYear()}-${mIdx}`;
+        if (mKey !== seenMonth) {
+          seenMonth = mKey;
+          tickVals.push(r.dateStr);
+          tickTexts.push(monthNames[mIdx]);
+        }
+      });
 
+      // Thứ tự legend khớp ảnh tiểu luận: Giá | Bollinger (±2σ) | SMA ngắn | SMA dài | Giao cắt tăng | Giao cắt giảm
+      const traces = [{ x, y: sub.map(r => r.P), mode: 'lines', name: 'Giá', line: { color: cLine, width: 2 } }];
       if (showBB) {
         traces.push({ x, y: sub.map(r => r.BB_up), mode: 'lines', line: { width: 0 }, showlegend: false, hoverinfo: 'skip' });
-        traces.push({ x, y: sub.map(r => r.BB_lo), mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(96,165,250,0.14)', line: { width: 0 }, name: 'Bollinger (±2σ)' });
+        traces.push({ x, y: sub.map(r => r.BB_lo), mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(96,165,250,0.16)', line: { width: 0 }, name: 'Bollinger (±2σ)' });
       }
       if (showMA) {
-        traces.push({ x, y: sub.map(r => r.MA_s), mode: 'lines', name: `${maType} ${winS}`, line: { color: cMa1, width: 1.6 } });
-        traces.push({ x, y: sub.map(r => r.MA_l), mode: 'lines', name: `${maType} ${winL}`, line: { color: cMa2, width: 1.6 } });
+        traces.push({ x, y: sub.map(r => r.MA_s), mode: 'lines', name: `${maType} ${winS}`, line: { color: cMa1, width: 1.7 } });
+        traces.push({ x, y: sub.map(r => r.MA_l), mode: 'lines', name: `${maType} ${winL}`, line: { color: cMa2, width: 1.7 } });
         if (showCross) {
           const gX = [], gY = [], dX = [], dY = [];
           for (let i = 1; i < sub.length; i++) {
@@ -1920,12 +1952,11 @@
               else { dX.push(sub[i].dateStr); dY.push(sub[i].MA_s); }
             }
           }
-          if (gX.length) traces.push({ x: gX, y: gY, mode: 'markers', name: 'Giao cắt tăng', marker: { symbol: 'triangle-up', size: 11, color: cUp } });
-          if (dX.length) traces.push({ x: dX, y: dY, mode: 'markers', name: 'Giao cắt giảm', marker: { symbol: 'triangle-down', size: 11, color: cDown } });
+          if (gX.length) traces.push({ x: gX, y: gY, mode: 'markers', name: 'Giao cắt tăng', marker: { symbol: 'triangle-up', size: 10, color: cUp } });
+          if (dX.length) traces.push({ x: dX, y: dY, mode: 'markers', name: 'Giao cắt giảm', marker: { symbol: 'triangle-down', size: 10, color: cDown } });
         }
       }
 
-      // Đánh dấu Cao nhất & Thấp nhất giống code Python
       traces.push({
         x: [hiRow.dateStr, loRow.dateStr],
         y: [hiRow.P, loRow.P],
@@ -1933,43 +1964,91 @@
         mode: 'markers+text',
         textposition: ['top center', 'bottom center'],
         showlegend: false,
-        marker: { size: 7, color: [cUp, cDown] },
-        textfont: { size: 10, color: isDark ? '#e2e8f0' : '#1f2937' }
+        marker: { size: 6, color: [cUp, cDown] },
+        textfont: { size: 10, color: [cUp, cDown] }
       });
 
-      Plotly.newPlot('stockPlot', traces, plotlyLayout({ margin: { l: 58, r: 18, t: 28, b: 18 }, xaxis: { showticklabels: false }, yaxis: { title: 'Giá' } }), { responsive: true, displayModeBar: false });
-
-      let subTraces = [];
-      if (subMode === 'range') {
-        subTraces = [
-          { x, y: sub.map(r => r.Range), type: 'bar', name: 'High − Low', marker: { color: cAccent, opacity: 0.8 } },
-          { x: [x[0], x[x.length - 1]], y: [rngAvg, rngAvg], mode: 'lines', name: 'TB biên độ', line: { color: cMa1, width: 1.4, dash: 'dash' } }
-        ];
-      } else if (subMode === 'rsi') {
-        subTraces = [{ x, y: sub.map(r => r.RSI), mode: 'lines', name: 'RSI (14)', line: { color: cMa2, width: 1.6 } }];
-      } else if (subMode === 'ret') {
-        subTraces = [{ x, y: sub.map(r => r.Ret || 0), type: 'bar', name: 'Lợi suất ngày (%)', marker: { color: sub.map(r => (r.Ret || 0) >= 0 ? cUp : cDown) } }];
-      } else if (subMode === 'dd') {
-        subTraces = [{ x, y: sub.map(r => r.DD), mode: 'lines', fill: 'tozeroy', name: 'Drawdown (%)', line: { color: cDown, width: 1.4 } }];
-      } else {
-        subTraces = [{ x, y: sub.map(r => r.Vol20), mode: 'lines', fill: 'tozeroy', name: 'σ 20 phiên (%)', line: { color: cAccent, width: 1.7 } }];
-      }
-
-      Plotly.newPlot('stockSubPlot', subTraces, plotlyLayout({ margin: { l: 58, r: 18, t: 10, b: 36 }, yaxis: { title: subMode === 'range' ? 'High − Low' : subMode.toUpperCase() } }), { responsive: true, displayModeBar: false });
-
-      // Biểu đồ (C) Phân bố lợi suất ngày
-      Plotly.newPlot('stockHistPlot', [{
-        x: rets,
-        type: 'histogram',
-        nbinsx: 28,
-        name: 'Lợi suất ngày (%)',
-        marker: { color: cLine, opacity: 0.72 }
-      }], plotlyLayout({
-        title: { text: `Phân bố lợi suất ngày (TB ${mu >= 0 ? '+' : ''}${mu.toFixed(2)} · σ ${vol.toFixed(2)})`, font: { size: 12 }, x: 0.02 },
-        margin: { l: 44, r: 16, t: 32, b: 32 }
+      Plotly.newPlot('stockPlot', traces, plotlyLayout({
+        margin: { l: 58, r: 16, t: 38, b: 14 },
+        legend: { orientation: 'h', y: 1.14, x: 0, font: { size: 11 } },
+        xaxis: { showticklabels: false },
+        yaxis: { title: 'Giá', tickformat: ',' }
       }), { responsive: true, displayModeBar: false });
 
-      // Biểu đồ (D) Lợi suất theo tháng (%)
+      // Sub-panel khớp ảnh tiểu luận: RSI (14) có vùng hồng nhạt (70-100) & xanh nhạt (0-30) + đường nét đứt 70 & 30
+      let subTraces = [];
+      let subShapes = [];
+      let subRangeY = undefined;
+      let subYTitle = 'RSI (14)';
+
+      if (subMode === 'rsi') {
+        subRangeY = [0, 100];
+        subYTitle = 'RSI (14)';
+        subShapes = [
+          { type: 'rect', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: 70, y1: 100, fillcolor: 'rgba(220,38,38,0.08)', line: { width: 0 } },
+          { type: 'rect', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: 0, y1: 30, fillcolor: 'rgba(22,163,74,0.08)', line: { width: 0 } },
+          { type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: 70, y1: 70, line: { color: cDown, width: 1, dash: 'dash' } },
+          { type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: 30, y1: 30, line: { color: cUp, width: 1, dash: 'dash' } }
+        ];
+        subTraces = [{ x, y: sub.map(r => r.RSI), mode: 'lines', name: 'RSI (14)', showlegend: false, line: { color: cMa2, width: 1.5 } }];
+      } else if (subMode === 'range') {
+        subYTitle = 'High − Low';
+        subTraces = [
+          { x, y: sub.map(r => r.Range), type: 'bar', name: 'High − Low', showlegend: false, marker: { color: cAccent, opacity: 0.8 } },
+          { x: [x[0], x[x.length - 1]], y: [rngAvg, rngAvg], mode: 'lines', showlegend: false, line: { color: cMa1, width: 1.3, dash: 'dash' } }
+        ];
+      } else if (subMode === 'ret') {
+        subYTitle = 'Lợi suất ngày (%)';
+        subTraces = [{ x, y: sub.map(r => r.Ret || 0), type: 'bar', showlegend: false, marker: { color: sub.map(r => (r.Ret || 0) >= 0 ? cUp : cDown) } }];
+      } else if (subMode === 'dd') {
+        subYTitle = 'Drawdown (%)';
+        subTraces = [{ x, y: sub.map(r => r.DD), mode: 'lines', fill: 'tozeroy', showlegend: false, line: { color: cDown, width: 1.4 } }];
+      } else {
+        subYTitle = 'σ 20 phiên (%)';
+        subTraces = [{ x, y: sub.map(r => r.Vol20), mode: 'lines', fill: 'tozeroy', showlegend: false, line: { color: cAccent, width: 1.6 } }];
+      }
+
+      Plotly.newPlot('stockSubPlot', subTraces, plotlyLayout({
+        margin: { l: 58, r: 16, t: 10, b: 38 },
+        shapes: subShapes,
+        xaxis: { tickmode: 'array', tickvals: tickVals, ticktext: tickTexts },
+        yaxis: { title: subYTitle, range: subRangeY }
+      }), { responsive: true, displayModeBar: false });
+
+      // Histogram mật độ lợi suất ngày (stat="density") + đường chuẩn nét đứt cam giống ảnh tiểu luận
+      const binCount = 28;
+      const rMin = rets.length ? Math.min(...rets) : -10;
+      const rMax = rets.length ? Math.max(...rets) : 10;
+      const binW = (rMax - rMin || 1) / binCount;
+      const densityY = new Array(binCount).fill(0);
+      const binCenters = [];
+      for (let b = 0; b < binCount; b++) {
+        const lo = rMin + b * binW;
+        const hi = lo + binW;
+        binCenters.push((lo + hi) / 2);
+        const cnt = rets.filter(v => b === binCount - 1 ? (v >= lo && v <= hi) : (v >= lo && v < hi)).length;
+        densityY[b] = cnt / ((rets.length || 1) * binW);
+      }
+      const normX = [];
+      const normY = [];
+      const sigmaSafe = vol || 1;
+      for (let k = 0; k <= 120; k++) {
+        const xv = rMin + (k / 120) * (rMax - rMin);
+        normX.push(xv);
+        normY.push(Math.exp(-0.5 * ((xv - mu) / sigmaSafe) ** 2) / (sigmaSafe * Math.sqrt(2 * Math.PI)));
+      }
+
+      Plotly.newPlot('stockHistPlot', [
+        { x: binCenters, y: densityY, type: 'bar', width: binW * 0.92, name: 'Mật độ', showlegend: false, marker: { color: cLine, opacity: 0.58 } },
+        { x: normX, y: normY, mode: 'lines', name: 'Chuẩn', showlegend: false, line: { color: cMa1, width: 1.5, dash: 'dash' } }
+      ], plotlyLayout({
+        title: { text: 'Phân bố lợi suất ngày', font: { size: 13, weight: 700 }, x: 0.02 },
+        margin: { l: 44, r: 14, t: 30, b: 46 },
+        xaxis: { title: { text: `%  (TB ${mu >= 0 ? '+' : ''}${mu.toFixed(2)} · σ ${vol.toFixed(2)} · lệch ${skewVal >= 0 ? '+' : ''}${skewVal.toFixed(2)} · nhọn ${kurtVal.toFixed(1)})`, font: { size: 10 } } },
+        yaxis: { title: '' }
+      }), { responsive: true, displayModeBar: false });
+
+      // Lợi suất theo tháng (%) dạng mm/yy
       const monthOrder = [];
       const monthMap = {};
       sub.forEach(r => {
@@ -1981,18 +2060,19 @@
           monthMap[ym].last = r.P;
         }
       });
-      const mLabels = monthOrder;
       const mVals = monthOrder.map(m => ((monthMap[m].last / monthMap[m].first) - 1) * 100);
+
       Plotly.newPlot('stockMonthPlot', [{
-        x: mLabels,
+        x: monthOrder,
         y: mVals,
         type: 'bar',
-        name: 'Lợi suất tháng (%)',
+        showlegend: false,
         marker: { color: mVals.map(v => v >= 0 ? cUp : cDown) }
       }], plotlyLayout({
-        title: { text: 'Lợi suất theo tháng (%)', font: { size: 12 }, x: 0.02 },
-        margin: { l: 44, r: 16, t: 32, b: 42 },
-        xaxis: { tickangle: -55 }
+        title: { text: 'Lợi suất theo tháng (%)', font: { size: 13, weight: 700 }, x: 0.02 },
+        margin: { l: 44, r: 14, t: 30, b: 46 },
+        xaxis: { tickangle: -60, tickfont: { size: 10 } },
+        yaxis: { title: '' }
       }), { responsive: true, displayModeBar: false });
 
       document.getElementById('stockTableBody').innerHTML = sub.slice(0, 60).map(r => `
