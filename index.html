@@ -20,14 +20,12 @@
       --text-main: #000000;
       --text-muted: #555555;
       --border-color: #dddddd;
-      --wedge-border: #b8bcc4;
       --accent: #b8974a;
       --accent-soft: rgba(184, 151, 74, 0.12);
       --up-color: #1b5e20;
       --down-color: #b71c1c;
-      --shadow: rgba(0, 0, 0, 0.06);
-      --video-overlay: rgba(255, 255, 255, 0.14);
-      --wedge-bg: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.05);
+      --video-overlay: rgba(255, 255, 255, 0.12);
     }
 
     body.dark-mode {
@@ -37,12 +35,10 @@
       --text-main: #ffffff;
       --text-muted: #aaaaaa;
       --border-color: #333333;
-      --wedge-border: #525866;
       --up-color: #4caf50;
       --down-color: #f44336;
       --shadow: rgba(255, 255, 255, 0.03);
-      --video-overlay: rgba(0, 0, 0, 0.42);
-      --wedge-bg: #111318;
+      --video-overlay: rgba(0, 0, 0, 0.45);
     }
 
     body {
@@ -56,207 +52,188 @@
     }
 
     /* =========================================================
-       1. HERO CHUNG DÒNG + DẢI TRẮNG TRÀN VIỀN NGANG VIỀN XÁM
+       1. HERO LƯỚT TRƯỢT CHIA ĐÔI MÀN HÌNH (CHUẨN GIỮA KỲ NÂNG CẤP)
        ========================================================= */
-    .wedge-hero-track {
-      height: 118vh;
+    .hero-scroll-track {
+      height: 120vh;
       width: 100%;
       position: relative;
     }
 
-    .wedge-hero-sticky {
+    .hero-sticky-container {
       position: sticky;
       top: 0;
       height: 100vh;
       width: 100%;
-      overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
+      background: var(--bg-body);
+    }
+
+    .hero-video-box {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      will-change: width;
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.12);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       background: linear-gradient(135deg, #f6efe2 0%, #eae3f2 50%, #e1eef6 100%);
     }
 
-    body.dark-mode .wedge-hero-sticky {
+    body.dark-mode .hero-video-box {
       background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #111827 100%);
     }
 
-    .wedge-bg-video {
-      position: absolute;
-      inset: 0;
+    .hero-video-box video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      z-index: 0;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.95s ease;
     }
 
-    .wedge-bg-tint {
+    .hero-overlay {
       position: absolute;
       inset: 0;
-      z-index: 1;
       background: var(--video-overlay);
-      transition: background 0.5s ease;
+      z-index: 1;
+      transition: background 0.4s ease;
     }
 
-    .wedge-hero-track.snapped .wedge-bg-video {
-      transform: scale(1.06);
-      filter: blur(3px);
-    }
-
-    /* Khối tiêu đề đứng chung trên nền; khi snap trượt gọn lên phần trên */
-    .wedge-hero-title {
-      position: relative;
-      z-index: 2;
+    .hero-center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
       text-align: center;
-      max-width: 960px;
+      width: 100%;
       padding: 0 28px;
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .wedge-hero-track.snapped .wedge-hero-title {
-      transform: translate3d(0, -25vh, 0) scale(0.85);
-    }
-
-    .wedge-hero-title h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(46px, 5.8vw, 80px);
-      font-weight: 600;
-      line-height: 1.06;
-      letter-spacing: 2px;
-      margin: 0 0 12px 0;
+      z-index: 3;
       color: var(--text-main);
-      text-shadow: 0 4px 24px rgba(255, 255, 255, 0.6);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
     }
 
-    body.dark-mode .wedge-hero-title h1 {
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
+    .hero-center-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(46px, 5.5vw, 76px);
+      margin: 0 0 14px 0;
+      font-weight: 600;
+      letter-spacing: 2px;
+      line-height: 1.08;
     }
 
-    .wedge-hero-title p {
+    .hero-center-text p {
       font-size: clamp(11px, 1.05vw, 13.5px);
       font-weight: 600;
-      letter-spacing: 4px;
+      letter-spacing: 4.5px;
       text-transform: uppercase;
-      line-height: 1.75;
       margin: 0 auto;
-      max-width: 780px;
-      color: var(--text-main);
+      max-width: 760px;
+      line-height: 1.8;
       opacity: 0.92;
     }
 
-    /* Dải trắng chạy ngang ra hẳn 2 mép trái-phải màn hình, viền màu xám */
-    .wedge-panel {
+    .hero-right-box {
+      width: 50%;
+      height: 100%;
       position: absolute;
-      left: 0;
       right: 0;
-      top: 58%;
-      z-index: 3;
-      width: 100%;
-      background: var(--wedge-bg);
-      border-top: 1.5px solid var(--wedge-border);
-      border-bottom: 1.5px solid var(--wedge-border);
-      box-shadow: 0 22px 65px rgba(0, 0, 0, 0.14);
-      padding: 34px clamp(28px, 7vw, 110px);
+      top: 0;
       opacity: 0;
-      pointer-events: none;
-      transform: translate3d(0, -42%, 0) scaleX(0.06);
-      transform-origin: center center;
-      transition:
-        transform 0.92s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.55s ease,
-        background 0.4s ease,
-        border-color 0.4s ease;
-    }
-
-    .wedge-hero-track.snapped .wedge-panel {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate3d(0, -42%, 0) scaleX(1);
-    }
-
-    .wedge-panel-inner {
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.45s ease 0.24s, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.24s;
-    }
-
-    .wedge-hero-track.snapped .wedge-panel-inner {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .wedge-row-clean {
-      display: grid;
-      grid-template-columns: auto 1fr 1fr;
-      align-items: center;
-      gap: 32px 48px;
-      text-align: left;
-    }
-
-    .wedge-emblem {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      border: 1px solid var(--wedge-border);
-      background: var(--bg-subtle);
+      z-index: 1;
       display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-body);
+      padding: 40px 44px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.85s ease;
+      background-image: url('trongdong.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 82% auto;
+    }
+
+    .hero-right-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--bg-body);
+      opacity: 0.83;
+      z-index: 0;
+      transition: background 0.4s ease;
+    }
+
+    .dior-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 500;
+      margin: 0 0 8px 0;
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 1;
+      color: var(--accent);
+    }
+
+    .dior-subtitle {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin: 0 0 38px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .uni-logo {
+      width: 205px;
+      height: auto;
+      margin-bottom: 38px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 10px 20px var(--shadow));
+      transition: 0.3s ease;
+    }
+
+    body:not(.dark-mode) .uni-logo { mix-blend-mode: multiply; }
+
+    .uni-logo-fallback {
+      display: none;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
       align-items: center;
       justify-content: center;
-      padding: 8px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .wedge-emblem img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .wedge-cell small {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .wedge-cell strong {
+      margin-bottom: 38px;
+      position: relative;
+      z-index: 1;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
+      font-size: 42px;
       font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.25;
-      display: block;
-    }
-
-    .wedge-cell span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .wedge-scroll-hint {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
       color: var(--accent);
-      transition: opacity 0.4s ease;
     }
 
-    .wedge-hero-track.snapped .wedge-scroll-hint {
-      opacity: 0;
+    .author-info {
+      position: relative;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      line-height: 1.85;
+      text-align: center;
+    }
+
+    .author-info p { margin: 5px 0; }
+    .author-info strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-right: 10px;
     }
 
     /* =========================================================
@@ -338,7 +315,7 @@
     .scroll-offset { scroll-margin-top: 90px; }
 
     /* =========================================================
-       3. NỘI DUNG 4 BÀI TOÁN CUỐI KỲ
+       3. CONTAINER & TYPOGRAPHY NỘI DUNG CUỐI KỲ
        ========================================================= */
     .container {
       max-width: 1300px;
@@ -346,7 +323,9 @@
       padding: 64px 24px 96px;
     }
 
-    .section-block { margin-bottom: 100px; }
+    .section-block {
+      margin-bottom: 100px;
+    }
 
     .section-kicker {
       text-align: center;
@@ -388,6 +367,7 @@
       box-shadow: 0 10px 30px var(--shadow);
     }
 
+    /* KPI ĐẢO NỔI */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -423,7 +403,7 @@
     .up { color: var(--up-color); }
     .down { color: var(--down-color); }
 
-    /* PHẦN 01 */
+    /* PHẦN 01: BROWNIAN 3D */
     .media-stage {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -655,13 +635,11 @@
     .footer-bottom { text-align: center; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-color); opacity: 0.55; font-size: 11px; }
 
     @media (max-width: 900px) {
-      .wedge-hero-track { height: auto; }
-      .wedge-hero-sticky { position: relative; height: auto; flex-direction: column; padding: 56px 18px; gap: 20px; }
-      .wedge-hero-track.snapped .wedge-hero-title { transform: none; }
-      .wedge-panel { position: relative; left: auto; right: auto; top: auto; opacity: 1 !important; pointer-events: auto !important; transform: none !important; padding: 24px 18px; }
-      .wedge-panel-inner { opacity: 1 !important; transform: none !important; }
-      .wedge-row-clean { grid-template-columns: 1fr; text-align: center; gap: 18px; }
-      .wedge-emblem { margin: 0 auto; }
+      .hero-scroll-track { height: auto; }
+      .hero-sticky-container { position: relative; height: auto; flex-direction: column; }
+      .hero-video-box { width: 100% !important; height: 55vh; }
+      .hero-center-text { transform: translate(-50%, -50%) scale(0.78) !important; }
+      .hero-right-box { width: 100% !important; height: auto; position: relative; opacity: 1 !important; pointer-events: auto !important; padding: 48px 20px; border-top: 1px solid var(--border-color); }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
       .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
@@ -672,46 +650,43 @@
 </head>
 <body>
 
-  <!-- HERO VIDEO CHUNG DÒNG + DẢI TRẮNG TRÀN VIỀN NGANG VIỀN XÁM -->
-  <div class="wedge-hero-track" id="home">
-    <div class="wedge-hero-sticky">
-      <video id="heroVideo" class="wedge-bg-video" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
-      <div class="wedge-bg-tint"></div>
-
-      <!-- Tiêu đề đứng chung trên nền; khi snap trượt gọn lên phần trên -->
-      <div class="wedge-hero-title">
-        <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
-        <p class="lang"
-           data-vi="Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python"
-           data-en="Multi-Domain Data Modeling, Analysis &amp; Visualization with Python">
-          Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
-        </p>
-      </div>
-
-      <!-- Dải trắng tràn viền ngang, viền màu xám, chỉ giữ thông tin GVHD & Sinh viên + Logo -->
-      <div class="wedge-panel" id="wedgePanel">
-        <div class="wedge-panel-inner">
-          <div class="wedge-row-clean">
-            <div class="wedge-emblem">
-              <img src="logo_truong.png" alt="Logo Trường" onerror="this.style.display='none'" />
-            </div>
-
-            <div class="wedge-cell">
-              <small class="lang" data-vi="Giảng viên hướng dẫn" data-en="Lecturer">Giảng viên hướng dẫn</small>
-              <strong class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</strong>
-              <span class="lang" data-vi="Khoa Toán – Tin · ĐH Sư phạm Đà Nẵng" data-en="Faculty of Math &amp; IT · UED">Khoa Toán – Tin · ĐH Sư phạm Đà Nẵng</span>
-            </div>
-
-            <div class="wedge-cell">
-              <small class="lang" data-vi="Sinh viên thực hiện" data-en="Student">Sinh viên thực hiện</small>
-              <strong class="lang" data-vi="Nguyễn Thị Hạnh" data-en="Nguyen Thi Hanh">Nguyễn Thị Hạnh</strong>
-              <span>MSSV: 3110525005 · Lớp: 25CKDL</span>
-            </div>
-          </div>
+  <!-- HERO LƯỚT TRƯỢT CHIA ĐÔI MÀN HÌNH (CHUẨN GIỮA KỲ NÂNG CẤP) -->
+  <div class="hero-scroll-track" id="home">
+    <div class="hero-sticky-container">
+      <div class="hero-video-box" id="heroVideoBox">
+        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
+        <div class="hero-overlay"></div>
+        <div class="hero-center-text" id="heroCenterText">
+          <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
+          <p class="lang"
+             data-vi="Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python"
+             data-en="Multi-Domain Data Modeling, Analysis &amp; Visualization with Python">
+            Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
+          </p>
         </div>
       </div>
 
-      <div class="wedge-scroll-hint">SCROLL ↓</div>
+      <div class="hero-right-box" id="heroRightBox">
+        <h2 class="dior-title">Data Science Portfolio</h2>
+        <p class="dior-subtitle lang" data-vi="Trường Đại học Sư phạm - Đại học Đà Nẵng" data-en="University of Science and Education - UD">
+          Trường Đại học Sư phạm - Đại học Đà Nẵng
+        </p>
+
+        <img src="logo_truong.png" class="uni-logo" alt="Logo Trường"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="uni-logo-fallback">SP</div>
+
+        <div class="author-info">
+          <p>
+            <strong class="lang" data-vi="Giảng viên hướng dẫn:" data-en="Lecturer:">Giảng viên hướng dẫn:</strong>
+            <span class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</span>
+          </p>
+          <p>
+            <strong class="lang" data-vi="Sinh viên thực hiện:" data-en="Student:">Sinh viên thực hiện:</strong>
+            <span class="lang" data-vi="Nguyễn Thị Hạnh" data-en="Nguyen Thi Hanh">Nguyễn Thị Hạnh</span>
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1051,17 +1026,27 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. SNAP 1 NHỊP: DẢI TRẮNG TRÀN VIỀN NGANG CHẠY RA KHI CUỘN
+       1. THUẬT TOÁN "SNAP CHIA ĐÔI MÀN HÌNH" TỪ BÀI GIỮA KỲ
        ========================================================= */
-    const wedgeTrack = document.getElementById('home');
     window.addEventListener('scroll', () => {
-      if (window.innerWidth <= 900 || !wedgeTrack) return;
-      if (window.scrollY > 45) {
-        wedgeTrack.classList.add('snapped');
+      if (window.innerWidth <= 900) return;
+      const scrollPx = window.scrollY;
+      const videoBox = document.getElementById('heroVideoBox');
+      const centerText = document.getElementById('heroCenterText');
+      const rightBox = document.getElementById('heroRightBox');
+
+      if (scrollPx > 50) {
+        videoBox.style.width = '50%';
+        centerText.style.transform = 'translate(-50%, -50%) scale(0.66)';
+        rightBox.style.opacity = '1';
+        rightBox.style.pointerEvents = 'auto';
       } else {
-        wedgeTrack.classList.remove('snapped');
+        videoBox.style.width = '100%';
+        centerText.style.transform = 'translate(-50%, -50%) scale(1)';
+        rightBox.style.opacity = '0';
+        rightBox.style.pointerEvents = 'none';
       }
-    }, { passive: true });
+    });
 
     /* =========================================================
        2. DARK/LIGHT MODE & SONG NGỮ VIE/ENG
