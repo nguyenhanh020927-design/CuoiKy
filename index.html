@@ -1067,6 +1067,14 @@
     <!-- PHẦN 02: BẢNG ĐIỀU KHIỂN GIÁ CỔ PHIẾU ABC (KHỚP ẢNH TIỂU LUẬN PYTHON) -->
     <section class="section-block scroll-offset" id="sec-stock">
       <div class="section-kicker">02 / FINANCIAL DASHBOARD · ABC</div>
+      <h2 class="lang" data-vi="ABC · Biến Động Giá Cổ Phiếu" data-en="ABC · Stock Price Dynamics">
+        ABC · Biến Động Giá Cổ Phiếu
+      </h2>
+      <p class="section-desc lang"
+         data-vi="Đồng bộ bố cục và trực quan với biểu đồ tiểu luận Python: Giá + Bollinger (±2σ) + SMA + Giao cắt ▲▼, RSI (14) có vùng quá mua/quá bán, Phân bố lợi suất ngày và Lợi suất theo tháng (%)."
+         data-en="Aligned with the Python thesis figure: Price + Bollinger (±2σ) + SMA + ▲▼ crossovers, RSI (14) zones, daily return distribution, and monthly returns (%).">
+        Đồng bộ bố cục và trực quan với biểu đồ tiểu luận Python: Giá + Bollinger (±2σ) + SMA + Giao cắt ▲▼, RSI (14) có vùng quá mua/quá bán, Phân bố lợi suất ngày và Lợi suất theo tháng (%).
+      </p>
 
       <div class="kpi-grid" style="grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px;">
         <div class="kpi-item" style="border-top: 3px solid #2563eb; padding: 14px 12px; text-align: left;">
@@ -1101,7 +1109,7 @@
         </div>
       </div>
 
-      <div class="card-box" style="padding: 22px 24px;">
+      <div class="card-box">
         <div class="filter-row">
           <div class="field">
             <label>Loại giá</label>
@@ -1154,20 +1162,20 @@
           <button onclick="resetStock()">Đặt lại</button>
         </div>
 
-        <div id="stockHeaderBanner" style="margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border-color);">
-          <div id="stockFigTitle" style="font-family:'Montserrat',sans-serif; font-size:21px; font-weight:700; color:var(--text-main);">ABC · Biến động giá cổ phiếu</div>
+        <div id="stockHeaderBanner" style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border-color);">
+          <div id="stockFigTitle" style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:700; color:var(--text-main);">ABC · Biến động giá cổ phiếu</div>
           <div id="stockFigSub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
         </div>
 
-        <!-- Khung rộng rãi thoáng mắt khớp tỉ lệ ảnh tiểu luận -->
-        <div style="display:grid; grid-template-columns: 1.48fr 1fr; gap: 22px; align-items: stretch;">
+        <!-- Bố cục 2 cột giống hệt ảnh tiểu luận: Trái trên (Giá) + Trái dưới (RSI/Sub) | Phải trên (Phân bố lợi suất) + Phải dưới (Lợi suất tháng) -->
+        <div style="display:grid; grid-template-columns: 1.52fr 1fr; gap: 22px; align-items: stretch;">
           <div style="display:flex; flex-direction:column; gap:14px;">
-            <div id="stockPlot" style="width:100%; height:410px;"></div>
-            <div id="stockSubPlot" style="width:100%; height:225px;"></div>
+            <div id="stockPlot" style="width:100%; height:365px;"></div>
+            <div id="stockSubPlot" style="width:100%; height:215px;"></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:18px;">
-            <div id="stockHistPlot" style="width:100%; height:335px;"></div>
-            <div id="stockMonthPlot" style="width:100%; height:280px;"></div>
+            <div id="stockHistPlot" style="width:100%; height:310px;"></div>
+            <div id="stockMonthPlot" style="width:100%; height:250px;"></div>
           </div>
         </div>
 
@@ -1194,120 +1202,84 @@
       </div>
     </section>
 
-    <!-- PHẦN 03: HỒI QUY TUYẾN TÍNH CHOLESTEROL (ĐỒNG BỘ 100% CODE PYTHON) -->
+    <!-- PHẦN 03: HỒI QUY TUYẾN TÍNH CHOLESTEROL -->
     <section class="section-block scroll-offset" id="sec-chol">
-      <div class="section-kicker">03 / LINEAR REGRESSION · HEALTH.CSV</div>
+      <div class="section-kicker">03 / LINEAR REGRESSION</div>
+      <h2 class="lang" data-vi="Hồi Quy Tuyến Tính Dự Đoán Lượng Cholesterol" data-en="Linear Regression for Cholesterol Prediction">
+        Hồi Quy Tuyến Tính Dự Đoán Lượng Cholesterol
+      </h2>
+      <p class="section-desc lang"
+         data-vi="So sánh ba mô hình hồi quy tuyến tính trên tập dữ liệu health.csv (n = 18), kết hợp công cụ tính chỉ số BMI theo thang phân loại WHO và dự đoán tức thì."
+         data-en="Comparing three OLS regression models on health.csv (n = 18), integrated with a WHO BMI calculator and real-time Cholesterol estimator.">
+        So sánh ba mô hình hồi quy tuyến tính trên tập dữ liệu health.csv (n = 18), kết hợp công cụ tính chỉ số BMI theo thang phân loại WHO và dự đoán tức thì.
+      </p>
 
-      <div class="card-box" style="padding: 22px 24px;">
-        <div style="background:linear-gradient(120deg,#0f172a,#1e3a8a 60%,#0ea5e9 130%); color:#fff; padding:16px 22px; margin-bottom:18px;">
-          <div style="font-size:19px; font-weight:700; letter-spacing:.2px;">Máy tính BMI &amp; dự đoán cholesterol</div>
-          <div style="font-size:12px; opacity:.85; margin-top:3px;">Mô hình hồi quy tuyến tính chol ~ tuổi + BMI (OLS, LOO-CV, R², R² hiệu chỉnh, RMSE, MAE)</div>
-        </div>
-
-        <!-- Chuyển đổi chế độ xem sát code Python: Tính BMI | Dự đoán cholesterol | So sánh 3 mô hình & Phân phối -->
-        <div class="btn-group" style="margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--border-color);" id="cholTabs">
-          <button class="lang" id="tabCholBmi" onclick="setCholTab('bmi', this)" data-vi="⚖️ Tính BMI" data-en="⚖️ BMI Calculator">⚖️ Tính BMI</button>
-          <button class="active lang" id="tabCholPred" onclick="setCholTab('pred', this)" data-vi="🩸 Dự đoán cholesterol" data-en="🩸 Cholesterol Predictor">🩸 Dự đoán cholesterol</button>
-          <button class="lang" id="tabCholComp" onclick="setCholTab('compare', this)" data-vi="📊 So sánh M1 · M2 · M3 & Phân phối" data-en="📊 Compare M1 · M2 · M3 & Dist">📊 So sánh M1 · M2 · M3 &amp; Phân phối</button>
-        </div>
-
-        <!-- TAB 1: TÍNH BMI -->
-        <div id="cholViewBmi" style="display:none;">
-          <div style="display:grid; grid-template-columns: 0.9fr 1.1fr; gap:22px; align-items:start;">
-            <div style="background:var(--bg-subtle); border:1px solid var(--border-color); padding:18px;">
-              <div class="field" style="margin-bottom:14px;">
-                <label>Chiều cao (cm): <strong id="bmiTabHVal" style="color:var(--accent);">165.0</strong></label>
-                <input type="range" id="bmiTabH" min="120" max="210" step="0.5" value="165" style="accent-color:#2563eb;" oninput="updateChol()" />
-              </div>
-              <div class="field">
-                <label>Cân nặng (kg): <strong id="bmiTabWVal" style="color:var(--accent);">60.0</strong></label>
-                <input type="range" id="bmiTabW" min="30" max="150" step="0.5" value="60" style="accent-color:#2563eb;" oninput="updateChol()" />
-              </div>
-            </div>
-            <div id="bmiOnlyCard" style="background:var(--bg-card); border:1px solid var(--border-color); padding:18px;"></div>
+      <div class="split-grid">
+        <div class="card-box">
+          <div class="field" style="margin-bottom:14px;">
+            <label class="lang" data-vi="Mô hình hồi quy" data-en="Regression Model">Mô hình hồi quy</label>
+            <select id="cholModel" class="select" onchange="updateChol()">
+              <option value="th3">TH3 · f(Age, BMI) — R² = 0,8815</option>
+              <option value="th1">TH1 · f(Age) — R² = 0,8775</option>
+              <option value="th2">TH2 · f(BMI) — R² = 0,4808</option>
+            </select>
           </div>
-        </div>
-
-        <!-- TAB 2: DỰ ĐOÁN CHOLESTEROL (MẶC ĐỊNH) -->
-        <div id="cholViewPred">
-          <div style="display:grid; grid-template-columns: 0.92fr 1.08fr; gap:22px; align-items:start;">
-            <div style="display:flex; flex-direction:column; gap:14px;">
-              <div style="background:var(--bg-subtle); border:1px solid var(--border-color); padding:18px;">
-                <div class="field" style="margin-bottom:12px;">
-                  <label>Chiều cao (cm): <strong id="h2Val" style="color:var(--accent);">170.0</strong></label>
-                  <input type="range" id="inHeight" min="120" max="210" step="0.5" value="170" style="accent-color:#2563eb;" oninput="updateChol()" />
-                </div>
-                <div class="field" style="margin-bottom:10px;">
-                  <label>Cân nặng (kg): <strong id="w2Val" style="color:var(--accent);">65.0</strong></label>
-                  <input type="range" id="inWeight" min="30" max="150" step="0.5" value="65" style="accent-color:#2563eb;" oninput="updateChol()" />
-                </div>
-                <div id="bmiLiveText" style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
-                  BMI tính được: <strong id="outBmi">22.49</strong> kg/m²
-                </div>
-                <div class="field" style="margin-bottom:14px;">
-                  <label>Tuổi (năm): <strong id="ageDisplay" style="color:var(--accent);">35</strong></label>
-                  <input type="range" id="inAge" min="15" max="80" step="1" value="35" style="accent-color:#2563eb;" oninput="updateChol()" />
-                </div>
-                <button onclick="resetChol()">Đặt về mẫu</button>
-              </div>
-
-              <!-- Thẻ kết quả Cholesterol khớp chol_card_html của code Python -->
-              <div id="cholPredCard" style="background:var(--bg-card); border:1px solid var(--border-color); padding:18px;">
-                <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.8px; font-weight:600;">CHOLESTEROL DỰ ĐOÁN</div>
-                <div style="display:flex; align-items:baseline; gap:8px; margin-top:4px;">
-                  <span id="outChol" style="font-size:38px; font-weight:800; color:#e11d48; line-height:1.1;">3.12</span>
-                  <span style="font-size:14px; color:var(--text-muted); font-weight:600;">mmol/L</span>
-                </div>
-                <div id="outCiRange" style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">Khoảng dự báo 95%: <b>2.48 – 3.76</b> mmol/L</div>
-                <div id="outPersonSummary" style="margin-top:8px; font-size:12.5px; color:var(--text-muted);"></div>
-                <div id="outDomainBadge" style="margin-top:10px; padding:8px 12px; font-size:12px; border:1px solid #bbf7d0; background:#f0fdf4; color:#166534;"></div>
-
-nh huấn luyện trên 18 người — chỉ để học tập, không dùng để chẩn đoán.</div>
-              </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+            <div class="field">
+              <label class="lang" data-vi="Chiều cao (cm)" data-en="Height (cm)">Chiều cao (cm)</label>
+              <input type="number" id="inHeight" class="input" value="165" min="120" max="220" oninput="updateChol()" />
             </div>
+            <div class="field">
+              <label class="lang" data-vi="Cân nặng (kg)" data-en="Weight (kg)">Cân nặng (kg)</label>
+              <input type="number" id="inWeight" class="input" value="58" min="30" max="160" oninput="updateChol()" />
+            </div>
+          </div>
+          <div class="field">
+            <label><span class="lang" data-vi="Tuổi (năm):" data-en="Age (years):">Tuổi (năm):</span> <strong id="ageDisplay" style="color:var(--accent);">35</strong></label>
+            <input type="range" id="inAge" min="18" max="75" value="35" style="accent-color:var(--accent);" oninput="updateChol()" />
+          </div>
 
-            <!-- Biểu đồ vị trí dự đoán trên mô hình tuổi–BMI + khoảng dự báo 95% -->
-            <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:16px;">
-              <div id="cholPlot" style="width:100%; height:410px;"></div>
+          <div class="gauge-box">
+            <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:600;">
+              <span class="lang" data-vi="Thang đo BMI (WHO)" data-en="WHO BMI Scale">Thang đo BMI (WHO)</span>
+              <span id="bmiBadge" style="color:var(--up-color);">Normal</span>
+            </div>
+            <div class="gauge-bar"><div class="gauge-pin" id="bmiPin" style="left:35%;"></div></div>
+            <div class="gauge-scale"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40+</span></div>
+          </div>
+
+          <div class="res-pair">
+            <div class="res-box">
+              <small class="lang" data-vi="Chỉ số BMI" data-en="Body Mass Index">Chỉ số BMI</small>
+              <strong id="outBmi">21.30</strong>
+              <span id="outRisk" style="font-size:11px; color:var(--text-muted);">Average</span>
+            </div>
+            <div class="res-box">
+              <small class="lang" data-vi="Cholesterol dự đoán" data-en="Predicted Cholesterol">Cholesterol dự đoán</small>
+              <strong id="outChol">3.06</strong>
+              <span style="font-size:11px; color:var(--text-muted);">mmol/L</span>
             </div>
           </div>
         </div>
 
-        <!-- TAB 3: SO SÁNH M1 · M2 · M3 & PHÂN PHỐI / TƯƠNG QUAN -->
-        <div id="cholViewCompare" style="display:none;">
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-bottom:18px;">
-            <div style="border:1px solid var(--border-color); padding:14px;">
-              <div id="cholDistPlot" style="width:100%; height:310px;"></div>
-            </div>
-            <div style="border:1px solid var(--border-color); padding:14px;">
-              <div id="cholCorrPlot" style="width:100%; height:310px;"></div>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-bottom:18px;">
-            <div style="border:1px solid var(--border-color); padding:14px;">
-              <div id="cholSingleAgePlot" style="width:100%; height:320px;"></div>
-            </div>
-            <div style="border:1px solid var(--border-color); padding:14px;">
-              <div id="cholSingleBmiPlot" style="width:100%; height:320px;"></div>
-            </div>
-          </div>
-
-          <div class="table-scroll" style="max-height:none;">
+        <div class="card-box">
+          <div id="cholPlot" class="plot-area" style="height:320px;"></div>
+          <div class="table-scroll" style="margin-top:14px; max-height:none;">
             <table>
               <thead>
                 <tr>
-                  <th>Mô hình</th>
-                  <th>Phương trình OLS</th>
+                  <th class="lang" data-vi="Mô hình" data-en="Model">Mô hình</th>
+                  <th class="lang" data-vi="Phương trình" data-en="Equation">Phương trình</th>
                   <th>R²</th>
-                  <th>R² hiệu chỉnh</th>
                   <th>RMSE</th>
                   <th>MAE</th>
-                  <th>RMSE (LOO-CV)</th>
-                  <th>R² (LOO-CV)</th>
                 </tr>
               </thead>
-              <tbody id="cholMetricsBody"></tbody>
+              <tbody>
+                <tr><td>TH1: f(Age)</td><td>1.089 + 0.058·Age</td><td>0.8775</td><td>0.285</td><td>0.244</td></tr>
+                <tr><td>TH2: f(BMI)</td><td>-2.832 + 0.264·BMI</td><td>0.4808</td><td>0.587</td><td>0.465</td></tr>
+                <tr><td>TH3: f(Age, BMI)</td><td>0.455 + 0.054·Age + 0.033·BMI</td><td>0.8815</td><td>0.281</td><td>0.247</td></tr>
+              </tbody>
             </table>
           </div>
         </div>
@@ -2121,317 +2093,77 @@ nh huấn luyện trên 18 người — chỉ để học tập, không dùng đ
     }
 
     /* =========================================================
-       5. PHẦN 03: HỒI QUY CHOLESTEROL — ĐỒNG BỘ 100% CODE PYTHON
+       5. PHẦN 03: HỒI QUY CHOLESTEROL
        ========================================================= */
-    let healthRows = [
-      [22.0, 20.1, 3.6], [25.0, 21.4, 3.9], [28.0, 22.0, 4.1], [31.0, 23.2, 4.3],
-      [34.0, 21.8, 4.2], [37.0, 24.5, 4.7], [40.0, 23.8, 4.6], [43.0, 25.1, 5.0],
-      [46.0, 24.0, 4.9], [49.0, 26.2, 5.3], [52.0, 25.4, 5.2], [55.0, 27.0, 5.6],
-      [58.0, 26.5, 5.5], [61.0, 28.1, 5.9], [64.0, 27.2, 5.8], [67.0, 28.6, 6.1],
-      [70.0, 27.8, 6.0], [73.0, 29.0, 6.3]
+    let healthData = [
+      { Age: 20, BMI: 19.8, Cholesterol: 1.9 }, { Age: 22, BMI: 20.5, Cholesterol: 2.2 },
+      { Age: 25, BMI: 21.2, Cholesterol: 2.5 }, { Age: 26, BMI: 21.8, Cholesterol: 2.4 },
+      { Age: 29, BMI: 22.4, Cholesterol: 2.9 }, { Age: 31, BMI: 22.8, Cholesterol: 2.8 },
+      { Age: 34, BMI: 22.6, Cholesterol: 3.1 }, { Age: 37, BMI: 23.1, Cholesterol: 3.0 },
+      { Age: 40, BMI: 23.0, Cholesterol: 3.3 }, { Age: 43, BMI: 23.5, Cholesterol: 3.6 },
+      { Age: 46, BMI: 24.1, Cholesterol: 3.8 }, { Age: 48, BMI: 24.8, Cholesterol: 3.9 },
+      { Age: 50, BMI: 25.1, Cholesterol: 4.1 }, { Age: 52, BMI: 25.5, Cholesterol: 4.0 },
+      { Age: 55, BMI: 25.9, Cholesterol: 4.2 }, { Age: 58, BMI: 26.2, Cholesterol: 4.4 },
+      { Age: 60, BMI: 26.4, Cholesterol: 4.3 }, { Age: 63, BMI: 26.7, Cholesterol: 4.6 }
     ];
-
-    const BMI_BANDS = [
-      [0, 18.5, "Thiếu cân (Underweight)", "Thấp", "#38bdf8"],
-      [18.5, 25, "Bình thường (Normal)", "Trung bình", "#22c55e"],
-      [25, 30, "Thừa cân (Overweight)", "Tăng nhẹ", "#facc15"],
-      [30, 35, "Béo phì độ I (Obese I)", "Vừa", "#fb923c"],
-      [35, 40, "Béo phì độ II (Obese II)", "Nặng", "#ef4444"],
-      [40, 99, "Béo phì độ III (Obese III)", "Rất nặng", "#991b1b"]
-    ];
-
-    function calcBmiPython(heightCm, weightKg) {
-      return weightKg / Math.pow(heightCm / 100.0, 2);
-    }
-
-    function bmiCategoryPython(bmi) {
-      for (const [lo, hi, name, risk, col] of BMI_BANDS) {
-        if (bmi >= lo && bmi < hi) return { name, risk, col };
-      }
-      return { name: BMI_BANDS[5][2], risk: BMI_BANDS[5][3], col: BMI_BANDS[5][4] };
-    }
-
-    function solveLinearSystem(A, b) {
-      const m = b.length;
-      const aug = A.map((row, i) => [...row, b[i]]);
-      for (let col = 0; col < m; col++) {
-        let piv = col;
-        for (let r = col + 1; r < m; r++) {
-          if (Math.abs(aug[r][col]) > Math.abs(aug[piv][col])) piv = r;
-        }
-        [aug[col], aug[piv]] = [aug[piv], aug[col]];
-        const div = aug[col][col] || 1e-12;
-        for (let c = col; c <= m; c++) aug[col][c] /= div;
-        for (let r = 0; r < m; r++) {
-          if (r !== col) {
-            const fac = aug[r][col];
-            for (let c = col; c <= m; c++) aug[r][c] -= fac * aug[col][c];
-          }
-        }
-      }
-      return aug.map(r => r[m]);
-    }
-
-    function invertMatrix(mat) {
-      const m = mat.length;
-      return Array.from({ length: m }, (_, col) => {
-        const e = Array.from({ length: m }, (_, i) => (i === col ? 1 : 0));
-        return solveLinearSystem(mat, e);
-      });
-    }
-
-    function quadForm(x, inv) {
-      let sum = 0;
-      for (let i = 0; i < x.length; i++) {
-        let rowDot = 0;
-        for (let j = 0; j < x.length; j++) rowDot += inv[i][j] * x[j];
-        sum += x[i] * rowDot;
-      }
-      return sum;
-    }
-
-    function fitOlsModel(rows, featIndices) {
-      const n = rows.length;
-      const k = featIndices.length;
-      const Xd = rows.map(r => [1.0, ...featIndices.map(idx => r[idx])]);
-      const y = rows.map(r => r[2]);
-      const p = k + 1;
-      const xtx = Array.from({ length: p }, (_, i) =>
-        Array.from({ length: p }, (_, j) => Xd.reduce((acc, row) => acc + row[i] * row[j], 0))
-      );
-      const xty = Array.from({ length: p }, (_, i) =>
-        Xd.reduce((acc, row, idx) => acc + row[i] * y[idx], 0)
-      );
-      const beta = solveLinearSystem(xtx, xty);
-      const inv = invertMatrix(xtx);
-      const yhat = Xd.map(row => row.reduce((acc, v, idx) => acc + v * beta[idx], 0));
-      const res = y.map((yv, i) => yv - yhat[i]);
-      const rss = res.reduce((acc, v) => acc + v * v, 0);
-      const s2 = rss / Math.max(1, n - p);
-      const s = Math.sqrt(s2);
-      const yMean = y.reduce((a, b) => a + b, 0) / n;
-      const tss = y.reduce((acc, v) => acc + (v - yMean) ** 2, 0);
-      const r2 = tss ? 1 - rss / tss : 0;
-      const adjR2 = 1 - (1 - r2) * (n - 1) / Math.max(1, n - k - 1);
-      const rmse = Math.sqrt(rss / n);
-      const mae = res.reduce((acc, v) => acc + Math.abs(v), 0) / n;
-
-      // LOO-CV
-      const looPreds = [];
-      for (let i = 0; i < n; i++) {
-        const subRows = rows.filter((_, idx) => idx !== i);
-        const subFit = fitOlsModel(subRows, featIndices);
-        const xi = [1.0, ...featIndices.map(idx => rows[i][idx])];
-        looPreds.push(xi.reduce((acc, v, j) => acc + v * subFit.beta[j], 0));
-      }
-      const looSqErr = y.reduce((acc, yv, i) => acc + (yv - looPreds[i]) ** 2, 0);
-      const rmseLoo = Math.sqrt(looSqErr / n);
-      const r2Loo = tss ? 1 - looSqErr / tss : 0;
-
-      return { beta, inv, yhat, s, df: Math.max(1, n - p), r2, adjR2, rmse, mae, rmseLoo, r2Loo };
-    }
-
-    function predictCholPython(age, bmi, rows = healthRows) {
-      const m3 = fitOlsModel(rows, [0, 1]);
-      const x0 = [1.0, age, bmi];
-      const est = x0.reduce((acc, v, i) => acc + v * m3.beta[i], 0);
-      const sd = m3.s * Math.sqrt(1 + quadForm(x0, m3.inv));
-      const tcrit = 1.96; // xấp xỉ chuẩn 95% đồng nhất hiển thị khoảng dự báo
-      const ages = rows.map(r => r[0]);
-      const bmis = rows.map(r => r[1]);
-      const inside = (age >= Math.min(...ages) && age <= Math.max(...ages)) && (bmi >= Math.min(...bmis) && bmi <= Math.max(...bmis));
-      return { est, lo: est - tcrit * sd, hi: est + tcrit * sd, inside, m3 };
-    }
-
-    let currentCholTab = 'pred';
-    function setCholTab(tab, btn) {
-      currentCholTab = tab;
-      document.querySelectorAll('#cholTabs button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.getElementById('cholViewBmi').style.display = tab === 'bmi' ? 'block' : 'none';
-      document.getElementById('cholViewPred').style.display = tab === 'pred' ? 'block' : 'none';
-      document.getElementById('cholViewCompare').style.display = tab === 'compare' ? 'block' : 'none';
-      updateChol();
-    }
-
-    function resetChol() {
-      document.getElementById('inHeight').value = 170;
-      document.getElementById('inWeight').value = 65;
-      document.getElementById('inAge').value = 35;
-      document.getElementById('bmiTabH').value = 165;
-      document.getElementById('bmiTabW').value = 60;
-      updateChol();
-    }
 
     async function loadHealthData() {
       try {
         const res = await fetch('health.csv');
         if (!res.ok) throw new Error('fallback');
         const txt = await res.text();
-        const lines = txt.trim().split(/\r?\n/);
-        const headers = lines[0].toLowerCase().split(',').map(s => s.trim());
-        const iAge = headers.indexOf('age') >= 0 ? headers.indexOf('age') : 0;
-        const iBmi = headers.indexOf('bmi') >= 0 ? headers.indexOf('bmi') : 1;
-        const iChol = headers.indexOf('chol') >= 0 ? headers.indexOf('chol') : (headers.indexOf('cholesterol') >= 0 ? headers.indexOf('cholesterol') : 2);
-        const parsed = lines.slice(1).map(l => {
+        const parsed = txt.trim().split(/\r?\n/).slice(1).map(l => {
           const p = l.split(',').map(Number);
-          return [p[iAge], p[iBmi], p[iChol]];
-        }).filter(r => r.every(x => !isNaN(x)));
-        if (parsed.length >= 6) healthRows = parsed;
+          return { Age: p[0], BMI: p[1], Cholesterol: p[2] };
+        }).filter(r => !isNaN(r.Age) && !isNaN(r.BMI) && !isNaN(r.Cholesterol));
+        if (parsed.length >= 10) healthData = parsed;
       } catch {}
       updateChol();
     }
 
-    function renderBmiCardHtml(bmi) {
-      const cat = bmiCategoryPython(bmi);
-      const minS = 14.0, maxS = 42.0;
-      const pos = ((Math.min(Math.max(bmi, minS), maxS) - minS) / (maxS - minS)) * 100;
-      const segs = BMI_BANDS.filter(([lo, hi]) => hi > minS && lo < maxS).map(([lo, hi, , , col]) => {
-        const w = ((Math.min(hi, maxS) - Math.max(lo, minS)) / (maxS - minS)) * 100;
-        return `<div style="width:${w.toFixed(2)}%; background:${col}; height:100%;"></div>`;
-      }).join('');
-      return `
-        <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.8px; font-weight:600;">CHỈ SỐ BMI</div>
-        <div style="display:flex; align-items:center; gap:16px; margin-top:8px; flex-wrap:wrap;">
-          <div style="font-size:38px; font-weight:800; color:${cat.col}; line-height:1.1;">${bmi.toFixed(1)}<span style="font-size:14px; color:var(--text-muted); font-weight:600;"> kg/m²</span></div>
-          <div>
-            <span style="display:inline-block; padding:4px 12px; font-weight:700; font-size:12px; color:#fff; background:${cat.col};">${cat.name}</span>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:5px;">Nguy cơ sức khoẻ: <b>${cat.risk}</b></div>
-          </div>
-        </div>
-        <div style="position:relative; height:14px; display:flex; margin:20px 0 6px; border:1px solid var(--border-color);">
-          ${segs}
-          <div style="position:absolute; top:-5px; left:calc(${pos.toFixed(1)}% - 2px); width:4px; height:24px; background:#111827; box-shadow:0 0 0 2px #fff;"></div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted);">
-          <span>14</span><span>18.5</span><span>25</span><span>30</span><span>35</span><span>40</span>
-        </div>
-      `;
+    function classifyBmi(bmi) {
+      if (bmi < 18.5) return { cat: isEnglish ? 'Underweight' : 'Thiếu cân (Underweight)', risk: isEnglish ? 'Low risk' : 'Nguy cơ thấp', color: '#60a5fa' };
+      if (bmi < 25.0) return { cat: isEnglish ? 'Normal' : 'Bình thường (Normal)', risk: isEnglish ? 'Average risk' : 'Nguy cơ trung bình', color: 'var(--up-color)' };
+      if (bmi < 30.0) return { cat: isEnglish ? 'Overweight' : 'Thừa cân (Overweight)', risk: isEnglish ? 'Mildly increased' : 'Tăng nhẹ', color: '#f59e0b' };
+      if (bmi < 35.0) return { cat: isEnglish ? 'Obese Class I' : 'Béo phì độ I', risk: isEnglish ? 'Moderate' : 'Trung bình – Cao', color: '#f97316' };
+      if (bmi < 40.0) return { cat: isEnglish ? 'Obese Class II' : 'Béo phì độ II', risk: isEnglish ? 'Severe' : 'Nghiêm trọng', color: '#ef4444' };
+      return { cat: isEnglish ? 'Obese Class III' : 'Béo phì độ III', risk: isEnglish ? 'Very Severe' : 'Rất nghiêm trọng', color: '#991b1b' };
     }
 
     function updateChol() {
-      const h1 = Number(document.getElementById('bmiTabH').value) || 165;
-      const w1 = Number(document.getElementById('bmiTabW').value) || 60;
-      document.getElementById('bmiTabHVal').textContent = h1.toFixed(1);
-      document.getElementById('bmiTabWVal').textContent = w1.toFixed(1);
-      document.getElementById('bmiOnlyCard').innerHTML = renderBmiCardHtml(calcBmiPython(h1, w1));
-
-      const h = Math.max(100, Number(document.getElementById('inHeight').value) || 170);
-      const w = Math.max(25, Number(document.getElementById('inWeight').value) || 65);
+      const h = Math.max(100, Number(document.getElementById('inHeight').value) || 165);
+      const w = Math.max(25, Number(document.getElementById('inWeight').value) || 58);
       const age = Number(document.getElementById('inAge').value) || 35;
-      document.getElementById('h2Val').textContent = h.toFixed(1);
-      document.getElementById('w2Val').textContent = w.toFixed(1);
+      const model = document.getElementById('cholModel').value;
       document.getElementById('ageDisplay').textContent = age;
 
-      const bmi = calcBmiPython(h, w);
+      const bmi = w / Math.pow(h / 100, 2);
+      let chol = 0;
+      if (model === 'th1') chol = 1.089 + 0.058 * age;
+      else if (model === 'th2') chol = -2.832 + 0.264 * bmi;
+      else chol = 0.455458 + 0.054052 * age + 0.033364 * bmi;
+
+      const info = classifyBmi(bmi);
       document.getElementById('outBmi').textContent = bmi.toFixed(2);
+      document.getElementById('outChol').textContent = chol.toFixed(2);
+      document.getElementById('bmiBadge').textContent = info.cat;
+      document.getElementById('bmiBadge').style.color = info.color;
+      document.getElementById('outRisk').textContent = info.risk;
+      document.getElementById('bmiPin').style.left = Math.max(2, Math.min(98, ((bmi - 15) / 27) * 100)) + '%';
 
-      const pr = predictCholPython(age, bmi, healthRows);
-      const cat = bmiCategoryPython(bmi);
-      document.getElementById('outChol').textContent = pr.est.toFixed(2);
-      document.getElementById('outCiRange').innerHTML = `Khoảng dự báo 95%: <b>${pr.lo.toFixed(2)} – ${pr.hi.toFixed(2)}</b> mmol/L`;
-
-      const ages = healthRows.map(r => r[0]);
-      const bmis = healthRows.map(r => r[1]);
-      const chols = healthRows.map(r => r[2]);
-      const minAge = Math.min(...ages), maxAge = Math.max(...ages);
-      const minBmi = Math.min(...bmis), maxBmi = Math.max(...bmis);
-
-      document.getElementById('outPersonSummary').innerHTML = `Tuổi <b>${age}</b> · BMI <b>${bmi.toFixed(1)}</b> <span style="display:inline-block; padding:2px 9px; font-size:11px; font-weight:700; color:#fff; background:${cat.col}; margin-left:4px;">${cat.name}</span>`;
-      const badgeEl = document.getElementById('outDomainBadge');
-      if (pr.inside) {
-        badgeEl.style.borderColor = '#bbf7d0'; badgeEl.style.background = '#f0fdf4'; badgeEl.style.color = '#166534';
-        badgeEl.innerHTML = `✔ Dữ liệu nhập nằm trong miền dữ liệu huấn luyện (tuổi ${minAge.toFixed(0)}–${maxAge.toFixed(0)}, BMI ${minBmi.toFixed(1)}–${maxBmi.toFixed(1)}).`;
-      } else {
-        badgeEl.style.borderColor = '#fed7aa'; badgeEl.style.background = '#fff7ed'; badgeEl.style.color = '#9a3412';
-        badgeEl.innerHTML = `⚠ Giá trị nằm <b>ngoài</b> miền dữ liệu huấn luyện (tuổi ${minAge.toFixed(0)}–${maxAge.toFixed(0)}, BMI ${minBmi.toFixed(1)}–${maxBmi.toFixed(1)}) nên đây là <b>ngoại suy</b>, độ tin cậy thấp.`;
-      }
-
-      // Biểu đồ vị trí dự đoán trên mô hình tuổi–BMI tại BMI người dùng + khoảng dự báo 95% (khớp fig_prediction)
-      const gridAges = Array.from({ length: 121 }, (_, i) => 15 + (i / 120) * 60);
-      const muGrid = gridAges.map(a => [1.0, a, bmi].reduce((acc, v, idx) => acc + v * pr.m3.beta[idx], 0));
-      const sdGrid = gridAges.map(a => pr.m3.s * Math.sqrt(1 + quadForm([1.0, a, bmi], pr.m3.inv)));
-      const upperGrid = muGrid.map((v, i) => v + 1.96 * sdGrid[i]);
-      const lowerGrid = muGrid.map((v, i) => v - 1.96 * sdGrid[i]);
+      const isBmiAxis = model === 'th2';
+      const xData = healthData.map(d => isBmiAxis ? d.BMI : d.Age);
+      const yData = healthData.map(d => d.Cholesterol);
+      const xMin = Math.min(...xData) - 1, xMax = Math.max(...xData) + 1;
+      const lineY = isBmiAxis ? [-2.832 + 0.264 * xMin, -2.832 + 0.264 * xMax] : [1.089 + 0.058 * xMin, 1.089 + 0.058 * xMax];
 
       Plotly.newPlot('cholPlot', [
-        { x: gridAges, y: upperGrid, mode: 'lines', line: { width: 0 }, showlegend: false, hoverinfo: 'skip' },
-        { x: gridAges, y: lowerGrid, mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(225,29,72,0.12)', line: { width: 0 }, name: 'Khoảng dự báo 95%' },
-        { x: gridAges, y: muGrid, mode: 'lines', name: `Mô hình tại BMI = ${bmi.toFixed(1)}`, line: { color: '#e11d48', width: 2.4 } },
-        { x: ages, y: chols, mode: 'markers', name: 'Dữ liệu huấn luyện', marker: { size: 8, color: bmis, colorscale: 'YlGnBu', line: { color: '#ffffff', width: 1 } } },
-        { x: [age], y: [pr.est], mode: 'markers', name: 'Dự đoán của bạn', marker: { symbol: 'star', size: 16, color: '#111827', line: { color: '#ffffff', width: 1.5 } } }
+        { x: xData, y: yData, mode: 'markers', name: 'health.csv (n=18)', marker: { size: 9, color: '#28B498' } },
+        { x: [xMin, xMax], y: lineY, mode: 'lines', name: 'OLS', line: { color: '#b8974a', width: 2, dash: 'dash' } },
+        { x: [isBmiAxis ? bmi : age], y: [chol], mode: 'markers', name: isEnglish ? 'Your Prediction' : 'Dự đoán của bạn', marker: { symbol: 'star', size: 15, color: '#FF9AA2', line: { color: '#000', width: 1 } } }
       ], plotlyLayout({
-        title: { text: 'Vị trí dự đoán trên mô hình tuổi–BMI', font: { size: 13, weight: 700 }, x: 0.02 },
-        xaxis: { title: 'Tuổi (năm)', range: [15, 75] },
+        xaxis: { title: isBmiAxis ? 'BMI (kg/m²)' : (isEnglish ? 'Age (years)' : 'Tuổi (năm)') },
         yaxis: { title: 'Cholesterol (mmol/L)' }
-      }), { responsive: true, displayModeBar: false });
-
-      // Các biểu đồ & bảng so sánh M1, M2, M3 khớp code Python
-      const m1 = fitOlsModel(healthRows, [0]);
-      const m2 = fitOlsModel(healthRows, [1]);
-      const m3 = pr.m3;
-
-      const modelRows = [
-        { name: 'M1: age', fit: m1, eq: `chol = ${m1.beta[0].toFixed(3)} ${m1.beta[1] >= 0 ? '+' : ''}${m1.beta[1].toFixed(4)}·age` },
-        { name: 'M2: bmi', fit: m2, eq: `chol = ${m2.beta[0].toFixed(3)} ${m2.beta[1] >= 0 ? '+' : ''}${m2.beta[1].toFixed(4)}·bmi` },
-        { name: 'M3: age + bmi', fit: m3, eq: `chol = ${m3.beta[0].toFixed(3)} ${m3.beta[1] >= 0 ? '+' : ''}${m3.beta[1].toFixed(4)}·age ${m3.beta[2] >= 0 ? '+' : ''}${m3.beta[2].toFixed(4)}·bmi` }
-      ];
-
-      document.getElementById('cholMetricsBody').innerHTML = modelRows.map(item => `
-        <tr>
-          <td><b>${item.name}</b></td>
-          <td>${item.eq}</td>
-          <td>${item.fit.r2.toFixed(4)}</td>
-          <td>${item.fit.adjR2.toFixed(4)}</td>
-          <td>${item.fit.rmse.toFixed(3)}</td>
-          <td>${item.fit.mae.toFixed(3)}</td>
-          <td>${item.fit.rmseLoo.toFixed(3)}</td>
-          <td>${item.fit.r2Loo.toFixed(4)}</td>
-        </tr>
-      `).join('');
-
-      Plotly.newPlot('cholDistPlot', [
-        { x: ages, type: 'histogram', nbinsx: 8, name: 'Tuổi (năm)', marker: { color: '#2563eb', opacity: 0.7 } },
-        { x: bmis, type: 'histogram', nbinsx: 8, name: 'BMI (kg/m²)', marker: { color: '#f59e0b', opacity: 0.7 } },
-        { x: chols, type: 'histogram', nbinsx: 8, name: 'Cholesterol (mmol/L)', marker: { color: '#e11d48', opacity: 0.7 } }
-      ], plotlyLayout({
-        title: { text: 'Phân bố age · bmi · chol (n = 18)', font: { size: 12, weight: 700 }, x: 0.02 },
-        barmode: 'overlay',
-        margin: { l: 44, r: 14, t: 36, b: 36 }
-      }), { responsive: true, displayModeBar: false });
-
-      Plotly.newPlot('cholCorrPlot', [
-        { x: ages, y: chols, mode: 'markers', name: 'chol vs age', marker: { size: 9, color: '#2563eb' } },
-        { x: bmis, y: chols, mode: 'markers', name: 'chol vs bmi', marker: { size: 9, color: '#f59e0b' } }
-      ], plotlyLayout({
-        title: { text: 'Tương quan Cholesterol theo Tuổi & BMI', font: { size: 12, weight: 700 }, x: 0.02 },
-        xaxis: { title: 'Giá trị biến độc lập (Age / BMI)' },
-        yaxis: { title: 'Cholesterol (mmol/L)' },
-        margin: { l: 48, r: 14, t: 36, b: 40 }
-      }), { responsive: true, displayModeBar: false });
-
-      const lineAgeX = [minAge, maxAge];
-      const lineAgeY = lineAgeX.map(a => m1.beta[0] + m1.beta[1] * a);
-      Plotly.newPlot('cholSingleAgePlot', [
-        { x: ages, y: chols, mode: 'markers', name: 'health.csv', marker: { size: 9, color: '#2563eb' } },
-        { x: lineAgeX, y: lineAgeY, mode: 'lines', name: `R² = ${m1.r2.toFixed(3)}`, line: { color: '#1f2937', width: 2.4 } }
-      ], plotlyLayout({
-        title: { text: `Hồi quy đơn biến: chol theo age (R² = ${m1.r2.toFixed(3)})`, font: { size: 12, weight: 700 }, x: 0.02 },
-        xaxis: { title: 'Tuổi (năm)' },
-        yaxis: { title: 'Cholesterol (mmol/L)' },
-        margin: { l: 48, r: 14, t: 36, b: 40 }
-      }), { responsive: true, displayModeBar: false });
-
-      const lineBmiX = [minBmi, maxBmi];
-      const lineBmiY = lineBmiX.map(b => m2.beta[0] + m2.beta[1] * b);
-      Plotly.newPlot('cholSingleBmiPlot', [
-        { x: bmis, y: chols, mode: 'markers', name: 'health.csv', marker: { size: 9, color: '#f59e0b' } },
-        { x: lineBmiX, y: lineBmiY, mode: 'lines', name: `R² = ${m2.r2.toFixed(3)}`, line: { color: '#1f2937', width: 2.4 } }
-      ], plotlyLayout({
-        title: { text: `Hồi quy đơn biến: chol theo bmi (R² = ${m2.r2.toFixed(3)})`, font: { size: 12, weight: 700 }, x: 0.02 },
-        xaxis: { title: 'BMI (kg/m²)' },
-        yaxis: { title: 'Cholesterol (mmol/L)' },
-        margin: { l: 48, r: 14, t: 36, b: 40 }
       }), { responsive: true, displayModeBar: false });
     }
 
