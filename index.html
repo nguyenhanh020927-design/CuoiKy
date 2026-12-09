@@ -14,31 +14,31 @@
     html { scroll-behavior: smooth; }
 
     :root {
-      --bg-body: #faf8f4;
+      --bg-body: #ffffff;
       --bg-card: #ffffff;
-      --bg-subtle: #f4f1ea;
-      --text-main: #111111;
+      --bg-subtle: #faf8f4;
+      --text-main: #000000;
       --text-muted: #555555;
-      --border-color: #dfd9ce;
+      --border-color: #dddddd;
       --accent: #b8974a;
       --accent-soft: rgba(184, 151, 74, 0.12);
       --up-color: #1b5e20;
       --down-color: #b71c1c;
-      --shadow: rgba(0, 0, 0, 0.06);
-      --video-overlay: rgba(250, 248, 244, 0.18);
+      --shadow: rgba(0, 0, 0, 0.05);
+      --video-overlay: rgba(255, 255, 255, 0.12);
     }
 
     body.dark-mode {
-      --bg-body: #090b10;
-      --bg-card: #13161f;
-      --bg-subtle: #1a1e29;
-      --text-main: #f8fafc;
-      --text-muted: #a1a8b8;
-      --border-color: #2b3040;
+      --bg-body: #0a0a0a;
+      --bg-card: #141414;
+      --bg-subtle: #1c1c1c;
+      --text-main: #ffffff;
+      --text-muted: #aaaaaa;
+      --border-color: #333333;
       --up-color: #4caf50;
       --down-color: #f44336;
-      --shadow: rgba(0, 0, 0, 0.35);
-      --video-overlay: rgba(9, 11, 16, 0.45);
+      --shadow: rgba(255, 255, 255, 0.03);
+      --video-overlay: rgba(0, 0, 0, 0.45);
     }
 
     body {
@@ -52,233 +52,188 @@
     }
 
     /* =========================================================
-       1. KIỂU 1 HOÀN THIỆN: KHUNG TRANH VÒM SNAP MƯỢT & CÂN ĐỐI
+       1. HERO LƯỚT TRƯỢT CHIA ĐÔI MÀN HÌNH (CHUẨN BÀI GIỮA KỲ)
        ========================================================= */
-    .aperture-track {
-      height: 122vh;
+    .hero-scroll-track {
+      height: 120vh;
       width: 100%;
       position: relative;
     }
 
-    .aperture-sticky {
+    .hero-sticky-container {
       position: sticky;
       top: 0;
       height: 100vh;
       width: 100%;
-      overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-body);
-      background-image: url('trongdong.png');
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: min(74vw, 780px) auto;
-    }
-
-    .aperture-sticky::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      overflow: hidden;
       background: var(--bg-body);
-      opacity: 0.91;
-      z-index: 0;
-      transition: background 0.4s ease;
     }
 
-    /* Hai cột hai bên tách xa khung giữa, không bao giờ chạm hay đè chữ */
-    .aperture-side {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 23%;
-      max-width: 280px;
-      z-index: 2;
-      transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .aperture-side.left {
-      left: clamp(24px, 3.5vw, 56px);
-      text-align: left;
-    }
-    .aperture-side.right {
-      right: clamp(24px, 3.5vw, 56px);
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
-
-    .aperture-track.expanded .aperture-side.left {
-      opacity: 0;
-      transform: translateY(-50%) translateX(-40px);
-      pointer-events: none;
-    }
-    .aperture-track.expanded .aperture-side.right {
-      opacity: 0;
-      transform: translateY(-50%) translateX(40px);
-      pointer-events: none;
-    }
-
-    .side-kicker {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: block;
-    }
-    .side-school {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(18px, 1.45vw, 22px);
-      font-weight: 600;
-      line-height: 1.42;
-      color: var(--text-main);
-      margin: 0 0 16px 0;
-    }
-    .side-meta-block {
-      border-top: 1px solid var(--border-color);
-      padding-top: 12px;
-      margin-top: 12px;
+    .hero-video-box {
       width: 100%;
-    }
-    .side-meta-block small {
-      display: block;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .side-meta-block strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(17px, 1.35vw, 20px);
-      font-weight: 600;
-      color: var(--text-main);
-      display: block;
-      line-height: 1.35;
-    }
-
-    .side-logo {
-      width: 102px;
-      height: auto;
-      margin-bottom: 16px;
-      filter: drop-shadow(0 6px 16px var(--shadow));
-    }
-    body:not(.dark-mode) .side-logo { mix-blend-mode: multiply; }
-
-    /* Khung tranh vòm ở giữa: Snap mượt 1 nhịp duy nhất bằng CSS transition */
-    .aperture-window {
+      height: 100%;
       position: relative;
-      z-index: 3;
-      width: min(38vw, 490px);
-      height: 76vh;
-      border-radius: 250px 250px 18px 18px;
-      overflow: hidden;
-      border: 1.5px solid var(--accent);
-      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.13);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition:
-        width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.5s ease;
+      z-index: 2;
+      will-change: width;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+      transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
       background: linear-gradient(135deg, #f6efe2 0%, #eae3f2 50%, #e1eef6 100%);
     }
-    body.dark-mode .aperture-window {
+
+    body.dark-mode .hero-video-box {
       background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #111827 100%);
     }
 
-    .aperture-track.expanded .aperture-window {
-      width: 100vw;
-      height: 100vh;
-      border-radius: 0;
-      border-color: transparent;
-    }
-
-    .aperture-window video {
-      position: absolute;
-      inset: 0;
+    .hero-video-box video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .aperture-window-tint {
+
+    .hero-overlay {
       position: absolute;
       inset: 0;
       background: var(--video-overlay);
       z-index: 1;
+      transition: background 0.4s ease;
     }
 
-    /* Chữ nằm gọn bên trong lòng khung vòm (tuyệt đối không tràn ra ngoài) */
-    .aperture-headline {
-      position: relative;
-      z-index: 2;
+    .hero-center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
       text-align: center;
       width: 100%;
-      max-width: 440px;
-      padding: 0 24px;
-      transition: max-width 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .aperture-track.expanded .aperture-headline {
-      max-width: 780px;
-      transform: scale(1.06);
-    }
-
-    .aperture-headline h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(38px, 3.8vw, 62px);
-      font-weight: 600;
-      margin: 0 0 18px 0;
-      letter-spacing: 1.5px;
-      line-height: 1.08;
+      padding: 0 28px;
+      z-index: 3;
       color: var(--text-main);
-      text-shadow: 0 4px 20px rgba(255, 255, 255, 0.65);
-    }
-    body.dark-mode .aperture-headline h1 {
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), color 0.4s ease;
     }
 
-    .aperture-headline p {
-      display: inline-block;
-      width: 100%;
-      margin: 0;
-      padding: 12px 18px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-color);
-      font-size: clamp(9px, 0.78vw, 10.5px);
+    .hero-center-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(46px, 5.5vw, 76px);
+      margin: 0 0 14px 0;
       font-weight: 600;
       letter-spacing: 2px;
-      line-height: 1.7;
-      text-transform: uppercase;
-      color: var(--text-main);
-      box-shadow: 0 8px 24px var(--shadow);
-    }
-    body.dark-mode .aperture-headline p {
-      background: rgba(19, 22, 31, 0.88);
+      line-height: 1.08;
     }
 
-    .scroll-cue {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      font-size: 10px;
+    .hero-center-text p {
+      font-size: clamp(11px, 1.05vw, 14px);
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 5px;
       text-transform: uppercase;
-      color: var(--accent);
-      transition: opacity 0.4s ease;
+      margin: 0 auto;
+      max-width: 760px;
+      line-height: 1.8;
+      opacity: 0.92;
     }
-    .aperture-track.expanded .scroll-cue {
+
+    .hero-right-box {
+      width: 50%;
+      height: 100%;
+      position: absolute;
+      right: 0;
+      top: 0;
       opacity: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-body);
+      padding: 40px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      background-image: url('trongdong.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 85% auto;
+    }
+
+    .hero-right-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--bg-body);
+      opacity: 0.82;
+      z-index: 0;
+      transition: background 0.4s ease;
+    }
+
+    .dior-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 500;
+      margin: 0 0 10px 0;
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 1;
+      color: var(--accent);
+    }
+
+    .dior-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin: 0 0 42px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .uni-logo {
+      width: 220px;
+      height: auto;
+      margin-bottom: 42px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 10px 20px var(--shadow));
+      transition: 0.3s ease;
+    }
+
+    body:not(.dark-mode) .uni-logo { mix-blend-mode: multiply; }
+
+    .uni-logo-fallback {
+      display: none;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 42px;
+      position: relative;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .author-info {
+      position: relative;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .author-info p { margin: 5px 0; }
+    .author-info strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-right: 10px;
     }
 
     /* =========================================================
@@ -288,7 +243,7 @@
       position: sticky;
       top: 0;
       z-index: 1500;
-      background: var(--bg-card);
+      background: var(--bg-body);
       border-bottom: 1px solid var(--border-color);
       padding: 15px 40px;
       display: flex;
@@ -360,7 +315,7 @@
     .scroll-offset { scroll-margin-top: 90px; }
 
     /* =========================================================
-       3. NỘI DUNG 4 BÀI TOÁN CUỐI KỲ
+       3. CONTAINER & TYPOGRAPHY NỘI DUNG CUỐI KỲ
        ========================================================= */
     .container {
       max-width: 1300px;
@@ -368,7 +323,9 @@
       padding: 64px 24px 96px;
     }
 
-    .section-block { margin-bottom: 100px; }
+    .section-block {
+      margin-bottom: 100px;
+    }
 
     .section-kicker {
       text-align: center;
@@ -410,6 +367,7 @@
       box-shadow: 0 10px 30px var(--shadow);
     }
 
+    /* KPI ĐẢO NỔI */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -440,12 +398,20 @@
       color: var(--text-muted);
       margin-bottom: 12px;
     }
-    .kpi-val { font-size: 32px; font-weight: 700; margin-bottom: 10px; }
-    .kpi-sub { font-size: 11px; font-weight: 500; color: var(--text-muted); }
+    .kpi-val {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
     .up { color: var(--up-color); }
     .down { color: var(--down-color); }
 
-    /* PHẦN 01 */
+    /* PHẦN 01: BROWNIAN 3D */
     .media-stage {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -456,7 +422,12 @@
       background: #0d1321;
     }
     .media-stage video,
-    .media-stage canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .media-stage canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
@@ -465,7 +436,11 @@
       gap: 12px;
       margin-top: 18px;
     }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .param-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -489,7 +464,10 @@
       color: var(--text-muted);
       margin-bottom: 4px;
     }
-    .param-item strong { font-size: 13px; color: var(--text-main); }
+    .param-item strong {
+      font-size: 13px;
+      color: var(--text-main);
+    }
 
     /* CONTROLS & INPUTS */
     .filter-row {
@@ -501,7 +479,11 @@
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border-color);
     }
-    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
     .field label {
       font-size: 10px;
       font-weight: 600;
@@ -520,8 +502,15 @@
       outline: none;
     }
     .input:focus, .select:focus { border-color: var(--accent); }
-    .chk-wrap { display: flex; align-items: center; gap: 14px; padding: 8px 0; font-size: 12px; }
+    .chk-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 0;
+      font-size: 12px;
+    }
     .chk-wrap input { accent-color: var(--accent); }
+
     .plot-area { width: 100%; height: 400px; }
 
     /* TABLE */
@@ -532,7 +521,11 @@
       border: 1px solid var(--border-color);
       border-radius: 8px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
     thead th {
       position: sticky;
       top: 0;
@@ -545,10 +538,13 @@
       padding: 11px 14px;
       border-bottom: 1px solid var(--border-color);
     }
-    tbody td { padding: 9px 14px; border-bottom: 1px solid var(--border-color); }
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
     tbody tr:hover { background: var(--accent-soft); }
 
-    /* PHẦN 03 */
+    /* PHẦN 03: CHOLESTEROL */
     .split-grid {
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
@@ -580,8 +576,18 @@
       transform: translateX(-50%);
       transition: left 0.3s ease;
     }
-    .gauge-scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); }
-    .res-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .gauge-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .res-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
     .res-box {
       padding: 14px;
       border-radius: 10px;
@@ -589,8 +595,20 @@
       background: var(--bg-subtle);
       text-align: center;
     }
-    .res-box small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
-    .res-box strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 34px; color: var(--accent); margin: 4px 0; }
+    .res-box small {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+    .res-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      color: var(--accent);
+      margin: 4px 0;
+    }
 
     /* GALLERY ẢNH PHẦN 04 */
     .macro-gallery {
@@ -617,9 +635,13 @@
       background: #ffffff;
     }
     .macro-fig img:hover { transform: scale(1.015); }
-    .macro-fig figcaption { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+    .macro-fig figcaption {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
 
-    /* MODAL */
+    /* MODAL PHÓNG TO TOÀN MÀN HÌNH */
     .modal {
       display: none;
       position: fixed;
@@ -644,8 +666,23 @@
       align-items: center;
       justify-content: center;
     }
-    .modal-stage video, .modal-stage canvas, .modal-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .close { position: absolute; top: 22px; right: 36px; color: #f1f1f1; font-size: 42px; font-weight: bold; cursor: pointer; }
+    .modal-stage video,
+    .modal-stage canvas,
+    .modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .close {
+      position: absolute;
+      top: 22px;
+      right: 36px;
+      color: #f1f1f1;
+      font-size: 42px;
+      font-weight: bold;
+      cursor: pointer;
+    }
     .close:hover { color: var(--accent); }
 
     /* FOOTER */
@@ -669,18 +706,50 @@
     .footer-col.left { text-align: left; }
     .footer-col.center { text-align: center; }
     .footer-col.right { text-align: right; }
-    footer h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; margin: 0 0 12px 0; color: var(--accent); }
-    footer p { font-size: 12px; letter-spacing: 1.2px; opacity: 0.85; margin: 6px 0; line-height: 1.8; }
-    .social-links { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-    .social-links a { text-decoration: none; color: var(--text-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
+    footer h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      color: var(--accent);
+    }
+    footer p {
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      opacity: 0.85;
+      margin: 6px 0;
+      line-height: 1.8;
+    }
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .social-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
     .social-links a:hover { color: var(--accent); }
-    .footer-bottom { text-align: center; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-color); opacity: 0.55; font-size: 11px; }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      opacity: 0.55;
+      font-size: 11px;
+    }
 
-    @media (max-width: 960px) {
-      .aperture-track { height: auto; }
-      .aperture-sticky { position: relative; height: auto; flex-direction: column; padding: 48px 20px; gap: 20px; }
-      .aperture-side { position: relative; top: auto; left: auto !important; right: auto !important; transform: none !important; width: 100%; max-width: none; text-align: center !important; align-items: center !important; }
-      .aperture-window { width: 88vw !important; height: 52vh !important; border-radius: 180px 180px 14px 14px !important; }
+    @media (max-width: 900px) {
+      .hero-scroll-track { height: auto; }
+      .hero-sticky-container { position: relative; height: auto; flex-direction: column; }
+      .hero-video-box { width: 100% !important; height: 55vh; }
+      .hero-center-text { transform: translate(-50%, -50%) scale(0.78) !important; }
+      .hero-right-box { width: 100% !important; height: auto; position: relative; opacity: 1 !important; pointer-events: auto !important; padding: 48px 20px; border-top: 1px solid var(--border-color); }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
       .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
@@ -691,50 +760,43 @@
 </head>
 <body>
 
-  <!-- HERO KIỂU 1: KHUNG TRANH VÒM SNAP MƯỢT & CHỮ NẰM GỌN TRONG KHUNG -->
-  <div class="aperture-track" id="home">
-    <div class="aperture-sticky">
-
-      <!-- Cột thông tin trái -->
-      <div class="aperture-side left">
-        <span class="side-kicker">DATA SCIENCE PORTFOLIO</span>
-        <p class="side-school lang" data-vi="Trường Đại học Sư phạm<br>Đại học Đà Nẵng" data-en="University of Science and Education<br>University of Da Nang">
-          Trường Đại học Sư phạm<br>Đại học Đà Nẵng
-        </p>
-        <div class="side-meta-block">
-          <small class="lang" data-vi="Học phần" data-en="Course">Học phần</small>
-          <strong class="lang" data-vi="Lập trình Python nâng cao" data-en="Advanced Python Programming">Lập trình Python nâng cao</strong>
-        </div>
-      </div>
-
-      <!-- Khung tranh vòm ở giữa (chứa cả tiêu đề để không bao giờ tràn ra ngoài) -->
-      <div class="aperture-window">
+  <!-- HERO LƯỚT TRƯỢT CHIA ĐÔI MÀN HÌNH (CHUẨN BÀI GIỮA KỲ) -->
+  <div class="hero-scroll-track" id="home">
+    <div class="hero-sticky-container">
+      <div class="hero-video-box" id="heroVideoBox">
         <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
-        <div class="aperture-window-tint"></div>
-        <div class="aperture-headline">
-          <h1 class="lang" data-vi="Tiểu Luận<br>Cuối Kỳ" data-en="Final<br>Thesis">Tiểu Luận<br>Cuối Kỳ</h1>
+        <div class="hero-overlay"></div>
+        <div class="hero-center-text" id="heroCenterText">
+          <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
           <p class="lang"
-             data-vi="Mô Hình Hóa, Phân Tích &amp; Trực Quan Hóa<br>Dữ Liệu Đa Lĩnh Vực Bằng Python"
-             data-en="Multi-Domain Data Modeling, Analysis<br>&amp; Visualization with Python">
-            Mô Hình Hóa, Phân Tích &amp; Trực Quan Hóa<br>Dữ Liệu Đa Lĩnh Vực Bằng Python
+             data-vi="Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python"
+             data-en="Multi-Domain Data Modeling, Analysis &amp; Visualization with Python">
+            Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
           </p>
         </div>
       </div>
 
-      <!-- Cột thông tin phải -->
-      <div class="aperture-side right">
-        <img src="logo_truong.png" class="side-logo" alt="Logo Trường" onerror="this.style.display='none'" />
-        <div class="side-meta-block" style="margin-top:0;">
-          <small class="lang" data-vi="Giảng viên hướng dẫn" data-en="Lecturer">Giảng viên hướng dẫn</small>
-          <strong class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</strong>
-        </div>
-        <div class="side-meta-block">
-          <small class="lang" data-vi="Sinh viên thực hiện" data-en="Student">Sinh viên thực hiện</small>
-          <strong class="lang" data-vi="Nguyễn Thị Hạnh · 25CKDL" data-en="Nguyen Thi Hanh · 25CKDL">Nguyễn Thị Hạnh · 25CKDL</strong>
+      <div class="hero-right-box" id="heroRightBox">
+        <h2 class="dior-title">Data Science Portfolio</h2>
+        <p class="dior-subtitle lang" data-vi="Trường Đại học Sư phạm - Đại học Đà Nẵng" data-en="University of Science and Education - UD">
+          Trường Đại học Sư phạm - Đại học Đà Nẵng
+        </p>
+
+        <img src="logo_truong.png" class="uni-logo" alt="Logo Trường"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="uni-logo-fallback">SP</div>
+
+        <div class="author-info">
+          <p>
+            <strong class="lang" data-vi="Giảng viên hướng dẫn:" data-en="Lecturer:">Giảng viên hướng dẫn:</strong>
+            <span class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</span>
+          </p>
+          <p>
+            <strong class="lang" data-vi="Sinh viên thực hiện:" data-en="Student:">Sinh viên thực hiện:</strong>
+            <span class="lang" data-vi="Nguyễn Thị Hạnh" data-en="Nguyen Thi Hanh">Nguyễn Thị Hạnh</span>
+          </p>
         </div>
       </div>
-
-      <div class="scroll-cue">SCROLL ↓</div>
     </div>
   </div>
 
@@ -1074,17 +1136,27 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. SNAP 1 NHỊP MƯỢT MÀ CHO KHUNG TRANH VÒM (KHÔNG GIẬT)
+       1. THUẬT TOÁN "SNAP CHIA ĐÔI MÀN HÌNH" TỪ BÀI GIỮA KỲ
        ========================================================= */
-    const heroTrack = document.getElementById('home');
     window.addEventListener('scroll', () => {
-      if (window.innerWidth <= 960 || !heroTrack) return;
-      if (window.scrollY > 40) {
-        heroTrack.classList.add('expanded');
+      if (window.innerWidth <= 900) return;
+      const scrollPx = window.scrollY;
+      const videoBox = document.getElementById('heroVideoBox');
+      const centerText = document.getElementById('heroCenterText');
+      const rightBox = document.getElementById('heroRightBox');
+
+      if (scrollPx > 50) {
+        videoBox.style.width = '50%';
+        centerText.style.transform = 'translate(-50%, -50%) scale(0.66)';
+        rightBox.style.opacity = '1';
+        rightBox.style.pointerEvents = 'auto';
       } else {
-        heroTrack.classList.remove('expanded');
+        videoBox.style.width = '100%';
+        centerText.style.transform = 'translate(-50%, -50%) scale(1)';
+        rightBox.style.opacity = '0';
+        rightBox.style.pointerEvents = 'none';
       }
-    }, { passive: true });
+    });
 
     /* =========================================================
        2. DARK/LIGHT MODE & SONG NGỮ VIE/ENG
@@ -1124,7 +1196,7 @@
       return Object.assign({
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
-        font: { family: 'Montserrat, sans-serif', color: isDark ? '#f8fafc' : '#111111', size: 12 },
+        font: { family: 'Montserrat, sans-serif', color: isDark ? '#ffffff' : '#000000', size: 12 },
         margin: { l: 54, r: 24, t: 32, b: 44 },
         xaxis: { gridcolor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' },
         yaxis: { gridcolor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' },
