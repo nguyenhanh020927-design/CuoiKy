@@ -16,6 +16,7 @@
     :root {
       --bg-body: #faf8f4;
       --bg-card: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.78);
       --bg-subtle: #f4f1ea;
       --text-main: #111111;
       --text-muted: #555555;
@@ -25,12 +26,13 @@
       --up-color: #1b5e20;
       --down-color: #b71c1c;
       --shadow: rgba(0, 0, 0, 0.06);
-      --video-overlay: rgba(250, 248, 244, 0.18);
+      --video-overlay: rgba(250, 248, 244, 0.76);
     }
 
     body.dark-mode {
       --bg-body: #090b10;
       --bg-card: #13161f;
+      --bg-glass: rgba(19, 22, 31, 0.78);
       --bg-subtle: #1a1e29;
       --text-main: #f8fafc;
       --text-muted: #a1a8b8;
@@ -38,7 +40,7 @@
       --up-color: #4caf50;
       --down-color: #f44336;
       --shadow: rgba(0, 0, 0, 0.35);
-      --video-overlay: rgba(9, 11, 16, 0.45);
+      --video-overlay: rgba(9, 11, 16, 0.74);
     }
 
     body {
@@ -52,211 +54,246 @@
     }
 
     /* =========================================================
-       1. EDITORIAL FRAMED APERTURE — GPU SMOOTH & KHÔNG TRÀN CHỮ
+       1. KIỂU 2: CENTERED GALLERY MONOLITH + 4-PILLAR PREVIEW
        ========================================================= */
-    .aperture-track {
-      height: 145vh;
-      width: 100%;
+    .monolith-hero {
       position: relative;
-    }
-
-    .aperture-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
+      min-height: 100vh;
       width: 100%;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-body);
-      background-image: url('trongdong.png');
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: min(76vw, 800px) auto;
-    }
-
-    .aperture-sticky::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--bg-body);
-      opacity: 0.90;
-      z-index: 0;
-      transition: background 0.4s ease;
-    }
-
-    /* Hai cột thông tin học thuật hai bên (giới hạn chiều rộng 22% để không bao giờ đụng khung giữa) */
-    .aperture-side {
-      position: absolute;
-      top: 50%;
-      width: 22%;
-      max-width: 290px;
-      z-index: 2;
-      will-change: transform, opacity;
-      transform: translate3d(0, -50%, 0);
-    }
-    .aperture-side.left {
-      left: clamp(20px, 3.5vw, 56px);
-      text-align: left;
-    }
-    .aperture-side.right {
-      right: clamp(20px, 3.5vw, 56px);
-      text-align: right;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 36px clamp(20px, 5vw, 64px) 32px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .side-kicker {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: block;
-    }
-    .side-school {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(18px, 1.5vw, 22px);
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--text-main);
-      margin: 0 0 16px 0;
-    }
-    .side-meta-block {
-      border-top: 1px solid var(--border-color);
-      padding-top: 12px;
-      margin-top: 12px;
-      width: 100%;
-    }
-    .side-meta-block small {
-      display: block;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .side-meta-block strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(17px, 1.4vw, 20px);
-      font-weight: 600;
-      color: var(--text-main);
-      display: block;
-      line-height: 1.3;
-    }
-
-    .side-logo {
-      width: 104px;
-      height: auto;
-      margin-bottom: 16px;
-      filter: drop-shadow(0 6px 16px var(--shadow));
-    }
-    body:not(.dark-mode) .side-logo { mix-blend-mode: multiply; }
-
-    /* Khung vòm 100vw x 100vh dùng clip-path trên GPU -> lướt mượt 60fps không giật */
-    .aperture-window {
+    .monolith-bg {
       position: absolute;
       inset: 0;
-      z-index: 3;
-      overflow: hidden;
-      will-change: clip-path;
-      clip-path: inset(11vh 30vw 11vh 30vw round 240px 240px 18px 18px);
+      z-index: 0;
       background: linear-gradient(135deg, #f6efe2 0%, #eae3f2 50%, #e1eef6 100%);
     }
-    body.dark-mode .aperture-window {
+    body.dark-mode .monolith-bg {
       background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #111827 100%);
     }
 
-    .aperture-window video {
+    .monolith-bg video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .aperture-window-tint {
+
+    .monolith-tint {
       position: absolute;
       inset: 0;
-      background: var(--video-overlay);
       z-index: 1;
+      background: var(--video-overlay);
+      backdrop-filter: blur(4px);
+      transition: background 0.4s ease;
     }
 
-    /* Viền vàng mảnh đồng bộ với khung vòm */
-    .aperture-arch-border {
+    .monolith-watermark {
       position: absolute;
-      top: 11vh;
-      bottom: 11vh;
-      left: 30vw;
-      right: 30vw;
-      border: 1.5px solid var(--accent);
-      border-radius: 240px 240px 18px 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
-      z-index: 3;
+      inset: 0;
+      z-index: 1;
+      background-image: url('trongdong.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(74vw, 760px) auto;
+      opacity: 0.08;
       pointer-events: none;
-      will-change: opacity, transform;
     }
 
-    /* Tiêu đề & phụ đề gói gọn trong lòng khung giữa, không bao giờ đè lên 2 cột bên */
-    .aperture-headline {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate3d(-50%, -50%, 0);
-      z-index: 4;
-      text-align: center;
-      width: min(46vw, 620px);
-      padding: 0 12px;
-      pointer-events: none;
-      will-change: transform;
+    /* Tầng trên: Tên trường + Huy hiệu vòng tròn đồng tâm xoay chậm */
+    .monolith-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
-    .aperture-headline h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(42px, 5vw, 76px);
+
+    .monolith-school {
+      font-size: 11px;
       font-weight: 600;
-      margin: 0 0 16px 0;
-      letter-spacing: 2px;
-      line-height: 1.05;
-      color: var(--text-main);
-      text-shadow: 0 4px 24px rgba(255, 255, 255, 0.65);
-    }
-    body.dark-mode .aperture-headline h1 {
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.8);
-    }
-    .aperture-headline p {
-      display: inline-block;
-      max-width: 100%;
-      padding: 10px 20px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-color);
-      font-size: clamp(9.5px, 0.82vw, 11px);
-      font-weight: 600;
-      letter-spacing: 2.4px;
-      line-height: 1.65;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
-      color: var(--text-main);
-      box-shadow: 0 8px 24px var(--shadow);
-    }
-    body.dark-mode .aperture-headline p {
-      background: rgba(19, 22, 31, 0.88);
+      color: var(--text-muted);
+      margin: 0;
     }
 
-    .scroll-cue {
+    .emblem-orbit {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .orbit-ring-1, .orbit-ring-2 {
       position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .orbit-ring-1 {
+      inset: 0;
+      border: 1px dashed var(--accent);
+      opacity: 0.7;
+      animation: spinCW 45s linear infinite;
+    }
+    .orbit-ring-2 {
+      inset: 9px;
+      border: 1px solid var(--border-color);
+      animation: spinCCW 32s linear infinite;
+    }
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .orbit-core {
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow: 0 10px 26px var(--shadow);
+      overflow: hidden;
+    }
+    .orbit-core img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Tầng giữa: Tiêu đề trung tâm & Dải thông tin GV/SV */
+    .monolith-center {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      margin: 14px auto;
+    }
+
+    .monolith-kicker {
+      display: inline-block;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       text-transform: uppercase;
       color: var(--accent);
-      will-change: opacity;
+      margin-bottom: 10px;
+    }
+
+    .monolith-center h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(46px, 6vw, 84px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: 2px;
+      margin: 0 0 14px 0;
+      color: var(--text-main);
+    }
+
+    .monolith-topic {
+      font-size: clamp(11px, 1.05vw, 13.5px);
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--text-main);
+      line-height: 1.75;
+      margin: 0 auto 22px;
+      max-width: 740px;
+    }
+
+    .monolith-meta-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px 32px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 24px var(--shadow);
+      font-size: 12px;
+    }
+    .monolith-meta-strip span {
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-right: 6px;
+    }
+    .monolith-meta-strip strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Tầng dưới: 4 Thẻ trụ cột (4-Pillar Preview Cards) điều hướng nhanh */
+    .pillar-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1220px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .pillar-card {
+      text-decoration: none;
+      text-align: left;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 24px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 34px rgba(184, 151, 74, 0.16);
+    }
+    .pillar-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pillar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+    .pillar-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     /* =========================================================
@@ -655,69 +692,91 @@
     .footer-bottom { text-align: center; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-color); opacity: 0.55; font-size: 11px; }
 
     @media (max-width: 960px) {
-      .aperture-track { height: auto; }
-      .aperture-sticky { position: relative; height: auto; flex-direction: column; padding: 48px 20px; gap: 20px; }
-      .aperture-side { position: relative; top: auto; left: auto !important; right: auto !important; transform: none !important; width: 100%; max-width: none; text-align: center !important; align-items: center !important; }
-      .aperture-window { position: relative; clip-path: none !important; width: 88vw; height: 46vh; border-radius: 180px 180px 14px 14px; border: 1.5px solid var(--accent); }
-      .aperture-arch-border { display: none; }
-      .aperture-headline { position: relative; top: auto; left: auto; transform: none !important; width: 92vw; margin-top: 12px; }
+      .monolith-hero { min-height: auto; padding: 36px 18px; gap: 24px; }
+      .pillar-grid { grid-template-columns: repeat(2, 1fr); }
       .navbar { padding: 12px 20px; flex-wrap: wrap; }
       .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--border-color); }
       .kpi-grid, .kpi-grid.cols-3, .param-grid, .split-grid, .macro-gallery { grid-template-columns: 1fr; }
       .footer-col { text-align: center !important; }
       .social-links { align-items: center; }
     }
+    @media (max-width: 560px) {
+      .pillar-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- HERO KIỂU 1: KHUNG TRANH VÒM GPU MƯỢT & CÂN ĐỐI -->
-  <div class="aperture-track" id="home">
-    <div class="aperture-sticky">
+  <!-- HERO KIỂU 2: CENTERED GALLERY MONOLITH + 4-PILLAR PREVIEW -->
+  <section class="monolith-hero" id="home">
+    <div class="monolith-bg">
+      <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
+    </div>
+    <div class="monolith-tint"></div>
+    <div class="monolith-watermark"></div>
 
-      <!-- Cột thông tin trái -->
-      <div class="aperture-side left" id="sideLeft">
-        <span class="side-kicker">DATA SCIENCE PORTFOLIO</span>
-        <p class="side-school lang" data-vi="Trường Đại học Sư phạm<br>Đại học Đà Nẵng" data-en="University of Science and Education<br>University of Da Nang">
-          Trường Đại học Sư phạm<br>Đại học Đà Nẵng
-        </p>
-        <div class="side-meta-block">
-          <small class="lang" data-vi="Học phần" data-en="Course">Học phần</small>
-          <strong class="lang" data-vi="Lập trình Python nâng cao" data-en="Advanced Python Programming">Lập trình Python nâng cao</strong>
+    <!-- Tầng 1: Tên trường + Huy hiệu vòng tròn đồng tâm xoay chậm -->
+    <div class="monolith-top">
+      <p class="monolith-school lang" data-vi="Trường Đại học Sư phạm – Đại học Đà Nẵng" data-en="University of Science and Education – University of Da Nang">
+        Trường Đại học Sư phạm – Đại học Đà Nẵng
+      </p>
+      <div class="emblem-orbit">
+        <div class="orbit-ring-1"></div>
+        <div class="orbit-ring-2"></div>
+        <div class="orbit-core">
+          <img src="logo_truong.png" alt="Logo ĐH Sư phạm Đà Nẵng" onerror="this.style.display='none'" />
         </div>
       </div>
+    </div>
 
-      <!-- Khung tranh vòm GPU clip-path -->
-      <div class="aperture-window" id="apertureWindow">
-        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
-        <div class="aperture-window-tint"></div>
-      </div>
-      <div class="aperture-arch-border" id="apertureBorder"></div>
-
-      <!-- Cột thông tin phải -->
-      <div class="aperture-side right" id="sideRight">
-        <img src="logo_truong.png" class="side-logo" alt="Logo Trường" onerror="this.style.display='none'" />
-        <div class="side-meta-block" style="margin-top:0;">
-          <small class="lang" data-vi="Giảng viên hướng dẫn" data-en="Lecturer">Giảng viên hướng dẫn</small>
+    <!-- Tầng 2: Tiêu đề trung tâm & Dải thông tin học thuật -->
+    <div class="monolith-center">
+      <span class="monolith-kicker">DATA SCIENCE PORTFOLIO · 25CKDL</span>
+      <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
+      <p class="monolith-topic lang"
+         data-vi="Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python"
+         data-en="Multi-Domain Data Modeling, Analysis &amp; Visualization with Python">
+        Mô Hình Hóa, Phân Tích Và Trực Quan Hóa Dữ Liệu Đa Lĩnh Vực Bằng Python
+      </p>
+      <div class="monolith-meta-strip">
+        <div>
+          <span class="lang" data-vi="GVHD:" data-en="Advisor:">GVHD:</span>
           <strong class="lang" data-vi="TS. Phan Trần Đức Minh" data-en="Ph.D. Phan Tran Duc Minh">TS. Phan Trần Đức Minh</strong>
         </div>
-        <div class="side-meta-block">
-          <small class="lang" data-vi="Sinh viên thực hiện" data-en="Student">Sinh viên thực hiện</small>
-          <strong class="lang" data-vi="Nguyễn Thị Hạnh · 25CKDL" data-en="Nguyen Thi Hanh · 25CKDL">Nguyễn Thị Hạnh · 25CKDL</strong>
+        <div>
+          <span class="lang" data-vi="Sinh viên:" data-en="Author:">Sinh viên:</span>
+          <strong class="lang" data-vi="Nguyễn Thị Hạnh (3110525005)" data-en="Nguyen Thi Hanh (3110525005)">Nguyễn Thị Hạnh (3110525005)</strong>
         </div>
       </div>
-
-      <!-- Tiêu đề gọn trong lòng khung giữa -->
-      <div class="aperture-headline" id="apertureHeadline">
-        <h1 class="lang" data-vi="Tiểu Luận Cuối Kỳ" data-en="Final Thesis">Tiểu Luận Cuối Kỳ</h1>
-        <p class="lang" data-vi="Mô Hình Hóa, Phân Tích &amp; Trực Quan Hóa<br>Dữ Liệu Đa Lĩnh Vực Bằng Python" data-en="Multi-Domain Data Modeling, Analysis<br>&amp; Visualization with Python">
-          Mô Hình Hóa, Phân Tích &amp; Trực Quan Hóa<br>Dữ Liệu Đa Lĩnh Vực Bằng Python
-        </p>
-      </div>
-
-      <div class="scroll-cue" id="scrollCue">SCROLL ↓</div>
     </div>
-  </div>
+
+    <!-- Tầng 3: 4 Thẻ trụ cột điều hướng trực tiếp từng bài toán -->
+    <div class="pillar-grid">
+      <a href="#sec-brown" class="pillar-card">
+        <div class="pillar-num"><span>01 / SIMULATION</span><span>↗</span></div>
+        <div class="pillar-title lang" data-vi="Chuyển động Brown 3D" data-en="3D Brownian Motion">Chuyển động Brown 3D</div>
+        <div class="pillar-sub lang" data-vi="Quá trình Wiener trong hộp kín [-5, 5]³ &amp; 3 mặt chiếu" data-en="Wiener process in [-5, 5]³ box &amp; 3 projections">Quá trình Wiener trong hộp kín [-5, 5]³ &amp; 3 mặt chiếu</div>
+      </a>
+
+      <a href="#sec-stock" class="pillar-card">
+        <div class="pillar-num"><span>02 / FINANCE</span><span>↗</span></div>
+        <div class="pillar-title lang" data-vi="Cổ phiếu sv05.tsv" data-en="Stock sv05.tsv">Cổ phiếu sv05.tsv</div>
+        <div class="pillar-sub lang" data-vi="Dashboard 365 phiên OHLC, MA10/MA30 &amp; biên độ ±10%" data-en="365-day OHLC dashboard, MA10/30 &amp; ±10% band">Dashboard 365 phiên OHLC, MA10/MA30 &amp; biên độ ±10%</div>
+      </a>
+
+      <a href="#sec-chol" class="pillar-card">
+        <div class="pillar-num"><span>03 / BIOMEDICAL</span><span>↗</span></div>
+        <div class="pillar-title lang" data-vi="Hồi quy Cholesterol" data-en="Cholesterol OLS">Hồi quy Cholesterol</div>
+        <div class="pillar-sub lang" data-vi="So sánh 3 mô hình OLS (R² = 0,8815) &amp; tính BMI WHO" data-en="3 OLS models comparison (R² = 0.8815) &amp; WHO BMI">So sánh 3 mô hình OLS (R² = 0,8815) &amp; tính BMI WHO</div>
+      </a>
+
+      <a href="#sec-macro" class="pillar-card">
+        <div class="pillar-num"><span>04 / MACROECONOMICS</span><span>↗</span></div>
+        <div class="pillar-title lang" data-vi="GDP &amp; Lạm phát VN" data-en="VN GDP &amp; Inflation">GDP &amp; Lạm phát VN</div>
+        <div class="pillar-sub lang" data-vi="Chuỗi thời gian 1985–2024 qua 4 giai đoạn kinh tế" data-en="1985–2024 time series across 4 economic eras">Chuỗi thời gian 1985–2024 qua 4 giai đoạn kinh tế</div>
+      </a>
+    </div>
+  </section>
 
   <!-- NAVBAR 4 TAB NGANG -->
   <div class="navbar">
@@ -1055,66 +1114,7 @@
     let isEnglish = false;
 
     /* =========================================================
-       1. GPU-ACCELERATED SMOOTH LERP APERTURE (MƯỢT 60FPS KHÔNG GIẬT)
-       ========================================================= */
-    let targetP = 0;
-    let currentP = 0;
-
-    function computeTargetProgress() {
-      const track = document.getElementById('home');
-      if (!track) return;
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      targetP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-    }
-
-    function tickAperture() {
-      if (window.innerWidth > 960) {
-        currentP += (targetP - currentP) * 0.14;
-        if (Math.abs(targetP - currentP) < 0.0005) currentP = targetP;
-
-        const p = currentP;
-        const win = document.getElementById('apertureWindow');
-        const border = document.getElementById('apertureBorder');
-        const left = document.getElementById('sideLeft');
-        const right = document.getElementById('sideRight');
-        const head = document.getElementById('apertureHeadline');
-        const cue = document.getElementById('scrollCue');
-
-        if (win) {
-          const vInset = (11 * (1 - p)).toFixed(2);
-          const hInset = (30 * (1 - p)).toFixed(2);
-          const topR = Math.round(240 * (1 - p));
-          const botR = Math.round(18 * (1 - p));
-          win.style.clipPath = `inset(${vInset}vh ${hInset}vw ${vInset}vh ${hInset}vw round ${topR}px ${topR}px ${botR}px ${botR}px)`;
-        }
-        if (border) {
-          border.style.opacity = Math.max(0, 1 - p * 3.2).toFixed(3);
-          border.style.transform = `scale(${(1 + p * 0.12).toFixed(4)})`;
-        }
-        if (left && right) {
-          const sideOp = Math.max(0, 1 - p * 2.6).toFixed(3);
-          left.style.opacity = sideOp;
-          right.style.opacity = sideOp;
-          left.style.transform = `translate3d(${(-p * 36).toFixed(1)}px, -50%, 0)`;
-          right.style.transform = `translate3d(${(p * 36).toFixed(1)}px, -50%, 0)`;
-        }
-        if (head) {
-          head.style.transform = `translate3d(-50%, -50%, 0) scale(${(1 - p * 0.12).toFixed(4)})`;
-        }
-        if (cue) {
-          cue.style.opacity = Math.max(0, 1 - p * 4).toFixed(3);
-        }
-      }
-      requestAnimationFrame(tickAperture);
-    }
-
-    window.addEventListener('scroll', computeTargetProgress, { passive: true });
-    window.addEventListener('resize', computeTargetProgress, { passive: true });
-    computeTargetProgress();
-    requestAnimationFrame(tickAperture);
-
-    /* =========================================================
-       2. DARK/LIGHT MODE & SONG NGỮ VIE/ENG
+       1. DARK/LIGHT MODE & SONG NGỮ VIE/ENG
        ========================================================= */
     const themeToggle = document.getElementById('themeToggle');
     const heroVideo = document.getElementById('heroVideo');
@@ -1160,7 +1160,7 @@
     }
 
     /* =========================================================
-       3. PHẦN 01: BROWNIAN 3D
+       2. PHẦN 01: BROWNIAN 3D
        ========================================================= */
     let brownMode = 'canvas';
     const brownColors = ['#FF9AA2', '#7BDEC3', '#9DABDD'];
@@ -1317,7 +1317,7 @@
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     /* =========================================================
-       4. PHẦN 02: CỔ PHIẾU SV05.TSV
+       3. PHẦN 02: CỔ PHIẾU SV05.TSV
        ========================================================= */
     let stockData = [];
     function buildFallbackStock() {
@@ -1450,7 +1450,7 @@
     }
 
     /* =========================================================
-       5. PHẦN 03: HỒI QUY CHOLESTEROL
+       4. PHẦN 03: HỒI QUY CHOLESTEROL
        ========================================================= */
     let healthData = [
       { Age: 20, BMI: 19.8, Cholesterol: 1.9 }, { Age: 22, BMI: 20.5, Cholesterol: 2.2 },
@@ -1525,7 +1525,7 @@
     }
 
     /* =========================================================
-       6. PHẦN 04: GDP & LẠM PHÁT VIỆT NAM
+       5. PHẦN 04: GDP & LẠM PHÁT VIỆT NAM
        ========================================================= */
     let gdpSeries = [
       [1985,3.8],[1986,2.8],[1987,3.6],[1988,5.1],[1989,7.4],[1990,5.1],[1991,6.0],[1992,8.7],[1993,8.1],[1994,8.8],
