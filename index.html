@@ -1029,6 +1029,73 @@
       transform: translate3d(0, 0, 0);
     }
 
+  
+    /* === NÂNG CẤP VIỀN BORDER TO RÕ & 2 CHẾ ĐỘ SÁNG/TỐI === */
+    :root {
+      --border-color: #c9c3b6;
+    }
+    body.dark-mode {
+      --border-color: #3f3f46;
+    }
+    .card-box,
+    .kpi-item,
+    .table-scroll,
+    .brown-right-col,
+    .media-stage,
+    .gauge-box,
+    .res-box,
+    .macro-fig,
+    .index-profile,
+    .index-preview-box,
+    .input,
+    .select {
+      border-width: 2px !important;
+    }
+    .navbar {
+      border-bottom-width: 2px !important;
+    }
+    .media-stage {
+      background: var(--bg-subtle);
+      transition: background 0.35s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    body.dark-mode .media-stage {
+      background: #0d1321;
+    }
+    .stage-zoom-pill {
+      background: rgba(255, 255, 255, 0.9);
+      color: #111111;
+      border: 1.5px solid var(--accent);
+    }
+    body.dark-mode .stage-zoom-pill {
+      background: rgba(13, 19, 33, 0.88);
+      color: #f8fafc;
+    }
+    .brown-vid-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: 2px;
+      font-size: 11px;
+      color: var(--text-main);
+    }
+    .brown-vid-bar.active {
+      display: flex;
+    }
+    .brown-vid-bar input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .btn-rec-active {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1037,7 +1104,7 @@
   <section class="snap-hero-track" id="home">
     <div class="snap-hero-sticky">
       <div class="index-bg">
-        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite1.mp4"></video>
+        <video id="heroVideo" autoplay loop muted playsinline src="backgroundwhite.mp4"></video>
       </div>
       <div class="index-tint"></div>
 
@@ -1158,17 +1225,21 @@
         <div class="brown-layout">
           <div class="brown-left-col">
             <div class="media-stage" onclick="openModal()" title="Nhấp để phóng to toàn màn hình">
-              <video id="brownVideo" controls loop playsinline style="display:none;" onclick="event.stopPropagation()">
-                <source src="brownian_3min.mp4" type="video/mp4" />
-              </video>
               <canvas id="brownCanvas"></canvas>
               <span class="stage-zoom-pill lang" data-vi="⤢ Nhấp phóng to" data-en="⤢ Click to expand">⤢ Nhấp phóng to</span>
+            </div>
+
+            <div class="brown-vid-bar" id="brownVidBar">
+              <button id="btnVidPlay" onclick="toggleBrownVidPlay()" style="padding:5px 10px;">⏸ Tạm dừng</button>
+              <input type="range" id="brownVidSeek" min="0" max="4500" value="0" oninput="seekBrownVid(this.value)" />
+              <span id="brownVidTime" style="font-variant-numeric:tabular-nums; font-weight:600; min-width:82px; text-align:right;">00:00 / 03:00</span>
             </div>
 
             <div class="toolbar-row">
               <div class="btn-group">
                 <button class="active lang" id="btnBrownSim" onclick="setBrownMode('canvas')" data-vi="Mô Phỏng Trực Tiếp" data-en="Live Simulation">Mô Phỏng Trực Tiếp</button>
                 <button class="lang" id="btnBrownVid" onclick="setBrownMode('video')" data-vi="Video 3 Phút" data-en="3-Min Video">Video 3 Phút</button>
+                <button class="lang" id="btnBrownRec" onclick="toggleRecordBrown()" data-vi="⬇ Xuất Video" data-en="⬇ Export Video">⬇ Xuất Video</button>
                 <button class="lang" onclick="resetBrown()" data-vi="Chạy Lại" data-en="Reset">Chạy Lại</button>
               </div>
               <button class="lang" onclick="openModal()" data-vi="⤢ Phóng To" data-en="⤢ Expand">⤢ Phóng To</button>
@@ -1296,9 +1367,8 @@
           <button onclick="resetStock()">Đặt lại</button>
         </div>
 
-        <div id="stockHeaderBanner" style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border-color);">
-          <div id="stockFigTitle" style="font-family:'Montserrat',sans-serif; font-size:20px; font-weight:700; color:var(--text-main);">ABC · Biến động giá cổ phiếu</div>
-          <div id="stockFigSub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+        <div id="stockHeaderBanner" style="margin-bottom:10px; padding-bottom:8px; border-bottom:2px solid var(--border-color);">
+          <div id="stockFigSub" style="font-size:13px; font-weight:600; color:var(--text-muted);"></div>
         </div>
 
         <!-- Bố cục 2 cột giống hệt ảnh tiểu luận: Trái trên (Giá) + Trái dưới (RSI/Sub) | Phải trên (Phân bố lợi suất) + Phải dưới (Lợi suất tháng) -->
@@ -1359,20 +1429,19 @@
             </select>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px;">
             <div class="field">
-              <label>Chiều cao (cm): <strong id="h2Val" style="color:var(--accent);">170.0</strong></label>
-              <input type="range" id="inHeight" min="120" max="210" step="0.5" value="170" style="accent-color:#2563eb;" oninput="updateChol()" />
+              <label class="lang" data-vi="Chiều cao (cm)" data-en="Height (cm)">Chiều cao (cm)</label>
+              <input type="number" id="inHeight" class="input" min="100" max="230" step="0.5" value="170" oninput="updateChol()" />
             </div>
             <div class="field">
-              <label>Cân nặng (kg): <strong id="w2Val" style="color:var(--accent);">65.0</strong></label>
-              <input type="range" id="inWeight" min="30" max="150" step="0.5" value="65" style="accent-color:#2563eb;" oninput="updateChol()" />
+              <label class="lang" data-vi="Cân nặng (kg)" data-en="Weight (kg)">Cân nặng (kg)</label>
+              <input type="number" id="inWeight" class="input" min="25" max="180" step="0.5" value="65" oninput="updateChol()" />
             </div>
-          </div>
-
-          <div class="field" style="margin-bottom:10px;">
-            <label>Tuổi (năm): <strong id="ageDisplay" style="color:var(--accent);">35</strong></label>
-            <input type="range" id="inAge" min="15" max="80" step="1" value="35" style="accent-color:#2563eb;" oninput="updateChol()" />
+            <div class="field">
+              <label class="lang" data-vi="Tuổi (năm)" data-en="Age (years)">Tuổi (năm)</label>
+              <input type="number" id="inAge" class="input" min="10" max="100" step="1" value="35" oninput="updateChol()" />
+            </div>
           </div>
 
           <div class="gauge-box">
@@ -1665,7 +1734,7 @@
       const isDark = document.body.classList.contains('dark-mode');
       themeToggle.innerText = isDark ? 'LIGHT' : 'DARK';
 
-      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite1.mp4';
+      heroVideo.src = isDark ? 'bg_dark.mp4' : 'backgroundwhite.mp4';
       heroVideo.load();
       heroVideo.play().catch(() => {});
 
@@ -1701,29 +1770,134 @@
     }
 
     /* =========================================================
-       3. PHẦN 01: BROWNIAN 3D
+       3. PHẦN 01: BROWNIAN 3D — 2 CHẾ ĐỘ SÁNG/TỐI + VIDEO MÔ PHỎNG + XUẤT VIDEO
        ========================================================= */
     let brownMode = 'canvas';
-    const brownColors = ['#FF9AA2', '#7BDEC3', '#9DABDD'];
+    const brownColorsDark = ['#FF9AA2', '#7BDEC3', '#9DABDD'];
+    const brownColorsLight = ['#e11d48', '#0d9488', '#4f46e5'];
     let brownParticles = [0, 1, 2].map(() => ({ x: 0, y: 0, z: 0, trail: [[0, 0, 0]] }));
     let brownAngle = 0.6;
 
+    // Video 3 phút (4500 khung hình, 25fps, seed=42) sinh trực tiếp từ mô phỏng, tự đổi Sáng/Tối
+    const VID_TOTAL_FRAMES = 4500;
+    let vidPlaying = true;
+    let vidFrame = 0;
+    let vidTraj = null;
+
+    function buildDeterministicBrownian() {
+      let s = 42;
+      const rand = () => { s = (s * 1664525 + 1013904223) % 4294967296; return (s + 1) / 4294967297; };
+      const randn = () => Math.sqrt(-2.0 * Math.log(rand())) * Math.cos(2.0 * Math.PI * rand());
+      const lim = 5.0, sd = 0.14;
+      const trajs = [0, 1, 2].map(() => [[0, 0, 0]]);
+      for (let f = 1; f <= VID_TOTAL_FRAMES; f++) {
+        for (let p = 0; p < 3; p++) {
+          const prev = trajs[p][f - 1];
+          let nx = prev[0] + randn() * sd;
+          let ny = prev[1] + randn() * sd;
+          let nz = prev[2] + randn() * sd;
+          if (nx > lim) nx = 2 * lim - nx; else if (nx < -lim) nx = -2 * lim - nx;
+          if (ny > lim) ny = 2 * lim - ny; else if (ny < -lim) ny = -2 * lim - ny;
+          if (nz > lim) nz = 2 * lim - nz; else if (nz < -lim) nz = -2 * lim - nz;
+          trajs[p].push([nx, ny, nz]);
+        }
+      }
+      return trajs;
+    }
+
+    function fmtSec(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateVidUi() {
+      const seek = document.getElementById('brownVidSeek');
+      const tm = document.getElementById('brownVidTime');
+      const btn = document.getElementById('btnVidPlay');
+      if (seek) seek.value = Math.floor(vidFrame);
+      if (tm) tm.textContent = `${fmtSec((vidFrame / VID_TOTAL_FRAMES) * 180)} / 03:00`;
+      if (btn) btn.textContent = vidPlaying ? '⏸ Tạm dừng' : '▶ Phát tiếp';
+    }
+
+    function toggleBrownVidPlay() {
+      vidPlaying = !vidPlaying;
+      updateVidUi();
+    }
+
+    function seekBrownVid(val) {
+      vidFrame = Math.max(0, Math.min(VID_TOTAL_FRAMES, Number(val) || 0));
+      updateVidUi();
+    }
+
     function resetBrown() {
       brownParticles = [0, 1, 2].map(() => ({ x: 0, y: 0, z: 0, trail: [[0, 0, 0]] }));
-      const v = document.getElementById('brownVideo');
-      if (v) { v.currentTime = 0; v.play().catch(() => {}); }
+      vidFrame = 0;
+      vidPlaying = true;
+      updateVidUi();
     }
 
     function setBrownMode(mode) {
       brownMode = mode;
-      const vid = document.getElementById('brownVideo');
-      const cvs = document.getElementById('brownCanvas');
       document.getElementById('btnBrownSim').classList.toggle('active', mode === 'canvas');
       document.getElementById('btnBrownVid').classList.toggle('active', mode === 'video');
+      const bar = document.getElementById('brownVidBar');
       if (mode === 'video') {
-        vid.style.display = 'block'; cvs.style.display = 'none'; vid.play().catch(() => {});
+        if (!vidTraj) vidTraj = buildDeterministicBrownian();
+        vidPlaying = true;
+        if (bar) bar.classList.add('active');
+        updateVidUi();
       } else {
-        vid.pause(); vid.style.display = 'none'; cvs.style.display = 'block';
+        if (bar) bar.classList.remove('active');
+      }
+    }
+
+    // Xuất video trực tiếp từ Canvas theo đúng chế độ Sáng/Tối hiện tại
+    let brownRecorder = null;
+    let brownRecChunks = [];
+
+    function toggleRecordBrown() {
+      const btn = document.getElementById('btnBrownRec');
+      const cvs = document.getElementById('brownCanvas');
+      if (!cvs || !cvs.captureStream || typeof MediaRecorder === 'undefined') {
+        alert('Trình duyệt của bạn không hỗ trợ ghi video trực tiếp từ Canvas.');
+        return;
+      }
+      if (brownRecorder && brownRecorder.state === 'recording') {
+        brownRecorder.stop();
+        return;
+      }
+      try {
+        brownRecChunks = [];
+        const stream = cvs.captureStream(30);
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+          ? 'video/webm;codecs=vp9'
+          : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+        brownRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        brownRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) brownRecChunks.push(e.data); };
+        brownRecorder.onstop = () => {
+          const blob = new Blob(brownRecChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const modeTag = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+          a.href = url;
+          a.download = `brownian_3d_${modeTag}.webm`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          if (btn) {
+            btn.classList.remove('btn-rec-active');
+            btn.textContent = isEnglish ? '⬇ Export Video' : '⬇ Xuất Video';
+          }
+        };
+        brownRecorder.start();
+        if (btn) {
+          btn.classList.add('btn-rec-active');
+          btn.textContent = isEnglish ? '⏹ Stop & Save' : '⏹ Dừng & Tải';
+        }
+      } catch (err) {
+        console.error(err);
       }
     }
 
@@ -1746,6 +1920,18 @@
       });
     }
 
+    function getActiveBrownState() {
+      if (brownMode === 'video' && vidTraj) {
+        const f = Math.min(VID_TOTAL_FRAMES, Math.floor(vidFrame));
+        const start = Math.max(0, f - 320);
+        return [0, 1, 2].map(idx => {
+          const pt = vidTraj[idx][f];
+          return { x: pt[0], y: pt[1], z: pt[2], trail: vidTraj[idx].slice(start, f + 1) };
+        });
+      }
+      return brownParticles;
+    }
+
     function drawBrown(canvas) {
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -1756,12 +1942,21 @@
       }
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
-      ctx.fillStyle = '#0d1321';
+      const isDark = document.body.classList.contains('dark-mode');
+      const colors = isDark ? brownColorsDark : brownColorsLight;
+      const bgCol = isDark ? '#0d1321' : '#faf8f4';
+      const edgeCol = isDark ? 'rgba(184, 151, 74, 0.36)' : 'rgba(138, 109, 43, 0.45)';
+      const boxCol = isDark ? 'rgba(184, 151, 74, 0.42)' : 'rgba(138, 109, 43, 0.52)';
+      const labelCol = isDark ? '#b8974a' : '#8a6d2b';
+      const badgeCol = isDark ? 'rgba(255,255,255,0.65)' : 'rgba(17,17,17,0.6)';
+
+      ctx.fillStyle = bgCol;
       ctx.fillRect(0, 0, W, H);
 
+      const angle = brownMode === 'video' ? (0.6 + vidFrame * 0.004) : brownAngle;
       const cx = W * 0.36, cy = H * 0.52;
       const scale = Math.min(W * 0.52, H * 0.78) / 14.5;
-      const cosA = Math.cos(brownAngle), sinA = Math.sin(brownAngle), tilt = 0.42;
+      const cosA = Math.cos(angle), sinA = Math.sin(angle), tilt = 0.42;
       const proj = (x, y, z) => {
         const rx = x * cosA - y * sinA;
         const ry = x * sinA + y * cosA;
@@ -1771,17 +1966,19 @@
       const c = 5;
       const verts = [[-c,-c,-c],[c,-c,-c],[c,c,-c],[-c,c,-c],[-c,-c,c],[c,-c,c],[c,c,c],[-c,c,c]];
       const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-      ctx.strokeStyle = 'rgba(184, 151, 74, 0.32)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = edgeCol;
+      ctx.lineWidth = 1.25;
       edges.forEach(([i, j]) => {
         const a = proj(...verts[i]), b = proj(...verts[j]);
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       });
 
-      brownParticles.forEach((p, idx) => {
-        ctx.strokeStyle = brownColors[idx];
-        ctx.globalAlpha = 0.75;
-        ctx.lineWidth = 1.6;
+      const particles = getActiveBrownState();
+
+      particles.forEach((p, idx) => {
+        ctx.strokeStyle = colors[idx];
+        ctx.globalAlpha = isDark ? 0.78 : 0.82;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         p.trail.forEach((pt, k) => {
           const [px, py] = proj(pt[0], pt[1], pt[2]);
@@ -1790,21 +1987,23 @@
         ctx.stroke();
         ctx.globalAlpha = 1;
         const [px, py] = proj(p.x, p.y, p.z);
-        ctx.fillStyle = brownColors[idx];
-        ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = colors[idx];
+        ctx.beginPath(); ctx.arc(px, py, 5.2, 0, Math.PI * 2); ctx.fill();
       });
 
       const boxSize = Math.min(H * 0.25, W * 0.2);
       const px0 = W * 0.74;
       [{ label: 'xy', dims: [0, 1], y0: H * 0.08 }, { label: 'yz', dims: [1, 2], y0: H * 0.375 }, { label: 'xz', dims: [0, 2], y0: H * 0.67 }].forEach(pn => {
-        ctx.strokeStyle = 'rgba(184, 151, 74, 0.35)';
+        ctx.strokeStyle = boxCol;
+        ctx.lineWidth = 1.35;
         ctx.strokeRect(px0, pn.y0, boxSize, boxSize);
-        ctx.fillStyle = '#b8974a';
-        ctx.font = '11px Montserrat';
+        ctx.fillStyle = labelCol;
+        ctx.font = '600 11px Montserrat';
         ctx.fillText(pn.label, px0 + 6, pn.y0 + 14);
-        brownParticles.forEach((p, idx) => {
-          ctx.strokeStyle = brownColors[idx];
-          ctx.globalAlpha = 0.7;
+        particles.forEach((p, idx) => {
+          ctx.strokeStyle = colors[idx];
+          ctx.globalAlpha = 0.78;
+          ctx.lineWidth = 1.3;
           ctx.beginPath();
           p.trail.forEach((pt, k) => {
             const x = px0 + ((pt[pn.dims[0]] + 5) / 10) * boxSize;
@@ -1816,17 +2015,31 @@
         });
       });
 
-      ctx.font = '11px Montserrat';
-      brownParticles.forEach((p, idx) => {
-        ctx.fillStyle = brownColors[idx];
+      ctx.font = '600 11px Montserrat';
+      particles.forEach((p, idx) => {
+        ctx.fillStyle = colors[idx];
         ctx.fillText(`P${idx + 1}: (${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)})`, 16, 24 + idx * 18);
       });
+
+      ctx.fillStyle = badgeCol;
+      ctx.font = '600 10px Montserrat';
+      const modeTagText = brownMode === 'video'
+        ? `VIDEO 3M · Frame ${Math.floor(vidFrame)}/${VID_TOTAL_FRAMES} · ${isDark ? 'DARK' : 'LIGHT'}`
+        : `LIVE 3D · ${isDark ? 'DARK' : 'LIGHT'}`;
+      ctx.fillText(modeTagText, 16, H - 14);
     }
 
     function loopBrown() {
-      brownAngle += 0.004;
-      stepBrown();
-      if (brownMode === 'canvas') drawBrown(document.getElementById('brownCanvas'));
+      if (brownMode === 'video') {
+        if (vidPlaying && vidTraj) {
+          vidFrame = (vidFrame + 1) % (VID_TOTAL_FRAMES + 1);
+          if (vidFrame % 5 === 0) updateVidUi();
+        }
+      } else {
+        brownAngle += 0.004;
+        stepBrown();
+      }
+      drawBrown(document.getElementById('brownCanvas'));
       const modalCvs = document.getElementById('modalBrownCanvas');
       if (modalCvs) drawBrown(modalCvs);
       requestAnimationFrame(loopBrown);
@@ -1837,13 +2050,7 @@
       const modal = document.getElementById('imageModal');
       const stage = document.getElementById('modalStage');
       stage.innerHTML = '';
-      if (brownMode === 'video') {
-        const v = document.createElement('video');
-        v.src = 'brownian_3min.mp4'; v.controls = true; v.autoplay = true; v.loop = true;
-        stage.appendChild(v);
-      } else {
-        const c = document.createElement('canvas'); c.id = 'modalBrownCanvas'; stage.appendChild(c);
-      }
+      const c = document.createElement('canvas'); c.id = 'modalBrownCanvas'; stage.appendChild(c);
       modal.classList.add('open');
     }
     function openImgModal(src) {
@@ -2127,16 +2334,29 @@
         text: [`▲ cao nhất<br>${Math.round(hiRow.P).toLocaleString('en-US')}`, `▼ thấp nhất<br>${Math.round(loRow.P).toLocaleString('en-US')}`],
         mode: 'markers+text',
         textposition: ['top center', 'bottom center'],
+        cliponaxis: false,
         showlegend: false,
-        marker: { size: 6, color: [cUp, cDown] },
-        textfont: { size: 10, color: [cUp, cDown] }
+        marker: { size: 7, color: [cUp, cDown] },
+        textfont: { size: 10.5, color: [cUp, cDown] }
       });
 
+      const allYVals = [];
+      sub.forEach(r => {
+        if (r.P != null) allYVals.push(r.P);
+        if (showBB && r.BB_up != null) allYVals.push(r.BB_up);
+        if (showBB && r.BB_lo != null) allYVals.push(r.BB_lo);
+        if (showMA && r.MA_s != null) allYVals.push(r.MA_s);
+        if (showMA && r.MA_l != null) allYVals.push(r.MA_l);
+      });
+      const yMinPlot = Math.min(...allYVals);
+      const yMaxPlot = Math.max(...allYVals);
+      const yPad = Math.max(1, (yMaxPlot - yMinPlot) * 0.18);
+
       Plotly.newPlot('stockPlot', traces, plotlyLayout({
-        margin: { l: 58, r: 16, t: 38, b: 14 },
+        margin: { l: 62, r: 18, t: 42, b: 22 },
         legend: { orientation: 'h', y: 1.14, x: 0, font: { size: 11 } },
         xaxis: { showticklabels: false },
-        yaxis: { title: 'Giá', tickformat: ',' }
+        yaxis: { title: 'Giá', tickformat: ',', range: [yMinPlot - yPad, yMaxPlot + yPad] }
       }), { responsive: true, displayModeBar: false });
 
       // Sub-panel khớp ảnh tiểu luận: RSI (14) có vùng hồng nhạt (70-100) & xanh nhạt (0-30) + đường nét đứt 70 & 30
@@ -2384,9 +2604,7 @@
       const age = Number(document.getElementById('inAge').value) || 35;
       const sel = document.getElementById('cholModel').value || 'm3';
 
-      document.getElementById('h2Val').textContent = h.toFixed(1);
-      document.getElementById('w2Val').textContent = w.toFixed(1);
-      document.getElementById('ageDisplay').textContent = age;
+      const isDarkChol = document.body.classList.contains('dark-mode');
 
       const bmi = calcBmiPy(h, w);
       const cat = bmiCatPy(bmi);
@@ -2473,7 +2691,7 @@
           { x: xs, y: mus.map((v, i) => v - 1.96 * sds[i]), mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(225,29,72,0.12)', line: { width: 0 }, name: '95% PI' },
           { x: xs, y: mus, mode: 'lines', name: `M3 (BMI=${bmi.toFixed(1)})`, line: { color: '#e11d48', width: 2.2 } },
           { x: ages, y: chols, mode: 'markers', name: 'health.csv', marker: { size: 8, color: '#2563eb' } },
-          { x: [age], y: [est], mode: 'markers', name: 'Dự đoán', marker: { symbol: 'star', size: 15, color: '#111827' } }
+          { x: [age], y: [est], mode: 'markers', name: 'Dự đoán', marker: { symbol: 'star', size: 15, color: isDarkChol ? '#f8fafc' : '#111827' } }
         ];
       }
 
