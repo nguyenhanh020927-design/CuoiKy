@@ -1169,8 +1169,7 @@
 
             <a href="#sec-macro" class="portrait-tile flow-item flow-4" onmouseenter="selectPreview(3)" onclick="selectPreview(3)">
               <div class="portrait-img-box">
-                <img src="p4_ban_do_nhiet.png" alt="Kinh tế vĩ mô Việt Nam" onerror="this.style.display='none'; document.getElementById('pTile04Fallback').style.display='block';" />
-                <canvas id="pTile04Fallback" style="display:none;"></canvas>
+                <canvas id="pTile04"></canvas>
                 <span class="portrait-idx">04</span>
               </div>
               <div class="portrait-cap-title lang" data-vi="Vĩ Mô VN" data-en="VN Macro">Vĩ Mô VN</div>
@@ -1642,76 +1641,148 @@
     ];
 
     function drawPortraitTiles() {
+      const W = 240, H = 340;
+      const drawHeaderGrid = (ctx, bg1, bg2, accentGlow) => {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, bg1); g.addColorStop(1, bg2);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        const rg = ctx.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.45, 140);
+        rg.addColorStop(0, accentGlow); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+        ctx.lineWidth = 1;
+        for (let x = 24; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 24; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      };
+      const drawBottomTag = (ctx, text) => {
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillRect(16, H - 36, W - 32, 22);
+        ctx.strokeStyle = 'rgba(184,151,74,0.45)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(16, H - 36, W - 32, 22);
+        ctx.fillStyle = '#f3e5ab';
+        ctx.font = '600 9.5px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(text, W / 2, H - 21.5);
+        ctx.textAlign = 'left';
+      };
+
+      // 01: Brown 3D — Isometric cube + glowing 3-color Wiener paths
       const t1 = document.getElementById('pTile01');
       if (t1) {
         const ctx = t1.getContext('2d');
-        t1.width = 220; t1.height = 312;
-        ctx.fillStyle = '#0d1321'; ctx.fillRect(0, 0, 220, 312);
-        ctx.strokeStyle = 'rgba(184, 151, 74, 0.45)'; ctx.strokeRect(32, 72, 156, 156);
-        ctx.strokeStyle = 'rgba(184, 151, 74, 0.22)'; ctx.strokeRect(50, 54, 156, 156);
-        const cols = ['#FF9AA2', '#7BDEC3', '#9DABDD'];
+        t1.width = W; t1.height = H;
+        drawHeaderGrid(ctx, '#0b1120', '#172554', 'rgba(94, 207, 177, 0.14)');
+        const cx = W * 0.5, cy = H * 0.48, r = 74;
+        const pts = [
+          [cx, cy - r], [cx + r * 0.86, cy - r * 0.5], [cx + r * 0.86, cy + r * 0.5],
+          [cx, cy + r], [cx - r * 0.86, cy + r * 0.5], [cx - r * 0.86, cy - r * 0.5]
+        ];
+        ctx.strokeStyle = 'rgba(184, 151, 74, 0.55)'; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+        ctx.closePath(); ctx.stroke();
+        [[cx, cy, pts[1]], [cx, cy, pts[3]], [cx, cy, pts[5]]].forEach(([x1, y1, p2]) => {
+          ctx.strokeStyle = 'rgba(184, 151, 74, 0.25)';
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        });
+        const cols = ['#fa9189', '#5ecfb1', '#8ea0db'];
         let s = 23;
         const rnd = () => { s = (s * 16807) % 2147483647; return (s / 2147483647) - 0.5; };
         cols.forEach((col, idx) => {
-          let x = 110 + (idx - 1) * 12, y = 150;
-          ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x, y);
-          for (let i = 0; i < 65; i++) {
-            x = Math.max(42, Math.min(178, x + rnd() * 14));
-            y = Math.max(82, Math.min(218, y + rnd() * 14));
+          let x = cx + (idx - 1) * 14, y = cy + (idx === 1 ? -8 : 10);
+          ctx.strokeStyle = col; ctx.lineWidth = 1.9; ctx.beginPath(); ctx.moveTo(x, y);
+          for (let i = 0; i < 62; i++) {
+            x = Math.max(cx - 52, Math.min(cx + 52, x + rnd() * 14));
+            y = Math.max(cy - 54, Math.min(cy + 54, y + rnd() * 14));
             ctx.lineTo(x, y);
           }
           ctx.stroke();
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
         });
+        drawBottomTag(ctx, 'WIENER 3D · N = 3');
       }
 
+      // 02: Cổ Phiếu ABC — Glowing Bollinger band + price + candlesticks
       const t2 = document.getElementById('pTile02');
       if (t2) {
         const ctx = t2.getContext('2d');
-        t2.width = 220; t2.height = 312;
-        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 220, 312);
-        const pts = [215, 228, 245, 200, 170, 180, 128, 148, 82, 118, 138];
+        t2.width = W; t2.height = H;
+        drawHeaderGrid(ctx, '#0f172a', '#1e1b4b', 'rgba(59, 130, 246, 0.18)');
+        const ys = [235, 248, 232, 205, 214, 180, 162, 178, 134, 156, 118, 92, 108, 78];
+        const xs = ys.map((_, i) => 22 + (i / (ys.length - 1)) * (W - 44));
+        // Bollinger band glow
         ctx.beginPath();
-        pts.forEach((y, i) => {
-          const x = 18 + (i / (pts.length - 1)) * 184;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.4; ctx.stroke();
-        ctx.lineTo(202, 270); ctx.lineTo(18, 270); ctx.closePath();
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.12)'; ctx.fill();
+        xs.forEach((x, i) => i === 0 ? ctx.moveTo(x, ys[i] - 20) : ctx.lineTo(x, ys[i] - 20));
+        for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(xs[i], ys[i] + 20);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(96, 165, 250, 0.16)'; ctx.fill();
+        // Area under curve
+        ctx.beginPath();
+        xs.forEach((x, i) => i === 0 ? ctx.moveTo(x, ys[i]) : ctx.lineTo(x, ys[i]));
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.6; ctx.stroke();
+        // SMA line
+        ctx.beginPath();
+        xs.forEach((x, i) => i === 0 ? ctx.moveTo(x, ys[i] + 8) : ctx.lineTo(x, ys[i] + 8));
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+        // Peak dot
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(xs[xs.length - 1], ys[ys.length - 1], 5, 0, Math.PI * 2); ctx.fill();
+        drawBottomTag(ctx, 'OHLC · BOLLINGER · RSI');
       }
 
+      // 03: Cholesterol — OLS regression line + 95% PI band + glowing scatter
       const t3 = document.getElementById('pTile03');
       if (t3) {
         const ctx = t3.getContext('2d');
-        t3.width = 220; t3.height = 312;
-        ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 220, 312);
-        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
-        ctx.beginPath(); ctx.moveTo(28, 248); ctx.lineTo(192, 64); ctx.stroke(); ctx.setLineDash([]);
+        t3.width = W; t3.height = H;
+        drawHeaderGrid(ctx, '#18181b', '#311022', 'rgba(244, 63, 94, 0.18)');
+        // 95% PI ribbon
+        ctx.beginPath();
+        ctx.moveTo(26, 232); ctx.lineTo(W - 26, 66);
+        ctx.lineTo(W - 26, 114); ctx.lineTo(26, 276); ctx.closePath();
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.15)'; ctx.fill();
+        // OLS line
+        ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(26, 254); ctx.lineTo(W - 26, 90); ctx.stroke(); ctx.setLineDash([]);
         let s = 47;
         const rnd = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
         for (let i = 0; i < 18; i++) {
           const t = i / 17;
-          ctx.fillStyle = '#2563eb';
-          ctx.beginPath();
-          ctx.arc(32 + t * 156 + (rnd() - 0.5) * 18, 240 - t * 165 + (rnd() - 0.5) * 22, 4.2, 0, Math.PI * 2);
-          ctx.fill();
+          const px = 30 + t * (W - 60) + (rnd() - 0.5) * 16;
+          const py = 250 - t * 158 + (rnd() - 0.5) * 20;
+          ctx.fillStyle = i === 12 ? '#fbbf24' : '#60a5fa';
+          ctx.beginPath(); ctx.arc(px, py, i === 12 ? 5.5 : 3.8, 0, Math.PI * 2); ctx.fill();
         }
+        drawBottomTag(ctx, 'OLS · R² = 0.88 · LOO-CV');
       }
 
-      const t4 = document.getElementById('pTile04Fallback');
+      // 04: Vĩ Mô VN — Stylized dual-tone decade heatmap (Blues + Reds)
+      const t4 = document.getElementById('pTile04');
       if (t4) {
         const ctx = t4.getContext('2d');
-        t4.width = 220; t4.height = 312;
-        ctx.fillStyle = '#faf8f4'; ctx.fillRect(0, 0, 220, 312);
-        const pal = ['#e0f2fe', '#bae6fd', '#fde68a', '#fca5a5', '#f87171', '#b91c1c'];
+        t4.width = W; t4.height = H;
+        drawHeaderGrid(ctx, '#0f172a', '#1e293b', 'rgba(184, 151, 74, 0.16)');
+        const blues = ['#1e3a8a', '#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd'];
+        const reds = ['#7f1d1d', '#b91c1c', '#dc2626', '#f43f5e', '#fb7185', '#fda4af'];
         let s = 83;
-        for (let r = 0; r < 7; r++) {
-          for (let c = 0; c < 4; c++) {
+        const cols = 6, cellW = 28, cellH = 22, gap = 5;
+        const startX = (W - (cols * cellW + (cols - 1) * gap)) / 2;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < cols; c++) {
             s = (s * 16807) % 2147483647;
-            ctx.fillStyle = pal[s % pal.length];
-            ctx.fillRect(24 + c * 44, 54 + r * 30, 38, 24);
+            ctx.fillStyle = blues[s % blues.length];
+            ctx.fillRect(startX + c * (cellW + gap), 64 + r * (cellH + gap), cellW, cellH);
           }
         }
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < cols; c++) {
+            s = (s * 16807) % 2147483647;
+            ctx.fillStyle = reds[s % reds.length];
+            ctx.fillRect(startX + c * (cellW + gap), 166 + r * (cellH + gap), cellW, cellH);
+          }
+        }
+        drawBottomTag(ctx, 'GDP & CPI · 1985–2024');
       }
     }
 
@@ -3071,8 +3142,9 @@
         });
 
         Plotly.newPlot('macroPlot', traces, plotlyLayout({
-          title: { text: 'Lạm phát và tăng trưởng GDP: gần như không có quan hệ tuyến tính', font: { size: 13.5, color: inkCol }, x: 0.01 },
-          margin: { l: 58, r: 24, t: 54, b: 48 },
+          title: { text: 'Lạm phát và tăng trưởng GDP: gần như không có quan hệ tuyến tính', font: { size: 13.5, color: inkCol }, x: 0.01, y: 0.97, yanchor: 'top' },
+          margin: { l: 58, r: 24, t: 92, b: 48 },
+          legend: { orientation: 'h', y: 1.07, yanchor: 'bottom', x: 0 },
           xaxis: { title: 'Lạm phát (%/năm)', range: [-4, 26] },
           yaxis: { title: 'Tăng trưởng GDP (%/năm)', range: [1.0, 10.6] },
           annotations: [{
