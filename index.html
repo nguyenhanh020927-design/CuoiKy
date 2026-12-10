@@ -1096,6 +1096,104 @@
       border-color: #dc2626 !important;
     }
 
+  
+    /* === TỔNG KẾT 4 BÀI TOÁN (PORTFOLIO OVERVIEW) === */
+    .overview-section {
+      margin-top: 72px;
+      padding-top: 56px;
+      border-top: 1.5px solid var(--border-color);
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .ov-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-top: 3px solid var(--accent);
+      border-radius: 2px;
+      padding: 22px 20px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 6px 20px var(--shadow);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+    .ov-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--hover-shadow);
+      border-color: var(--accent);
+    }
+    .ov-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .ov-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .ov-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .ov-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 14px 0;
+      color: var(--text-main);
+    }
+    .ov-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .ov-row small {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .ov-row span {
+      color: var(--text-muted);
+    }
+    .ov-highlight {
+      margin-top: 14px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      border-left: 2.5px solid var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    @media (max-width: 1024px) {
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1538,24 +1636,114 @@
         </div>
         <div id="macroPlot" class="plot-area" style="height:560px;"></div>
 
-        <div class="macro-gallery">
-          <figure class="macro-fig">
-            <img src="p4_dong_thoi_gian.png" alt="Diễn biến GDP và Lạm phát" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
-            <figcaption class="lang" data-vi="Chuỗi thời gian GDP & Lạm phát (Nhấp để phóng to)" data-en="GDP & Inflation Time Series (Click to zoom)">Chuỗi thời gian GDP & Lạm phát (Nhấp để phóng to)</figcaption>
-          </figure>
-          <figure class="macro-fig">
-            <img src="p4_giai_doan.png" alt="So sánh 4 giai đoạn" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
-            <figcaption class="lang" data-vi="Phân bố qua 4 giai đoạn kinh tế (Nhấp để phóng to)" data-en="Distribution across 4 Economic Eras (Click to zoom)">Phân bố qua 4 giai đoạn kinh tế (Nhấp để phóng to)</figcaption>
-          </figure>
-          <figure class="macro-fig">
-            <img src="p4_ban_do_nhiet.png" alt="Bản đồ nhiệt thập niên" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
-            <figcaption class="lang" data-vi="Bản đồ nhiệt theo năm và thập niên (Nhấp để phóng to)" data-en="Decade & Annual Heatmap (Click to zoom)">Bản đồ nhiệt theo năm và thập niên (Nhấp để phóng to)</figcaption>
-          </figure>
-          <figure class="macro-fig">
-            <img src="p4_tuong_quan_truot_tre.png" alt="Tương quan trượt và độ trễ" onclick="openImgModal(this.src)" onerror="this.closest('figure').style.display='none'" />
-            <figcaption class="lang" data-vi="Tương quan trượt 10 năm & độ trễ (Nhấp để phóng to)" data-en="10-Year Rolling & Lagged Correlation (Click to zoom)">Tương quan trượt 10 năm & độ trễ (Nhấp để phóng to)</figcaption>
-          </figure>
-        </div>
+
+      </div>
+    </section>
+
+    <!-- TỔNG KẾT 4 BÀI TOÁN (PORTFOLIO OVERVIEW) -->
+    <section class="overview-section" id="sec-overview">
+      <div class="section-kicker">PORTFOLIO OVERVIEW</div>
+      <h2 class="lang" data-vi="Tổng Kết Bốn Mô Hình Nghiên Cứu" data-en="Summary of Four Research Modules">
+        Tổng Kết Bốn Mô Hình Nghiên Cứu
+      </h2>
+      <p class="section-desc lang"
+         data-vi="Bức tranh tổng thể về dữ liệu, phương pháp mô hình hóa bằng Python và kết quả cốt lõi của cả bốn bài toán trong tiểu luận."
+         data-en="An executive summary of the datasets, Python modeling methods, and core findings across all four thesis modules.">
+        Bức tranh tổng thể về dữ liệu, phương pháp mô hình hóa bằng Python và kết quả cốt lõi của cả bốn bài toán trong tiểu luận.
+      </p>
+
+      <div class="overview-grid">
+        <a href="#sec-brown" class="ov-card">
+          <div>
+            <div class="ov-head">
+              <span class="ov-num">01</span>
+              <span class="ov-tag">SIMULATION</span>
+            </div>
+            <h3 class="ov-title lang" data-vi="Chuyển Động Brown 3D" data-en="3D Brownian Motion">Chuyển Động Brown 3D</h3>
+            <div class="ov-meta">
+              <div class="ov-row">
+                <small class="lang" data-vi="Dữ liệu &amp; Miền" data-en="Data &amp; Domain">Dữ liệu &amp; Miền</small>
+                <span class="lang" data-vi="N = 3 hạt, hộp kín [-5, 5]³, 4.500 khung hình (seed = 42)" data-en="N = 3 particles, [-5, 5]³ box, 4,500 frames (seed = 42)">N = 3 hạt, hộp kín [-5, 5]³, 4.500 khung hình (seed = 42)</span>
+              </div>
+              <div class="ov-row">
+                <small class="lang" data-vi="Phương pháp" data-en="Method">Phương pháp</small>
+                <span class="lang" data-vi="Quá trình Wiener rời rạc (Δt = 0.01) &amp; phản xạ đàn hồi" data-en="Discrete Wiener process (Δt = 0.01) &amp; elastic reflection">Quá trình Wiener rời rạc (Δt = 0.01) &amp; phản xạ đàn hồi</span>
+              </div>
+            </div>
+          </div>
+          <div class="ov-highlight lang" data-vi="Mô phỏng 3D + 3 mặt chiếu xy, yz, xz &amp; xuất video" data-en="3D + xy/yz/xz projections &amp; direct video export">
+            Mô phỏng 3D + 3 mặt chiếu xy, yz, xz &amp; xuất video
+          </div>
+        </a>
+
+        <a href="#sec-stock" class="ov-card">
+          <div>
+            <div class="ov-head">
+              <span class="ov-num">02</span>
+              <span class="ov-tag">FINANCE</span>
+            </div>
+            <h3 class="ov-title lang" data-vi="Cổ Phiếu ABC" data-en="ABC Stock Dynamics">Cổ Phiếu ABC</h3>
+            <div class="ov-meta">
+              <div class="ov-row">
+                <small class="lang" data-vi="Dữ liệu" data-en="Dataset">Dữ liệu</small>
+                <span class="lang" data-vi="sv05.tsv (365 phiên giao dịch, 7 mốc giá/ngày)" data-en="sv05.tsv (365 trading sessions, 7 ticks/day)">sv05.tsv (365 phiên giao dịch, 7 mốc giá/ngày)</span>
+              </div>
+              <div class="ov-row">
+                <small class="lang" data-vi="Phương pháp" data-en="Method">Phương pháp</small>
+                <span class="lang" data-vi="Chuẩn hóa OHLC, SMA/EMA, Bollinger (±2σ), RSI (14)" data-en="OHLC aggregation, SMA/EMA, Bollinger (±2σ), RSI (14)">Chuẩn hóa OHLC, SMA/EMA, Bollinger (±2σ), RSI (14)</span>
+              </div>
+            </div>
+          </div>
+          <div class="ov-highlight lang" data-vi="Dashboard đa khung: Giá, RSI, phân bố &amp; lợi suất tháng" data-en="Multi-panel dashboard: Price, RSI, returns &amp; monthly bars">
+            Dashboard đa khung: Giá, RSI, phân bố &amp; lợi suất tháng
+          </div>
+        </a>
+
+        <a href="#sec-chol" class="ov-card">
+          <div>
+            <div class="ov-head">
+              <span class="ov-num">03</span>
+              <span class="ov-tag">HEALTHCARE</span>
+            </div>
+            <h3 class="ov-title lang" data-vi="Hồi Quy Cholesterol" data-en="Cholesterol Regression">Hồi Quy Cholesterol</h3>
+            <div class="ov-meta">
+              <div class="ov-row">
+                <small class="lang" data-vi="Dữ liệu" data-en="Dataset">Dữ liệu</small>
+                <span class="lang" data-vi="health.csv (n = 18 mẫu: Age, BMI, Cholesterol)" data-en="health.csv (n = 18 samples: Age, BMI, Cholesterol)">health.csv (n = 18 mẫu: Age, BMI, Cholesterol)</span>
+              </div>
+              <div class="ov-row">
+                <small class="lang" data-vi="Phương pháp" data-en="Method">Phương pháp</small>
+                <span class="lang" data-vi="Hồi quy OLS (M1, M2, M3), kiểm định LOO-CV &amp; 95% PI" data-en="OLS regression (M1, M2, M3), LOO-CV &amp; 95% PI">Hồi quy OLS (M1, M2, M3), kiểm định LOO-CV &amp; 95% PI</span>
+              </div>
+            </div>
+          </div>
+          <div class="ov-highlight lang" data-vi="M3 (Age + BMI) đạt R² ≈ 0,88 · tích hợp thang BMI WHO" data-en="M3 (Age + BMI) achieves R² ≈ 0.88 · WHO BMI scale">
+            M3 (Age + BMI) đạt R² ≈ 0,88 · tích hợp thang BMI WHO
+          </div>
+        </a>
+
+        <a href="#sec-macro" class="ov-card">
+          <div>
+            <div class="ov-head">
+              <span class="ov-num">04</span>
+              <span class="ov-tag">MACROECONOMICS</span>
+            </div>
+            <h3 class="ov-title lang" data-vi="Kinh Tế Vĩ Mô VN" data-en="Vietnam Macroeconomics">Kinh Tế Vĩ Mô VN</h3>
+            <div class="ov-meta">
+              <div class="ov-row">
+                <small class="lang" data-vi="Dữ liệu" data-en="Dataset">Dữ liệu</small>
+                <span class="lang" data-vi="GDP (1985–2024) &amp; Lạm phát (1996–2024), 4 giai đoạn" data-en="GDP (1985–2024) &amp; Inflation (1996–2024), 4 eras">GDP (1985–2024) &amp; Lạm phát (1996–2024), 4 giai đoạn</span>
+              </div>
+              <div class="ov-row">
+                <small class="lang" data-vi="Phương pháp" data-en="Method">Phương pháp</small>
+                <span class="lang" data-vi="Pearson/Spearman, tương quan trượt 10 năm &amp; độ trễ k" data-en="Pearson/Spearman, 10-yr rolling &amp; lagged correlation">Pearson/Spearman, tương quan trượt 10 năm &amp; độ trễ k</span>
+              </div>
+            </div>
+          </div>
+          <div class="ov-highlight lang" data-vi="Quan hệ GDP–Lạm phát đổi dấu theo từng chu kỳ kinh tế" data-en="GDP–Inflation link shifts sign across economic regimes">
+            Quan hệ GDP–Lạm phát đổi dấu theo từng chu kỳ kinh tế
+          </div>
+        </a>
       </div>
     </section>
 
