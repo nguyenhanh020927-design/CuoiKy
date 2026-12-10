@@ -2319,7 +2319,7 @@
       return s;
     }
 
-    function fitOlsPy(rows, feats) {
+    function fitOlsPy(rows, feats, computeLoo = true) {
       const n = rows.length, k = feats.length, p = k + 1;
       const Xd = rows.map(r => [1.0, ...feats.map(idx => r[idx])]);
       const y = rows.map(r => r[2]);
@@ -2337,14 +2337,18 @@
       const adjR2 = n > k + 1 ? 1 - (1 - r2) * (n - 1) / (n - k - 1) : r2;
       const rmse = Math.sqrt(rss / n);
 
-      let looErr = 0;
-      for (let i = 0; i < n; i++) {
-        const sub = rows.filter((_, idx) => idx !== i);
-        const fSub = fitOlsPy(sub, feats);
-        const predI = [1.0, ...feats.map(idx => rows[i][idx])].reduce((a, v, j) => a + v * fSub.beta[j], 0);
-        looErr += (y[i] - predI) ** 2;
+      let looRmse = rmse;
+      if (computeLoo) {
+        let looErr = 0;
+        for (let i = 0; i < n; i++) {
+          const sub = rows.filter((_, idx) => idx !== i);
+          const fSub = fitOlsPy(sub, feats, false);
+          const predI = [1.0, ...feats.map(idx => rows[i][idx])].reduce((a, v, j) => a + v * fSub.beta[j], 0);
+          looErr += (y[i] - predI) ** 2;
+        }
+        looRmse = Math.sqrt(looErr / n);
       }
-      return { beta, inv, s, r2, adjR2, rmse, looRmse: Math.sqrt(looErr / n) };
+      return { beta, inv, s, r2, adjR2, rmse, looRmse };
     }
 
     function resetChol() {
