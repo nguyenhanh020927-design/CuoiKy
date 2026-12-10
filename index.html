@@ -1030,12 +1030,12 @@
     }
 
   
-    /* === NÂNG CẤP VIỀN BORDER TO RÕ & 2 CHẾ ĐỘ SÁNG/TỐI === */
+    /* === VIỀN BORDER THANH MẢNH, MỜ NHẸ Ở CẢ 2 CHẾ ĐỘ SÁNG/TỐI === */
     :root {
-      --border-color: #c9c3b6;
+      --border-color: rgba(17, 24, 39, 0.11);
     }
     body.dark-mode {
-      --border-color: #3f3f46;
+      --border-color: rgba(255, 255, 255, 0.10);
     }
     .card-box,
     .kpi-item,
@@ -1049,13 +1049,13 @@
     .index-preview-box,
     .input,
     .select {
-      border-width: 2px !important;
+      border-width: 1.5px !important;
     }
     .navbar {
-      border-bottom-width: 2px !important;
+      border-bottom-width: 1.5px !important;
     }
     .media-stage {
-      background: var(--bg-subtle);
+      background: #ffffff;
       transition: background 0.35s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
     body.dark-mode .media-stage {
@@ -1530,12 +1530,14 @@
       </div>
 
       <div class="card-box">
-        <div class="btn-group" style="margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border-color);">
-          <button class="active lang" id="tabMacroTs" onclick="setMacroView('ts', this)" data-vi="Diễn Biến & Cú Sốc Vĩ Mô" data-en="Time Series & Shocks">Diễn Biến & Cú Sốc Vĩ Mô</button>
-          <button class="lang" id="tabMacroSc" onclick="setMacroView('scatter', this)" data-vi="Tương Quan 4 Giai Đoạn" data-en="4-Era Scatter">Tương Quan 4 Giai Đoạn</button>
-          <button class="lang" id="tabMacroHm" onclick="setMacroView('heatmap', this)" data-vi="Bản Đồ Nhiệt Thập Niên" data-en="Decade Heatmap">Bản Đồ Nhiệt Thập Niên</button>
+        <div class="btn-group" style="margin-bottom:18px; padding-bottom:16px; border-bottom:1.5px solid var(--border-color);">
+          <button class="active lang" id="tabMacroTs" onclick="setMacroView('ts', this)" data-vi="1 · Chuỗi Thời Gian" data-en="1 · Timeline">1 · Chuỗi Thời Gian</button>
+          <button class="lang" id="tabMacroSc" onclick="setMacroView('scatter', this)" data-vi="2 · Tương Quan" data-en="2 · Relationship">2 · Tương Quan</button>
+          <button class="lang" id="tabMacroEr" onclick="setMacroView('eras', this)" data-vi="3 · 4 Giai Đoạn" data-en="3 · Four Eras">3 · 4 Giai Đoạn</button>
+          <button class="lang" id="tabMacroHm" onclick="setMacroView('heatmap', this)" data-vi="4 · Bản Đồ Nhiệt" data-en="4 · Heatmap">4 · Bản Đồ Nhiệt</button>
+          <button class="lang" id="tabMacroRl" onclick="setMacroView('roll', this)" data-vi="5 · Trượt & Độ Trễ" data-en="5 · Rolling & Lag">5 · Trượt & Độ Trễ</button>
         </div>
-        <div id="macroPlot" class="plot-area" style="height:420px;"></div>
+        <div id="macroPlot" class="plot-area" style="height:560px;"></div>
 
         <div class="macro-gallery">
           <figure class="macro-fig">
@@ -1758,15 +1760,28 @@
 
     function plotlyLayout(extra = {}) {
       const isDark = document.body.classList.contains('dark-mode');
-      return Object.assign({
+      const gridCol = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(15,23,42,0.045)';
+      const zeroCol = isDark ? 'rgba(255,255,255,0.11)' : 'rgba(15,23,42,0.09)';
+      const axisBase = {
+        gridcolor: gridCol,
+        gridwidth: 0.7,
+        zerolinecolor: zeroCol,
+        zerolinewidth: 0.8,
+        linecolor: 'rgba(0,0,0,0)'
+      };
+      const base = {
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
-        font: { family: 'Montserrat, sans-serif', color: isDark ? '#ffffff' : '#111111', size: 12 },
+        font: { family: 'Montserrat, sans-serif', color: isDark ? '#e5e7eb' : '#1f2937', size: 12 },
         margin: { l: 54, r: 24, t: 32, b: 44 },
-        xaxis: { gridcolor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' },
-        yaxis: { gridcolor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' },
         legend: { orientation: 'h', y: 1.12, x: 0 }
-      }, extra);
+      };
+      const merged = Object.assign({}, base, extra);
+      merged.xaxis = Object.assign({}, axisBase, extra.xaxis || {});
+      merged.yaxis = Object.assign({}, axisBase, extra.yaxis || {});
+      if (extra.xaxis2) merged.xaxis2 = Object.assign({}, axisBase, extra.xaxis2);
+      if (extra.yaxis2) merged.yaxis2 = Object.assign({}, axisBase, extra.yaxis2);
+      return merged;
     }
 
     /* =========================================================
@@ -1943,42 +1958,93 @@
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
       const isDark = document.body.classList.contains('dark-mode');
-      const colors = isDark ? brownColorsDark : brownColorsLight;
-      const bgCol = isDark ? '#0d1321' : '#faf8f4';
-      const edgeCol = isDark ? 'rgba(184, 151, 74, 0.36)' : 'rgba(138, 109, 43, 0.45)';
-      const boxCol = isDark ? 'rgba(184, 151, 74, 0.42)' : 'rgba(138, 109, 43, 0.52)';
-      const labelCol = isDark ? '#b8974a' : '#8a6d2b';
-      const badgeCol = isDark ? 'rgba(255,255,255,0.65)' : 'rgba(17,17,17,0.6)';
+
+      // 3 màu pastel y chang hình báo cáo của bạn (nổi bật trên cả nền trắng và nền tối)
+      const colors = ['#fa9189', '#5ecfb1', '#8ea0db'];
+      const bgCol = isDark ? '#0d1321' : '#ffffff';
+      const paneLeftCol = isDark ? 'rgba(255,255,255,0.035)' : '#f5f6f8';
+      const paneRightCol = isDark ? 'rgba(255,255,255,0.025)' : '#f8f9fb';
+      const paneFloorCol = isDark ? 'rgba(255,255,255,0.05)' : '#eceef2';
+      const innerEdgeCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+      const axisLineCol = isDark ? 'rgba(255,255,255,0.65)' : '#1f2937';
+      const textMainCol = isDark ? '#e5e7eb' : '#1f2937';
+      const coordTextCol = isDark ? '#d1d5db' : '#374151';
+      const boxBorderCol = isDark ? 'rgba(255,255,255,0.42)' : '#374151';
+      const zeroLineCol = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(107,114,128,0.45)';
+      const dotStrokeCol = isDark ? '#0d1321' : '#ffffff';
 
       ctx.fillStyle = bgCol;
       ctx.fillRect(0, 0, W, H);
 
-      const angle = brownMode === 'video' ? (0.6 + vidFrame * 0.004) : brownAngle;
-      const cx = W * 0.36, cy = H * 0.52;
-      const scale = Math.min(W * 0.52, H * 0.78) / 14.5;
-      const cosA = Math.cos(angle), sinA = Math.sin(angle), tilt = 0.42;
+      // Góc nhìn cố định chuẩn Matplotlib 3D (x dưới-trái, y dưới-phải, z bên phải)
+      const azim = -Math.PI * 0.26;
+      const elev = 0.44;
+      const cosA = Math.cos(azim), sinA = Math.sin(azim);
+      const cosE = Math.cos(elev), sinE = Math.sin(elev);
+
+      const cx = W * 0.36;
+      const cy = H * 0.50;
+      const scale = Math.min(W * 0.44, H * 0.72) / 14.2;
+
       const proj = (x, y, z) => {
-        const rx = x * cosA - y * sinA;
-        const ry = x * sinA + y * cosA;
-        return [cx + rx * scale, cy - (z * Math.cos(tilt) - ry * Math.sin(tilt)) * scale];
+        const xr = x * cosA - y * sinA;
+        const yr = x * sinA + y * cosA;
+        const px = cx + xr * scale;
+        const py = cy - (z * cosE + yr * sinE) * scale;
+        return [px, py];
       };
 
       const c = 5;
-      const verts = [[-c,-c,-c],[c,-c,-c],[c,c,-c],[-c,c,-c],[-c,-c,c],[c,-c,c],[c,c,c],[-c,c,c]];
-      const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-      ctx.strokeStyle = edgeCol;
-      ctx.lineWidth = 1.25;
-      edges.forEach(([i, j]) => {
-        const a = proj(...verts[i]), b = proj(...verts[j]);
+      // Vẽ 3 mặt nền (back panes) kiểu hộp Matplotlib 3D
+      const fillQuad = (pts, col) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          const [px, py] = proj(...p);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = innerEdgeCol;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      };
+
+      // Mặt đáy (z = -5), mặt sau trái (x = -5), mặt sau phải (y = 5)
+      fillQuad([[-c,-c,-c],[c,-c,-c],[c,c,-c],[-c,c,-c]], paneFloorCol);
+      fillQuad([[-c,-c,-c],[-c,c,-c],[-c,c,c],[-c,-c,c]], paneLeftCol);
+      fillQuad([[-c,c,-c],[c,c,-c],[c,c,c],[-c,c,c]], paneRightCol);
+
+      // Vẽ 3 cạnh trục chính đậm (x, y, z) giống hình báo cáo
+      const drawAxisEdge = (p1, p2) => {
+        const a = proj(...p1), b = proj(...p2);
+        ctx.strokeStyle = axisLineCol;
+        ctx.lineWidth = 1.25;
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      });
+      };
+      drawAxisEdge([-c, -c, -c], [c, -c, -c]); // trục x (dưới trái -> dưới giữa)
+      drawAxisEdge([c, -c, -c], [c, c, -c]);   // trục y (dưới giữa -> dưới phải)
+      drawAxisEdge([c, c, -c], [c, c, c]);     // trục z (cạnh đứng bên phải)
+
+      // Nhãn trục x, y, z
+      ctx.fillStyle = textMainCol;
+      ctx.font = '500 13px Montserrat, sans-serif';
+      const lx = proj(0, -c, -c);
+      const ly = proj(c, 0, -c);
+      const lz = proj(c, c, 0);
+      ctx.textAlign = 'center';
+      ctx.fillText('x', lx[0] - 12, lx[1] + 18);
+      ctx.fillText('y', ly[0] + 14, ly[1] + 18);
+      ctx.textAlign = 'left';
+      ctx.fillText('z', lz[0] + 14, lz[1] + 4);
 
       const particles = getActiveBrownState();
 
+      // Vẽ quỹ đạo & chấm tròn 3 hạt trong không gian 3D
       particles.forEach((p, idx) => {
         ctx.strokeStyle = colors[idx];
-        ctx.globalAlpha = isDark ? 0.78 : 0.82;
-        ctx.lineWidth = 1.8;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 1.65;
         ctx.beginPath();
         p.trail.forEach((pt, k) => {
           const [px, py] = proj(pt[0], pt[1], pt[2]);
@@ -1988,22 +2054,62 @@
         ctx.globalAlpha = 1;
         const [px, py] = proj(p.x, p.y, p.z);
         ctx.fillStyle = colors[idx];
-        ctx.beginPath(); ctx.arc(px, py, 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 4.4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = dotStrokeCol;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
       });
 
-      const boxSize = Math.min(H * 0.25, W * 0.2);
-      const px0 = W * 0.74;
-      [{ label: 'xy', dims: [0, 1], y0: H * 0.08 }, { label: 'yz', dims: [1, 2], y0: H * 0.375 }, { label: 'xz', dims: [0, 2], y0: H * 0.67 }].forEach(pn => {
-        ctx.strokeStyle = boxCol;
-        ctx.lineWidth = 1.35;
-        ctx.strokeRect(px0, pn.y0, boxSize, boxSize);
-        ctx.fillStyle = labelCol;
-        ctx.font = '600 11px Montserrat';
-        ctx.fillText(pn.label, px0 + 6, pn.y0 + 14);
+      // Chú thích tọa độ 3 hạt ở đúng 3 góc như ảnh báo cáo
+      const coordPositions = [
+        [W * 0.08, H * 0.14], // Hạt 1 (hồng) góc trên trái
+        [W * 0.08, H * 0.90], // Hạt 2 (xanh ngọc) góc dưới trái
+        [W * 0.45, H * 0.90]  // Hạt 3 (xanh tím) góc dưới phải của khối 3D
+      ];
+      ctx.font = '500 12.5px Montserrat, sans-serif';
+      ctx.textAlign = 'left';
+      particles.forEach((p, idx) => {
+        const [tx, ty] = coordPositions[idx];
+        ctx.fillStyle = colors[idx];
+        ctx.beginPath(); ctx.arc(tx, ty - 4, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = coordTextCol;
+        ctx.fillText(`(${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)})`, tx + 10, ty);
+      });
+
+      // 3 mặt phẳng chiếu xy, yz, xz bên phải kèm lưới 0 nét đứt & số -5, 0, 5 đầy đủ
+      const boxSize = Math.min(H * 0.215, W * 0.175);
+      const px0 = W * 0.77;
+      const panels = [
+        { label: 'xy', dims: [0, 1], y0: H * 0.105 },
+        { label: 'yz', dims: [1, 2], y0: H * 0.415 },
+        { label: 'xz', dims: [0, 2], y0: H * 0.725 }
+      ];
+
+      panels.forEach(pn => {
+        // Tiêu đề nằm trên chính giữa khung
+        ctx.fillStyle = textMainCol;
+        ctx.font = '600 12.5px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pn.label, px0 + boxSize / 2, pn.y0 - 7);
+
+        // Đường 0 nét đứt ngang & dọc
+        ctx.save();
+        ctx.strokeStyle = zeroLineCol;
+        ctx.lineWidth = 0.85;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px0, pn.y0 + boxSize / 2);
+        ctx.lineTo(px0 + boxSize, pn.y0 + boxSize / 2);
+        ctx.moveTo(px0 + boxSize / 2, pn.y0);
+        ctx.lineTo(px0 + boxSize / 2, pn.y0 + boxSize);
+        ctx.stroke();
+        ctx.restore();
+
+        // Quỹ đạo & chấm tròn chiếu 2D
         particles.forEach((p, idx) => {
           ctx.strokeStyle = colors[idx];
-          ctx.globalAlpha = 0.78;
-          ctx.lineWidth = 1.3;
+          ctx.globalAlpha = 0.85;
+          ctx.lineWidth = 1.25;
           ctx.beginPath();
           p.trail.forEach((pt, k) => {
             const x = px0 + ((pt[pn.dims[0]] + 5) / 10) * boxSize;
@@ -2012,21 +2118,49 @@
           });
           ctx.stroke();
           ctx.globalAlpha = 1;
+
+          const hx = px0 + ((p.trail[p.trail.length - 1][pn.dims[0]] + 5) / 10) * boxSize;
+          const hy = pn.y0 + ((5 - p.trail[p.trail.length - 1][pn.dims[1]]) / 10) * boxSize;
+          ctx.fillStyle = colors[idx];
+          ctx.beginPath(); ctx.arc(hx, hy, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = dotStrokeCol;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        });
+
+        // Viền vuông của hộp chiếu
+        ctx.strokeStyle = boxBorderCol;
+        ctx.lineWidth = 1.1;
+        ctx.strokeRect(px0, pn.y0, boxSize, boxSize);
+
+        // Vạch chia & số -5, 0, 5 ở trục Y (bên trái) và trục X (bên dưới)
+        ctx.fillStyle = coordTextCol;
+        ctx.font = '500 10.5px Montserrat, sans-serif';
+        const ticks = [
+          { val: '5', frac: 0 },
+          { val: '0', frac: 0.5 },
+          { val: '-5', frac: 1 }
+        ];
+        ticks.forEach(t => {
+          const ty = pn.y0 + t.frac * boxSize;
+          ctx.beginPath(); ctx.moveTo(px0 - 3, ty); ctx.lineTo(px0, ty); ctx.stroke();
+          ctx.textAlign = 'right';
+          ctx.fillText(t.val, px0 - 6, ty + 3.5);
+        });
+        const xTicks = [
+          { val: '-5', frac: 0 },
+          { val: '0', frac: 0.5 },
+          { val: '5', frac: 1 }
+        ];
+        xTicks.forEach(t => {
+          const tx = px0 + t.frac * boxSize;
+          ctx.beginPath(); ctx.moveTo(tx, pn.y0 + boxSize); ctx.lineTo(tx, pn.y0 + boxSize + 3); ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillText(t.val, tx, pn.y0 + boxSize + 13);
         });
       });
 
-      ctx.font = '600 11px Montserrat';
-      particles.forEach((p, idx) => {
-        ctx.fillStyle = colors[idx];
-        ctx.fillText(`P${idx + 1}: (${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)})`, 16, 24 + idx * 18);
-      });
-
-      ctx.fillStyle = badgeCol;
-      ctx.font = '600 10px Montserrat';
-      const modeTagText = brownMode === 'video'
-        ? `VIDEO 3M · Frame ${Math.floor(vidFrame)}/${VID_TOTAL_FRAMES} · ${isDark ? 'DARK' : 'LIGHT'}`
-        : `LIVE 3D · ${isDark ? 'DARK' : 'LIGHT'}`;
-      ctx.fillText(modeTagText, 16, H - 14);
+      ctx.textAlign = 'left';
     }
 
     function loopBrown() {
@@ -2355,7 +2489,7 @@
       Plotly.newPlot('stockPlot', traces, plotlyLayout({
         margin: { l: 62, r: 18, t: 42, b: 22 },
         legend: { orientation: 'h', y: 1.14, x: 0, font: { size: 11 } },
-        xaxis: { showticklabels: false },
+        xaxis: { showticklabels: false, showgrid: false },
         yaxis: { title: 'Giá', tickformat: ',', range: [yMinPlot - yPad, yMaxPlot + yPad] }
       }), { responsive: true, displayModeBar: false });
 
@@ -2395,7 +2529,7 @@
       Plotly.newPlot('stockSubPlot', subTraces, plotlyLayout({
         margin: { l: 58, r: 16, t: 10, b: 38 },
         shapes: subShapes,
-        xaxis: { tickmode: 'array', tickvals: tickVals, ticktext: tickTexts },
+        xaxis: { tickmode: 'array', tickvals: tickVals, ticktext: tickTexts, showgrid: false },
         yaxis: { title: subYTitle, range: subRangeY }
       }), { responsive: true, displayModeBar: false });
 
@@ -2706,7 +2840,7 @@
     }
 
     /* =========================================================
-       6. PHẦN 04: GDP & LẠM PHÁT VIỆT NAM
+       6. PHẦN 04: GDP & LẠM PHÁT VIỆT NAM — BÁM SÁT 100% CODE PYTHON BÀI 4
        ========================================================= */
     let gdpSeries = [
       [1985,3.8],[1986,2.8],[1987,3.6],[1988,5.1],[1989,7.4],[1990,5.1],[1991,6.0],[1992,8.7],[1993,8.1],[1994,8.8],
@@ -2720,6 +2854,13 @@
       [2016,2.7],[2017,3.5],[2018,3.5],[2019,2.8],[2020,3.2],[2021,1.8],[2022,3.2],[2023,3.3],[2024,3.6]
     ];
     let currentEra = 'all', currentMacroView = 'ts';
+
+    const C_GDP = '#2563eb';
+    const C_INF = '#e11d48';
+    const C_DEF = '#0ea5e9';
+    const ERA_ORDER_PY = ['1996-2007', '2008-2014', '2015-2019', '2020-2024'];
+    const ERA_LABEL_PY = { '1996-2007': '1996–2007', '2008-2014': '2008–2014', '2015-2019': '2015–2019', '2020-2024': '2020–2024' };
+    const ERA_COLOR_PY = { '1996-2007': '#0ea5e9', '2008-2014': '#f43f5e', '2015-2019': '#22c55e', '2020-2024': '#a855f7' };
 
     function eraOf(y) {
       if (y <= 2007) return '1996-2007';
@@ -2740,6 +2881,23 @@
         dy += (ys[i] - my) ** 2;
       }
       return dx && dy ? num / Math.sqrt(dx * dy) : 0;
+    }
+
+    function ranks(arr) {
+      const sorted = arr.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
+      const r = new Array(arr.length);
+      for (let i = 0; i < sorted.length; ) {
+        let j = i;
+        while (j + 1 < sorted.length && sorted[j + 1].v === sorted[i].v) j++;
+        const avgRank = (i + j) / 2 + 1;
+        for (let k = i; k <= j; k++) r[sorted[k].i] = avgRank;
+        i = j + 1;
+      }
+      return r;
+    }
+
+    function spearman(xs, ys) {
+      return pearson(ranks(xs), ranks(ys));
     }
 
     async function loadMacroData() {
@@ -2769,20 +2927,31 @@
 
     function setMacroView(view, btn) {
       currentMacroView = view;
-      ['tabMacroTs', 'tabMacroSc', 'tabMacroHm'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['tabMacroTs', 'tabMacroSc', 'tabMacroEr', 'tabMacroHm', 'tabMacroRl'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
       if (btn) btn.classList.add('active');
       renderMacro();
     }
 
     function renderMacro() {
+      const isDark = document.body.classList.contains('dark-mode');
+      const inkCol = isDark ? '#f3f4f6' : '#1f2937';
+      const mutedCol = isDark ? '#9ca3af' : '#6b7280';
+      const boxBg = isDark ? 'rgba(17,24,39,0.88)' : 'rgba(255,255,255,0.92)';
+      const shadeCol = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.16)';
+
       const infMap = Object.fromEntries(infSeries);
       const merged = gdpSeries.filter(([y]) => infMap[y] !== undefined).map(([y, g]) => ({ year: y, gdp: g, inf: infMap[y], era: eraOf(y) }));
       const sub = currentEra === 'all' ? merged : merged.filter(d => d.era === currentEra);
+      if (!sub.length) return;
 
       const gdpAvg = sub.reduce((a, b) => a + b.gdp, 0) / sub.length;
       const infAvg = sub.reduce((a, b) => a + b.inf, 0) / sub.length;
       const maxInf = sub.reduce((a, b) => (b.inf > a.inf ? b : a), sub[0]);
       const rVal = pearson(sub.map(d => d.gdp), sub.map(d => d.inf));
+      const rhoVal = spearman(sub.map(d => d.gdp), sub.map(d => d.inf));
 
       document.getElementById('macroGdpAvg').textContent = gdpAvg.toFixed(2) + '%';
       document.getElementById('macroInfAvg').textContent = infAvg.toFixed(2) + '%';
@@ -2790,39 +2959,299 @@
       document.getElementById('macroInfMax').textContent = `${isEnglish ? 'Peak' : 'Đỉnh'}: ${maxInf.inf.toFixed(1)}% (${maxInf.year})`;
       document.getElementById('macroCorr').textContent = (rVal >= 0 ? '+' : '') + rVal.toFixed(3);
 
+      const plotDiv = document.getElementById('macroPlot');
+
       if (currentMacroView === 'ts') {
+        // 1. fig_timeline: 2-panel stacked (GDP 1985-2024 trên, Lạm phát 1996-2024 dưới)
+        plotDiv.style.height = '580px';
         const gFiltered = currentEra === 'all' ? gdpSeries : sub.map(d => [d.year, d.gdp]);
         const iFiltered = currentEra === 'all' ? infSeries : sub.map(d => [d.year, d.inf]);
-        const shapes = currentEra === 'all' ? [
-          { type: 'rect', xref: 'x', yref: 'paper', x0: 1997, x1: 1999, y0: 0, y1: 1, fillcolor: 'rgba(148,163,184,0.16)', line: { width: 0 } },
-          { type: 'rect', xref: 'x', yref: 'paper', x0: 2008, x1: 2009, y0: 0, y1: 1, fillcolor: 'rgba(148,163,184,0.16)', line: { width: 0 } },
-          { type: 'rect', xref: 'x', yref: 'paper', x0: 2020, x1: 2021, y0: 0, y1: 1, fillcolor: 'rgba(148,163,184,0.16)', line: { width: 0 } }
-        ] : [];
-        Plotly.newPlot('macroPlot', [
-          { x: iFiltered.map(d => d[0]), y: iFiltered.map(d => d[1]), type: 'bar', name: isEnglish ? 'Inflation (%)' : 'Lạm phát (%)', marker: { color: iFiltered.map(d => d[1] < 0 ? '#7BDEC3' : '#FF9AA2'), opacity: 0.72 } },
-          { x: gFiltered.map(d => d[0]), y: gFiltered.map(d => d[1]), mode: 'lines+markers', name: isEnglish ? 'GDP Growth (%)' : 'Tăng trưởng GDP (%)', line: { color: '#b8974a', width: 2.5 } }
-        ], plotlyLayout({ xaxis: { title: isEnglish ? 'Year' : 'Năm' }, yaxis: { title: '% / năm' }, shapes }), { responsive: true, displayModeBar: false });
-      } else if (currentMacroView === 'scatter') {
-        const eras = ['1996-2007', '2008-2014', '2015-2019', '2020-2024'];
-        const colors = { '1996-2007': '#5B76E4', '2008-2014': '#FF9AA2', '2015-2019': '#28B498', '2020-2024': '#b8974a' };
-        const traces = eras.map(e => {
-          const pts = sub.filter(d => d.era === e);
-          return { x: pts.map(d => d.inf), y: pts.map(d => d.gdp), text: pts.map(d => String(d.year)), mode: 'markers+text', textposition: 'top center', name: e, marker: { size: 11, color: colors[e] } };
-        }).filter(t => t.x.length > 0);
+        const gMean = gFiltered.reduce((a, b) => a + b[1], 0) / gFiltered.length;
+        const iMean = iFiltered.reduce((a, b) => a + b[1], 0) / iFiltered.length;
+        const gHi = gFiltered.reduce((a, b) => (b[1] > a[1] ? b : a), gFiltered[0]);
+
+        const traces = [
+          {
+            x: gFiltered.map(d => d[0]), y: gFiltered.map(d => d[1]),
+            mode: 'lines+markers', name: 'GDP (%/năm)',
+            fill: 'tozeroy', fillcolor: 'rgba(37,99,235,0.11)',
+            line: { color: C_GDP, width: 2.5 },
+            marker: { size: 6, color: isDark ? '#0d1321' : '#ffffff', line: { color: C_GDP, width: 1.8 } },
+            xaxis: 'x', yaxis: 'y', showlegend: false
+          },
+          {
+            x: iFiltered.map(d => d[0]), y: iFiltered.map(d => d[1]),
+            type: 'bar', name: 'Lạm phát (%/năm)',
+            marker: { color: iFiltered.map(d => d[1] >= 0 ? C_INF : C_DEF), opacity: 0.9 },
+            xaxis: 'x2', yaxis: 'y2', showlegend: false
+          }
+        ];
+
+        const shapes = [
+          { type: 'line', xref: 'x', yref: 'y', x0: gFiltered[0][0], x1: gFiltered[gFiltered.length - 1][0], y0: gMean, y1: gMean, line: { color: C_GDP, width: 1.1, dash: 'dash' } },
+          { type: 'line', xref: 'x2', yref: 'y2', x0: iFiltered[0][0], x1: iFiltered[iFiltered.length - 1][0], y0: iMean, y1: iMean, line: { color: C_INF, width: 1.1, dash: 'dash' } },
+          { type: 'line', xref: 'x2', yref: 'y2', x0: gFiltered[0][0] - 0.5, x1: gFiltered[gFiltered.length - 1][0] + 0.5, y0: 0, y1: 0, line: { color: inkCol, width: 0.9 } }
+        ];
+
+        const annotations = [
+          { xref: 'paper', yref: 'paper', x: 0, y: 1.03, xanchor: 'left', text: '<b>Tăng trưởng GDP của Việt Nam, 1985–2024</b>', showarrow: false, font: { size: 13, color: inkCol } },
+          { xref: 'paper', yref: 'paper', x: 0, y: 0.47, xanchor: 'left', text: '<b>Tỉ lệ lạm phát của Việt Nam, 1996–2024 (xanh: giảm phát)</b>', showarrow: false, font: { size: 13, color: inkCol } },
+          { xref: 'x', yref: 'y', x: gFiltered[0][0] + 0.3, y: gMean + 0.75, xanchor: 'left', text: `trung bình: ${gMean.toFixed(1)}%`, showarrow: false, font: { size: 10.5, color: C_GDP }, bgcolor: boxBg },
+          { xref: 'x2', yref: 'y2', x: iFiltered[0][0] + 0.3, y: iMean + 1.6, xanchor: 'left', text: `trung bình: ${iMean.toFixed(1)}%`, showarrow: false, font: { size: 10.5, color: C_INF }, bgcolor: boxBg },
+          { xref: 'x', yref: 'y', x: gHi[0], y: gHi[1], text: `<b>đỉnh ${gHi[1].toFixed(1)}% (${gHi[0]})</b>`, showarrow: false, yshift: 13, font: { size: 10.5, color: inkCol } }
+        ];
+
+        if (currentEra === 'all') {
+          const evs = [
+            [1997, 1999, 'Khủng hoảng<br>tài chính châu Á'],
+            [2008, 2009, 'Khủng hoảng<br>tài chính toàn cầu'],
+            [2020, 2021, 'Đại dịch<br>COVID-19']
+          ];
+          evs.forEach(([s, e, lab]) => {
+            shapes.push({ type: 'rect', xref: 'x', yref: 'y', x0: s - 0.5, x1: e + 0.5, y0: 0, y1: 12.6, fillcolor: shadeCol, line: { width: 0 } });
+            shapes.push({ type: 'rect', xref: 'x2', yref: 'y2', x0: s - 0.5, x1: e + 0.5, y0: -4, y1: 26.5, fillcolor: shadeCol, line: { width: 0 } });
+            annotations.push({ xref: 'x', yref: 'y', x: (s + e) / 2, y: 12.1, text: lab, showarrow: false, font: { size: 9.5, color: mutedCol } });
+          });
+          annotations.push({ xref: 'x2', yref: 'y2', x: 1990, y: 11, text: '<i>chưa có dữ liệu lạm phát<br>trước năm 1996</i>', showarrow: false, font: { size: 10.5, color: mutedCol } });
+          [2020, 2021, 2022].forEach(yr => {
+            const row = gFiltered.find(d => d[0] === yr);
+            if (row) annotations.push({ xref: 'x', yref: 'y', x: yr, y: row[1], text: `<b>${row[1].toFixed(1)}%</b>`, showarrow: false, yshift: yr === 2022 ? 12 : -14, font: { size: 10, color: inkCol } });
+          });
+          [2008, 2011].forEach(yr => {
+            const row = iFiltered.find(d => d[0] === yr);
+            if (row) annotations.push({ xref: 'x2', yref: 'y2', x: yr, y: row[1], text: `<b>${row[1].toFixed(1)}%</b>`, showarrow: false, yshift: 11, font: { size: 10.5, color: inkCol } });
+          });
+        }
+
+        const xLim = currentEra === 'all' ? [1984.2, 2024.8] : [gFiltered[0][0] - 0.6, gFiltered[gFiltered.length - 1][0] + 0.6];
+
         Plotly.newPlot('macroPlot', traces, plotlyLayout({
-          xaxis: { title: isEnglish ? 'Inflation (%/yr)' : 'Lạm phát (%/năm)' },
-          yaxis: { title: isEnglish ? 'GDP Growth (%/yr)' : 'Tăng trưởng GDP (%/năm)' }
+          margin: { l: 58, r: 20, t: 32, b: 42 },
+          grid: { rows: 2, columns: 1, subplots: [['xy'], ['x2y2']], roworder: 'top to bottom' },
+          xaxis: { range: xLim, showticklabels: false, anchor: 'y' },
+          yaxis: { title: 'Tăng trưởng GDP (%/năm)', range: [0, 12.8], domain: [0.54, 0.98] },
+          xaxis2: { title: 'Năm', range: xLim, anchor: 'y2' },
+          yaxis2: { title: 'Lạm phát (%/năm)', range: [-4, 26.5], domain: [0.02, 0.42] },
+          shapes,
+          annotations
         }), { responsive: true, displayModeBar: false });
-      } else {
-        const decades = ['1990s', '2000s', '2010s', '2020s'];
-        const z = decades.map(dec => {
+
+      } else if (currentMacroView === 'scatter') {
+        // 2. fig_relationship: Scatter 4 giai đoạn + đường hồi quy OLS nét đứt + hộp Pearson & Spearman
+        plotDiv.style.height = '470px';
+        const keyYears = new Set([2008, 2011, 2000, 2001, 2020, 2021, 2022, 1996, 2015, 2010]);
+        const traces = ERA_ORDER_PY.map(e => {
+          const pts = sub.filter(d => d.era === e);
+          return {
+            x: pts.map(d => d.inf),
+            y: pts.map(d => d.gdp),
+            text: pts.map(d => keyYears.has(d.year) ? String(d.year) : ''),
+            hovertext: pts.map(d => `${d.year}: GDP ${d.gdp.toFixed(1)}%, Lạm phát ${d.inf.toFixed(1)}%`),
+            hoverinfo: 'text',
+            mode: 'markers+text',
+            textposition: 'top center',
+            name: ERA_LABEL_PY[e],
+            marker: { size: 11, color: ERA_COLOR_PY[e], line: { color: isDark ? '#0d1321' : '#ffffff', width: 1.3 }, opacity: 0.95 },
+            textfont: { size: 10, color: inkCol }
+          };
+        }).filter(t => t.x.length > 0);
+
+        // Hồi quy tuyến tính OLS
+        const xs = sub.map(d => d.inf), ys = sub.map(d => d.gdp);
+        const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+        const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+        const sxx = xs.reduce((a, v) => a + (v - mx) ** 2, 0) || 1;
+        const slope = xs.reduce((a, v, i) => a + (v - mx) * (ys[i] - my), 0) / sxx;
+        const intercept = my - slope * mx;
+        const xLine = [-3, 25];
+        traces.push({
+          x: xLine, y: xLine.map(v => intercept + slope * v),
+          mode: 'lines', name: 'Hồi quy OLS',
+          line: { color: inkCol, width: 2, dash: 'dash' }
+        });
+
+        Plotly.newPlot('macroPlot', traces, plotlyLayout({
+          title: { text: 'Lạm phát và tăng trưởng GDP: gần như không có quan hệ tuyến tính', font: { size: 13.5, color: inkCol }, x: 0.01 },
+          margin: { l: 58, r: 24, t: 54, b: 48 },
+          xaxis: { title: 'Lạm phát (%/năm)', range: [-4, 26] },
+          yaxis: { title: 'Tăng trưởng GDP (%/năm)', range: [1.0, 10.6] },
+          annotations: [{
+            xref: 'paper', yref: 'paper', x: 0.98, y: 0.96, xanchor: 'right', yanchor: 'top',
+            text: `Pearson r = ${rVal >= 0 ? '+' : ''}${rVal.toFixed(2)}<br>Spearman ρ = ${rhoVal >= 0 ? '+' : ''}${rhoVal.toFixed(2)}<br>n = ${sub.length} năm`,
+            showarrow: false, align: 'right',
+            font: { size: 11, color: inkCol },
+            bgcolor: boxBg, bordercolor: isDark ? 'rgba(255,255,255,0.18)' : '#e5e7eb', borderwidth: 1, borderpad: 7
+          }]
+        }), { responsive: true, displayModeBar: false });
+
+      } else if (currentMacroView === 'eras') {
+        // 3. fig_eras: 2-column boxplot + jitter points + diamond mean
+        plotDiv.style.height = '460px';
+        const traces = [];
+        const annotations = [
+          { xref: 'paper', yref: 'paper', x: 0.0, y: 1.07, xanchor: 'left', text: '<b>(a) Tăng trưởng GDP theo giai đoạn</b>', showarrow: false, font: { size: 12.5, color: inkCol } },
+          { xref: 'paper', yref: 'paper', x: 0.54, y: 1.07, xanchor: 'left', text: '<b>(b) Lạm phát theo giai đoạn</b>', showarrow: false, font: { size: 12.5, color: inkCol } }
+        ];
+
+        const eraLabels = ERA_ORDER_PY.map(e => {
+          const cnt = merged.filter(d => d.era === e).length;
+          return `${ERA_LABEL_PY[e]}<br>(n=${cnt})`;
+        });
+
+        ERA_ORDER_PY.forEach((e, idx) => {
+          const pts = merged.filter(d => d.era === e);
+          const gVals = pts.map(d => d.gdp);
+          const iVals = pts.map(d => d.inf);
+          const gMean = gVals.reduce((a, b) => a + b, 0) / gVals.length;
+          const iMean = iVals.reduce((a, b) => a + b, 0) / iVals.length;
+
+          traces.push({
+            y: gVals, x: gVals.map(() => eraLabels[idx]),
+            type: 'box', name: ERA_LABEL_PY[e], showlegend: false,
+            boxpoints: 'all', jitter: 0.35, pointpos: 0,
+            marker: { size: 7, color: ERA_COLOR_PY[e], line: { color: isDark ? '#0d1321' : '#ffffff', width: 1 } },
+            line: { color: ERA_COLOR_PY[e], width: 1.5 },
+            fillcolor: ERA_COLOR_PY[e] + '33',
+            xaxis: 'x', yaxis: 'y'
+          });
+          traces.push({
+            x: [eraLabels[idx]], y: [gMean], mode: 'markers+text', showlegend: idx === 0,
+            name: 'Trung bình',
+            text: [`  ${gMean.toFixed(1)}`], textposition: 'middle right',
+            marker: { symbol: 'diamond', size: 10, color: inkCol },
+            textfont: { size: 10.5, color: inkCol },
+            xaxis: 'x', yaxis: 'y'
+          });
+
+          traces.push({
+            y: iVals, x: iVals.map(() => eraLabels[idx]),
+            type: 'box', showlegend: false,
+            boxpoints: 'all', jitter: 0.35, pointpos: 0,
+            marker: { size: 7, color: ERA_COLOR_PY[e], line: { color: isDark ? '#0d1321' : '#ffffff', width: 1 } },
+            line: { color: ERA_COLOR_PY[e], width: 1.5 },
+            fillcolor: ERA_COLOR_PY[e] + '33',
+            xaxis: 'x2', yaxis: 'y2'
+          });
+          traces.push({
+            x: [eraLabels[idx]], y: [iMean], mode: 'markers+text', showlegend: false,
+            text: [`  ${iMean.toFixed(1)}`], textposition: 'middle right',
+            marker: { symbol: 'diamond', size: 10, color: inkCol },
+            textfont: { size: 10.5, color: inkCol },
+            xaxis: 'x2', yaxis: 'y2'
+          });
+        });
+
+        Plotly.newPlot('macroPlot', traces, plotlyLayout({
+          margin: { l: 56, r: 22, t: 54, b: 56 },
+          xaxis: { domain: [0, 0.45], showgrid: false },
+          yaxis: { title: 'Tăng trưởng GDP (%/năm)' },
+          xaxis2: { domain: [0.54, 1], showgrid: false, anchor: 'y2' },
+          yaxis2: { title: 'Lạm phát (%/năm)', anchor: 'x2' },
+          annotations
+        }), { responsive: true, displayModeBar: false });
+
+      } else if (currentMacroView === 'heatmap') {
+        // 4. fig_heatmap: 2-row stacked heatmap (GDP Blues trên, Lạm phát Reds dưới) kèm số .1f đậm trong từng ô
+        plotDiv.style.height = '580px';
+        const gdpMap = Object.fromEntries(gdpSeries);
+        const decGdp = ['1980s', '1990s', '2000s', '2010s', '2020s'];
+        const decInf = ['1990s', '2000s', '2010s', '2020s'];
+        const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+        const zGdp = decGdp.map(dec => {
+          const base = Number(dec.slice(0, 4));
+          return [0,1,2,3,4,5,6,7,8,9].map(d => gdpMap[base + d] !== undefined ? gdpMap[base + d] : null);
+        });
+        const tGdp = zGdp.map(row => row.map(v => v === null ? '' : v.toFixed(1)));
+
+        const zInf = decInf.map(dec => {
           const base = Number(dec.slice(0, 4));
           return [0,1,2,3,4,5,6,7,8,9].map(d => infMap[base + d] !== undefined ? infMap[base + d] : null);
         });
-        Plotly.newPlot('macroPlot', [{
-          z, x: ['0','1','2','3','4','5','6','7','8','9'], y: decades,
-          type: 'heatmap', colorscale: [[0, '#e0f2fe'], [0.25, '#fde68a'], [0.6, '#f87171'], [1, '#7f1d1d']]
-        }], plotlyLayout({ xaxis: { title: isEnglish ? 'Last Digit of Year' : 'Chữ số cuối của năm' }, yaxis: { autorange: 'reversed' } }), { responsive: true, displayModeBar: false });
+        const tInf = zInf.map(row => row.map(v => v === null ? '' : v.toFixed(1)));
+
+        Plotly.newPlot('macroPlot', [
+          {
+            z: zGdp, x: digits, y: decGdp, text: tGdp, texttemplate: '<b>%{text}</b>',
+            type: 'heatmap', colorscale: 'Blues', zmin: 0, zmax: 10, xgap: 3, ygap: 3,
+            colorbar: { len: 0.42, y: 0.77, thickness: 14 },
+            xaxis: 'x', yaxis: 'y'
+          },
+          {
+            z: zInf, x: digits, y: decInf, text: tInf, texttemplate: '<b>%{text}</b>',
+            type: 'heatmap', colorscale: 'Reds', zmin: -2, zmax: 24, xgap: 3, ygap: 3,
+            colorbar: { len: 0.42, y: 0.22, thickness: 14 },
+            xaxis: 'x2', yaxis: 'y2'
+          }
+        ], plotlyLayout({
+          margin: { l: 64, r: 50, t: 38, b: 46 },
+          xaxis: { showgrid: false, anchor: 'y' },
+          yaxis: { autorange: 'reversed', domain: [0.55, 0.96], showgrid: false, title: 'Thập niên' },
+          xaxis2: { title: 'Chữ số cuối của năm', showgrid: false, anchor: 'y2' },
+          yaxis2: { autorange: 'reversed', domain: [0.02, 0.42], showgrid: false, title: 'Thập niên' },
+          annotations: [
+            { xref: 'paper', yref: 'paper', x: 0, y: 1.02, xanchor: 'left', text: '<b>(a) Tăng trưởng GDP (%/năm)</b>', showarrow: false, font: { size: 12.5, color: inkCol } },
+            { xref: 'paper', yref: 'paper', x: 0, y: 0.47, xanchor: 'left', text: '<b>(b) Lạm phát (%/năm)</b>', showarrow: false, font: { size: 12.5, color: inkCol } }
+          ]
+        }), { responsive: true, displayModeBar: false });
+
+      } else {
+        // 5. fig_rolling_lag: 2-column (Tương quan trượt 10 năm trái, Tương quan có độ trễ k=-3..+3 phải)
+        plotDiv.style.height = '450px';
+        const rCrit = 0.367; // ngưỡng ý nghĩa 5% với n = 29
+        const rollX = [], rollY = [];
+        for (let i = 0; i <= merged.length - 10; i++) {
+          const sl = merged.slice(i, i + 10);
+          rollX.push(sl[sl.length - 1].year);
+          rollY.push(pearson(sl.map(d => d.gdp), sl.map(d => d.inf)));
+        }
+        const lagKs = [-3, -2, -1, 0, 1, 2, 3];
+        const lagVals = lagKs.map(k => {
+          const gx = [], iy = [];
+          for (let i = 0; i < merged.length; i++) {
+            const j = i - k;
+            if (j >= 0 && j < merged.length) {
+              gx.push(merged[i].gdp);
+              iy.push(merged[j].inf);
+            }
+          }
+          return pearson(gx, iy);
+        });
+
+        Plotly.newPlot('macroPlot', [
+          {
+            x: rollX, y: rollY, mode: 'lines+markers', showlegend: false,
+            line: { color: C_GDP, width: 2.5 },
+            marker: { size: 6.5, color: isDark ? '#0d1321' : '#ffffff', line: { color: C_GDP, width: 1.8 } },
+            fill: 'tozeroy', fillcolor: 'rgba(37,99,235,0.10)',
+            xaxis: 'x', yaxis: 'y'
+          },
+          {
+            x: lagKs, y: lagVals, type: 'bar', showlegend: false,
+            text: lagVals.map(v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`),
+            textposition: 'outside',
+            textfont: { size: 10.5, color: inkCol },
+            marker: { color: lagVals.map(v => v >= 0 ? C_GDP : C_INF), opacity: 0.9 },
+            xaxis: 'x2', yaxis: 'y2'
+          }
+        ], plotlyLayout({
+          margin: { l: 56, r: 22, t: 54, b: 54 },
+          xaxis: { domain: [0, 0.50], title: 'Năm kết thúc của cửa sổ 10 năm' },
+          yaxis: { title: 'Hệ số tương quan r', range: [-1, 1] },
+          xaxis2: { domain: [0.58, 1], title: 'Độ trễ k (năm) ← lạm phát đi sau | đi trước →', dtick: 1, showgrid: false, anchor: 'y2' },
+          yaxis2: { title: 'r(GDP_t, Lạm phát_(t−k))', range: [-0.62, 0.62], anchor: 'x2' },
+          shapes: [
+            { type: 'rect', xref: 'x', yref: 'y', x0: rollX[0] - 0.5, x1: rollX[rollX.length - 1] + 0.5, y0: -rCrit, y1: rCrit, fillcolor: shadeCol, line: { width: 0 } },
+            { type: 'line', xref: 'x', yref: 'y', x0: rollX[0] - 0.5, x1: rollX[rollX.length - 1] + 0.5, y0: 0, y1: 0, line: { color: inkCol, width: 1 } },
+            { type: 'rect', xref: 'x2', yref: 'y2', x0: -3.6, x1: 3.6, y0: -rCrit, y1: rCrit, fillcolor: shadeCol, line: { width: 0 } },
+            { type: 'line', xref: 'x2', yref: 'y2', x0: -3.6, x1: 3.6, y0: 0, y1: 0, line: { color: inkCol, width: 1 } }
+          ],
+          annotations: [
+            { xref: 'paper', yref: 'paper', x: 0, y: 1.07, xanchor: 'left', text: '<b>(a) Tương quan trượt 10 năm</b>', showarrow: false, font: { size: 12.5, color: inkCol } },
+            { xref: 'paper', yref: 'paper', x: 0.58, y: 1.07, xanchor: 'left', text: '<b>(b) Tương quan có độ trễ</b>', showarrow: false, font: { size: 12.5, color: inkCol } },
+            { xref: 'x', yref: 'y', x: rollX[0], y: rCrit + 0.08, xanchor: 'left', text: 'vùng không có ý nghĩa thống kê (n = 29)', showarrow: false, font: { size: 9.5, color: mutedCol } }
+          ]
+        }), { responsive: true, displayModeBar: false });
       }
     }
 
